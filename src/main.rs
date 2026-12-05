@@ -1,16 +1,19 @@
-//! Render a fixed scene and write it to standard output as a PPM image.
+//! Render a fixed scene and write it to a PNG or PPM file.
 
 mod camera;
 mod hittable;
 mod material;
 mod plane;
+mod png;
 mod ray;
 mod rng;
 mod sphere;
 mod triangle;
 mod vec3;
 
-use std::io::{self, Write};
+use std::fs::File;
+use std::io::{self, BufWriter, Write};
+use std::path::PathBuf;
 use std::rc::Rc;
 
 use camera::Camera;
@@ -23,11 +26,101 @@ use sphere::Sphere;
 use triangle::Triangle;
 use vec3::{Colour, Vec3};
 
-const WIDTH: usize = 200;
-const HEIGHT: usize = 100;
-const SAMPLES: usize = 16;
 const MAX_BOUNCES: usize = 50;
 const SEED: u64 = 0x5EED_1234_5678_9ABC;
+
+/// The image the command line asks for.
+struct Settings {
+    width: usize,
+    height: usize,
+    samples: usize,
+    output: PathBuf,
+    format: Format,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Format {
+    Png,
+    Ppm,
+}
+
+impl Format {
+    /// The format a path's extension names, or `None` when it names neither PNG nor PPM.
+    fn from_path(path: &std::path::Path) -> Option<Format> {
+        match path.extension().and_then(|extension| extension.to_str()) {
+            Some("png") => Some(Format::Png),
+            Some("ppm") => Some(Format::Ppm),
+            _ => None,
+        }
+    }
+}
+
+const USAGE: &str = "usage: toy-raytracer [--width WIDTH] [--height HEIGHT] [--samples SAMPLES] \
+                     [--output PATH] [--format png|ppm]";
+
+/// Read the command line. A repeated option keeps its last value; an explicit format wins over
+/// the output path's extension.
+fn parse_settings(mut args: impl Iterator<Item = String>) -> Result<Settings, String> {
+    let mut width = 400;
+    let mut height = 200;
+    let mut samples = 16;
+    let mut output = PathBuf::from("render.png");
+    let mut format = None;
+    while let Some(option) = args.next() {
+        match option.as_str() {
+            "--width" => {
+                let value = next_value(&mut args, "--width")?;
+                width = value
+                    .parse()
+                    .map_err(|_| format!("--width needs a number, got {value}"))?;
+            }
+            "--height" => {
+                let value = next_value(&mut args, "--height")?;
+                height = value
+                    .parse()
+                    .map_err(|_| format!("--height needs a number, got {value}"))?;
+            }
+            "--samples" => {
+                let value = next_value(&mut args, "--samples")?;
+                samples = value
+                    .parse()
+                    .map_err(|_| format!("--samples needs a number, got {value}"))?;
+            }
+            "--output" => output = PathBuf::from(next_value(&mut args, "--output")?),
+            "--format" => {
+                let value = next_value(&mut args, "--format")?;
+                format = Some(match value.as_str() {
+                    "png" => Format::Png,
+                    "ppm" => Format::Ppm,
+                    _ => return Err(format!("unknown format: {value}")),
+                });
+            }
+            _ => return Err(format!("unknown option: {option}")),
+        }
+    }
+    if width < 2 || height < 2 {
+        return Err("--width and --height must be at least 2".to_string());
+    }
+    if samples < 1 {
+        return Err("--samples must be at least 1".to_string());
+    }
+    let format = match format {
+        Some(format) => format,
+        None => Format::from_path(&output)
+            .ok_or_else(|| format!("cannot tell the format of {}", output.display()))?,
+    };
+    Ok(Settings {
+        width,
+        height,
+        samples,
+        output,
+        format,
+    })
+}
+
+fn next_value(args: &mut impl Iterator<Item = String>, option: &str) -> Result<String, String> {
+    args.next().ok_or_else(|| format!("{option} needs a value"))
+}
 
 /// The colour seen along a ray: a surface scatters it, a miss fades to the sky.
 fn ray_colour(ray: &Ray, world: &dyn Hittable, rng: &mut Rng) -> Colour {
@@ -84,12 +177,13 @@ fn scene() -> HittableList {
 }
 
 /// Every pixel's colour, row by row from the top, averaging `samples` jittered rays per pixel.
+/// Reports finished rows on standard error as it goes.
 fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
     let world = scene();
     let camera = Camera::new(width as f64 / height as f64);
     let mut rng = Rng::new(SEED);
     let mut pixels = Vec::with_capacity(width * height);
-    for row in (0..height).rev() {
+    for (index, row) in (0..height).rev().enumerate() {
         for column in 0..width {
             let mut colour = Vec3::new(0.0, 0.0, 0.0);
             for _ in 0..samples {
@@ -99,11 +193,18 @@ fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
             }
             pixels.push(colour / samples as f64);
         }
+        let done = index + 1;
+        eprint!(
+            "\rRendering: {done}/{height} rows ({}%)",
+            100 * done / height
+        );
     }
+    eprintln!();
     pixels
 }
 
-fn to_byte(channel: f64) -> u8 {
+/// A channel in 0..=1, gamma corrected and scaled to a byte.
+pub(crate) fn to_byte(channel: f64) -> u8 {
     (255.999 * channel.clamp(0.0, 1.0).sqrt()) as u8
 }
 
@@ -126,9 +227,29 @@ fn write_ppm(
     Ok(())
 }
 
-fn main() -> io::Result<()> {
-    let pixels = render(WIDTH, HEIGHT, SAMPLES);
-    write_ppm(&mut io::stdout().lock(), WIDTH, HEIGHT, &pixels)
+fn write_output(settings: &Settings, pixels: &[Colour]) -> io::Result<()> {
+    let mut out = BufWriter::new(File::create(&settings.output)?);
+    match settings.format {
+        Format::Png => png::write_png(&mut out, settings.width, settings.height, pixels)?,
+        Format::Ppm => write_ppm(&mut out, settings.width, settings.height, pixels)?,
+    }
+    out.flush()
+}
+
+fn main() {
+    let settings = match parse_settings(std::env::args().skip(1)) {
+        Ok(settings) => settings,
+        Err(message) => {
+            eprintln!("{message}");
+            eprintln!("{USAGE}");
+            std::process::exit(2);
+        }
+    };
+    let pixels = render(settings.width, settings.height, settings.samples);
+    if let Err(error) = write_output(&settings, &pixels) {
+        eprintln!("cannot write {}: {error}", settings.output.display());
+        std::process::exit(1);
+    }
 }
 
 #[cfg(test)]
@@ -137,7 +258,7 @@ mod tests {
 
     #[test]
     fn the_top_row_is_sky() {
-        let pixels = render(WIDTH, HEIGHT, 1);
+        let pixels = render(20, 10, 1);
         assert!(pixels[0].z > pixels[0].x, "the sky is bluer than it is red");
     }
 }
