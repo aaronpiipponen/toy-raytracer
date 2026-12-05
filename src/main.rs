@@ -3,9 +3,11 @@
 mod camera;
 mod hittable;
 mod material;
+mod plane;
 mod ray;
 mod rng;
 mod sphere;
+mod triangle;
 mod vec3;
 
 use std::io::{self, Write};
@@ -14,9 +16,11 @@ use std::rc::Rc;
 use camera::Camera;
 use hittable::{Hittable, HittableList};
 use material::{Dielectric, Lambertian, Metal};
+use plane::Plane;
 use ray::Ray;
 use rng::Rng;
 use sphere::Sphere;
+use triangle::Triangle;
 use vec3::{Colour, Vec3};
 
 const WIDTH: usize = 200;
@@ -55,9 +59,9 @@ fn scene() -> HittableList {
         0.5,
         Rc::new(Lambertian::new(Vec3::new(0.8, 0.25, 0.2))),
     )));
-    world.add(Box::new(Sphere::new(
-        Vec3::new(0.0, -100.5, -1.0),
-        100.0,
+    world.add(Box::new(Plane::new(
+        Vec3::new(0.0, -0.5, 0.0),
+        Vec3::new(0.0, 1.0, 0.0),
         Rc::new(Lambertian::new(Vec3::new(0.75, 0.75, 0.75))),
     )));
     world.add(Box::new(Sphere::new(
@@ -69,6 +73,12 @@ fn scene() -> HittableList {
         Vec3::new(-0.9, -0.3, -1.0),
         0.2,
         Rc::new(Dielectric::new(1.5)),
+    )));
+    world.add(Box::new(Triangle::new(
+        Vec3::new(-3.0, -0.5, -3.0),
+        Vec3::new(3.0, -0.5, -3.0),
+        Vec3::new(0.0, 2.2, -3.0),
+        Rc::new(Lambertian::new(Vec3::new(0.2, 0.6, 0.55))),
     )));
     world
 }

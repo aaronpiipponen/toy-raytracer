@@ -1,8 +1,9 @@
 //! Spheres.
 
+use std::f64::consts::PI;
 use std::rc::Rc;
 
-use crate::hittable::{HitRecord, Hittable};
+use crate::hittable::{Aabb, HitRecord, Hittable};
 use crate::material::Material;
 use crate::ray::Ray;
 use crate::vec3::Vec3;
@@ -43,12 +44,23 @@ impl Hittable for Sphere {
             }
         }
         let point = ray.at(t);
-        Some(HitRecord {
+        let outward_normal = (point - self.center) / self.radius;
+        let theta = (-outward_normal.y).acos();
+        let phi = (-outward_normal.z).atan2(outward_normal.x) + PI;
+        Some(HitRecord::new(
+            ray,
             t,
             point,
-            normal: (point - self.center) / self.radius,
-            material: Rc::clone(&self.material),
-        })
+            outward_normal,
+            phi / (2.0 * PI),
+            theta / PI,
+            Rc::clone(&self.material),
+        ))
+    }
+
+    fn bounding_box(&self) -> Option<Aabb> {
+        let extent = Vec3::new(self.radius, self.radius, self.radius);
+        Some(Aabb::new(self.center - extent, self.center + extent))
     }
 }
 
@@ -70,6 +82,7 @@ mod tests {
             .expect("the ray hits");
         assert!((hit.t - 1.5).abs() < 1e-9);
         assert_eq!(hit.normal, Vec3::new(0.0, 0.0, 1.0));
+        assert!(hit.front_face);
     }
 
     #[test]
@@ -77,5 +90,27 @@ mod tests {
         let sphere = Sphere::new(Vec3::new(0.0, 0.0, -2.0), 0.5, grey());
         let ray = Ray::new(Vec3::new(1.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
         assert!(sphere.hit(&ray, 0.001, f64::INFINITY).is_none());
+    }
+
+    #[test]
+    fn a_ray_from_inside_the_sphere_hits_the_back_face() {
+        let sphere = Sphere::new(Vec3::new(0.0, 0.0, 0.0), 1.0, grey());
+        let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 1.0));
+        let hit = sphere
+            .hit(&ray, 0.001, f64::INFINITY)
+            .expect("the ray hits the inside");
+        assert!(!hit.front_face);
+        assert_eq!(hit.normal, Vec3::new(0.0, 0.0, -1.0));
+    }
+
+    #[test]
+    fn the_top_of_the_sphere_has_the_far_latitude() {
+        let sphere = Sphere::new(Vec3::new(0.0, 0.0, -1.0), 1.0, grey());
+        let ray = Ray::new(Vec3::new(0.0, 5.0, -1.0), Vec3::new(0.0, -1.0, 0.0));
+        let hit = sphere
+            .hit(&ray, 0.001, f64::INFINITY)
+            .expect("the ray hits the top");
+        assert!((hit.v - 1.0).abs() < 1e-12, "the top has v = 1");
+        assert!((0.0..=1.0).contains(&hit.u));
     }
 }

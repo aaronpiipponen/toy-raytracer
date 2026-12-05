@@ -74,20 +74,20 @@ impl Dielectric {
 impl Material for Dielectric {
     fn scatter(&self, ray_in: &Ray, hit: &HitRecord, rng: &mut Rng) -> Option<(Colour, Ray)> {
         let unit = ray_in.direction.unit();
-        let entering = unit.dot(hit.normal) < 0.0;
-        let outward = if entering { hit.normal } else { -hit.normal };
+        let entering = hit.front_face;
+        let normal = hit.normal;
         let ratio = if entering {
             1.0 / self.refractive_index
         } else {
             self.refractive_index
         };
-        let cos_theta = -unit.dot(outward);
+        let cos_theta = -unit.dot(normal);
         let sin_theta = (1.0 - cos_theta * cos_theta).sqrt();
         let direction = if ratio * sin_theta > 1.0 || rng.next_f64() < schlick(cos_theta, ratio) {
-            reflect(unit, outward)
+            reflect(unit, normal)
         } else {
-            let perpendicular = (unit + outward * cos_theta) * ratio;
-            perpendicular + outward * -(1.0 - perpendicular.dot(perpendicular)).sqrt()
+            let perpendicular = (unit + normal * cos_theta) * ratio;
+            perpendicular + normal * -(1.0 - perpendicular.dot(perpendicular)).sqrt()
         };
         Some((Vec3::new(1.0, 1.0, 1.0), Ray::new(hit.point, direction)))
     }
@@ -128,6 +128,9 @@ mod tests {
             t: 1.0,
             point: Vec3::new(0.0, 0.0, 0.0),
             normal,
+            front_face: true,
+            u: 0.0,
+            v: 0.0,
             material: std::rc::Rc::new(Lambertian::new(Vec3::new(0.5, 0.5, 0.5))),
         }
     }
@@ -165,5 +168,20 @@ mod tests {
         let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 1.0, 0.0));
         let mut rng = Rng::new(7);
         assert!(material.scatter(&ray, &hit, &mut rng).is_none());
+    }
+
+    #[test]
+    fn glass_reflects_a_ray_that_hits_from_inside_at_a_steep_angle() {
+        let material = Dielectric::new(1.5);
+        let mut hit = hit_at_origin(Vec3::new(0.0, 0.0, 1.0));
+        hit.front_face = false;
+        let incoming = Vec3::new(0.866_025_4, 0.0, -0.5);
+        let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), incoming);
+        let mut rng = Rng::new(7);
+        let (attenuation, scattered) = material
+            .scatter(&ray, &hit, &mut rng)
+            .expect("glass always scatters");
+        assert_eq!(attenuation, Vec3::new(1.0, 1.0, 1.0));
+        assert!((scattered.direction - Vec3::new(0.866_025_4, 0.0, 0.5).unit()).length() < 1e-9);
     }
 }
