@@ -1,4 +1,18 @@
 {
+  "_comment": "Workspace settings the workflow, coordinator, release and agent generator read. `docs_root` and `docs_private` place the documentation and its private part. `commit_every_rounds` batches root commits. `resources` and `locked_commands` name the shared machines and the commands they guard. `lock_reminder_minutes` sets the own-lock reminder interval. `approval_gate` sets the shadow implementer's approval words, scratch directory and shell patterns.",
   "integration": "main",
-  "resources": []
+  "docs_root": "docs",
+  "docs_private": "docs/private",
+  "protected_worktrees": [],
+  "commit_every_rounds": 5,
+  "resources": [],
+  "locked_commands": {},
+  "lock_reminder_minutes": 60,
+  "approval_gate": {
+    "words": ["go", "start"],
+    "scratch": "/tmp/opencode",
+    "shell": [
+      "\\bgit\\s+(?:commit|add|reset|checkout|switch|restore|stash|revert|cherry-pick|merge|rebase)\\b"
+    ]
+  }
 }

@@ -9,6 +9,10 @@ allow = ["*"]
 [write.docs]
 allow = ["docs/**", "README.md"]
 
+# Documentation pages a readability pass rewrites, and no source or configuration value.
+[write.humanize]
+allow = ["docs/**"]
+
 [write.comments]
 deny = ["docs/**", "AGENT-INSTRUCTIONS/**", ".opencode/**", "Cargo.toml", "Cargo.lock"]
 
@@ -25,6 +29,11 @@ allow = ["cat *", "ls *", "head *", "tail *", "wc *", "grep *", "sed -n *", "git
 allow = ["cat *", "ls *", "head *", "tail *", "wc *", "grep *", "sed -n *", "git status *",
          "git log *", "git show *", "git diff *", "git grep *",
          "AGENT-INSTRUCTIONS/TOOLS/render-svg *", "xmllint --noout *"]
+
+[shell.humanize]
+allow = ["cat *", "ls *", "head *", "tail *", "wc *", "grep *", "sed -n *", "git status *",
+         "git diff *", "git grep *", "git mv *", "git rm *",
+         "AGENT-INSTRUCTIONS/TOOLS/humanized *"]
 
 [shell.comments]
 allow = ["cat *", "ls *", "head *", "tail *", "grep *", "sed -n *", "git status *", "git log *",
