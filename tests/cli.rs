@@ -218,6 +218,7 @@ fn decode_png(bytes: &[u8]) -> (u32, u32, Vec<[u8; 3]>) {
     assert_eq!(&bytes[..8], &PNG_SIGNATURE, "png signature");
     let (mut width, mut height) = (0u32, 0u32);
     let mut idat = Vec::new();
+    let mut idat_chunks = 0;
     let mut saw_iend = false;
     let mut position = 8;
     while position < bytes.len() {
@@ -242,13 +243,17 @@ fn decode_png(bytes: &[u8]) -> (u32, u32, Vec<[u8; 3]>) {
                 assert_eq!(data[11], 0, "filter");
                 assert_eq!(data[12], 0, "interlace");
             }
-            b"IDAT" => idat.extend_from_slice(data),
+            b"IDAT" => {
+                idat_chunks += 1;
+                idat.extend_from_slice(data);
+            }
             b"IEND" => saw_iend = true,
             _ => {}
         }
         position += 12 + length;
     }
     assert!(saw_iend, "IEND chunk");
+    assert_eq!(idat_chunks, 1, "one IDAT chunk");
 
     assert_eq!(&idat[..2], &[0x78, 0x01], "zlib header");
     let mut start = 2;
