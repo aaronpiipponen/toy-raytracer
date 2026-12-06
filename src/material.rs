@@ -80,21 +80,24 @@ mod tests {
 
     use super::*;
 
-    fn record(normal: Vec3, material: Rc<dyn Material>) -> HitRecord {
-        HitRecord {
-            t: 1.0,
-            point: Vec3::new(0.0, 0.0, -1.0),
-            normal,
+    fn record(ray: &Ray, outward_normal: Vec3, material: Rc<dyn Material>) -> HitRecord {
+        HitRecord::new(
+            ray,
+            1.0,
+            Vec3::new(0.0, 0.0, -1.0),
+            outward_normal,
+            0.0,
+            0.0,
             material,
-        }
+        )
     }
 
     #[test]
     fn a_diffuse_material_keeps_its_albedo_and_scatters_away_from_the_surface() {
         let albedo = Colour::new(0.7, 0.3, 0.3);
         let material: Rc<dyn Material> = Rc::new(Lambertian::new(albedo));
-        let hit = record(Vec3::new(0.0, 0.0, 1.0), Rc::clone(&material));
         let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
+        let hit = record(&ray, Vec3::new(0.0, 0.0, 1.0), Rc::clone(&material));
         let mut rng = Rng::new(7);
         for _ in 0..3 {
             let (attenuation, scattered) = material
@@ -113,8 +116,8 @@ mod tests {
     fn a_metal_with_no_fuzz_reflects_about_the_normal() {
         let albedo = Colour::new(0.8, 0.8, 0.8);
         let material: Rc<dyn Material> = Rc::new(Metal::new(albedo, 0.0));
-        let hit = record(Vec3::new(0.0, 0.0, 1.0), Rc::clone(&material));
         let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
+        let hit = record(&ray, Vec3::new(0.0, 0.0, 1.0), Rc::clone(&material));
         let mut rng = Rng::new(7);
         let (attenuation, scattered) = material
             .scatter(&ray, &hit, &mut rng)
@@ -127,10 +130,10 @@ mod tests {
     }
 
     #[test]
-    fn a_metal_reflection_into_the_surface_is_absorbed() {
-        let material: Rc<dyn Material> = Rc::new(Metal::new(Colour::new(0.8, 0.8, 0.8), 0.0));
-        let hit = record(Vec3::new(0.0, 0.0, -1.0), Rc::clone(&material));
-        let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
+    fn a_metal_reflection_blurred_into_the_surface_is_absorbed() {
+        let material: Rc<dyn Material> = Rc::new(Metal::new(Colour::new(0.8, 0.8, 0.8), 1.0));
+        let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 0.0, -0.001));
+        let hit = record(&ray, Vec3::new(0.0, 0.0, 1.0), Rc::clone(&material));
         let mut rng = Rng::new(7);
         assert!(material.scatter(&ray, &hit, &mut rng).is_none());
     }

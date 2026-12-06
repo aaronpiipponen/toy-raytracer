@@ -6,13 +6,50 @@ use crate::material::Material;
 use crate::ray::Ray;
 use crate::vec3::Vec3;
 
-/// Where a ray hit a surface: the distance along the ray, the point, the outward normal and the
-/// material of the object.
+/// Where a ray hit a surface: the distance along the ray, the point, the normal
+/// that faces against the ray, the face side, the texture coordinates and the material of the
+/// surface.
 pub struct HitRecord {
     pub t: f64,
     pub point: Vec3,
     pub normal: Vec3,
+    #[allow(dead_code)]
+    pub front_face: bool,
+    #[allow(dead_code)]
+    pub u: f64,
+    #[allow(dead_code)]
+    pub v: f64,
     pub material: Rc<dyn Material>,
+}
+
+impl HitRecord {
+    /// Build a hit record whose normal faces against the ray, carrying the face side, the texture
+    /// coordinates and the material of the surface.
+    pub fn new(
+        ray: &Ray,
+        t: f64,
+        point: Vec3,
+        outward_normal: Vec3,
+        u: f64,
+        v: f64,
+        material: Rc<dyn Material>,
+    ) -> Self {
+        let front_face = ray.direction.dot(outward_normal) < 0.0;
+        let normal = if front_face {
+            outward_normal
+        } else {
+            -outward_normal
+        };
+        HitRecord {
+            t,
+            point,
+            normal,
+            front_face,
+            u,
+            v,
+            material,
+        }
+    }
 }
 
 pub trait Hittable {
