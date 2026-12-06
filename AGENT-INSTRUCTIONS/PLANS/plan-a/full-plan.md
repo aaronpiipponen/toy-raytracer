@@ -3,8 +3,8 @@
 > **Status:** scoped forward plan on branch `plan-a`.
 > **Scope:** materials and how rays scatter: diffuse, metal and glass, the bounce limit, samples per
 > pixel and gamma correction (`docs/requirements.md` items 1 to 6).
-> **Out of scope:** new shapes, face sides and texture coordinates, bounding boxes (the geometry
-> plan); the PNG writer, the command line and progress output (the output plan).
+> **Out of scope:** new shapes and bounding boxes (the geometry plan); the PNG writer, the command
+> line and progress output (the output plan).
 > **Target:** a correct, small hobby raytracer.
 >
 > **How to use this plan:** expand exactly one phase into an implementation-grade phase from
@@ -15,7 +15,8 @@
 | Phase | Title | Status | Gate level | Depends on | Phase file | Exit state | Move-on gate |
 |---|---|---|---|---|---|---|---|
 | A1 | Diffuse and metal materials | done | standard | - | done/A1-diffuse-and-metal-materials.md | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
-| A2 | Glass | active | standard | A1 | - | a glass sphere refracts | gates green, rendered image shows a glass sphere |
+| A2r | Adopt the face-side hit record | active | standard | A1 | `phases/A2r-adopt-the-face-side-hit-record.md` | every hit carries the face side, (u, v) and its material through one constructor | gates green, rendered image unchanged |
+| A2 | Glass | planned | standard | A2r | - | a glass sphere refracts | gates green, rendered image shows a glass sphere |
 | A3 | Samples per pixel | planned | standard | A1 | - | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
 | Z1 | Closing survey and user acceptance | planned | minimal | A1 + A2 + A3 | - | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
 
@@ -32,9 +33,10 @@ Commit whenever useful. Run the fast gate in `AGENT-INSTRUCTIONS/LOCAL/gates.md`
 - The hit record carries the material of the object that was hit, so the render loop can scatter
   without knowing the object.
 - All randomness uses `src/rng.rs` with a fixed seed.
-- Glass tells entering from leaving from the outward normal already on the hit record and the ray's
-  direction; it adds no face flag of its own. The shared shape with the geometry plan's face-side
-  change is settled through the coordinator before A2 is detailed.
+- Glass tells entering from leaving from `front_face` on the hit record and uses the ray-facing
+  `normal` for its cosine; it adds no face flag of its own. The face-side shape shared with the
+  geometry plan is settled in `AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-B2.md` and reaches
+  this plan through A2r.
 
 ## Starting state
 
@@ -55,10 +57,8 @@ diffuse material, the ground a diffuse material, and adds a metal sphere.
 ### A2 - Glass
 
 A `Dielectric` material with a refractive index: Snell's law, total internal reflection, Schlick's
-approximation. It tells entering from leaving from the outward normal on the hit record and the
-ray's direction, and works with the normal in the glass's frame. The scene gains a glass sphere.
-The face-side shape shared with the geometry plan is settled with that plan through the coordinator
-before this phase is detailed.
+approximation. It tells entering from leaving from `front_face` on the hit record and uses the
+ray-facing `normal` for its cosine, adding no second face flag. The scene gains a glass sphere.
 
 ### A3 - Samples per pixel
 
@@ -116,6 +116,6 @@ the rendered image.
 
 ## Carry-overs
 
-- A2 reads the outward normal the hit record carries today. The geometry plan's face-side change
-  replaces that normal with one that always faces the ray; the shape both plans share is settled
-  through the coordinator before A2 is detailed, and A2 must keep working under it.
+- A2 reads the `front_face` flag and the ray-facing `normal` that A2r adopts from the geometry plan's
+  done contract, per `AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-B2.md`. A2 adds no second face
+  flag.
