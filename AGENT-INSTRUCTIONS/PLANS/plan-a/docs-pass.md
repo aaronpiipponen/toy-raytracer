@@ -15,3 +15,15 @@
   A permanent code comment must never mention a plan or phase. Not fixed in the materials plan
   because the geometry plan owns that file's use of `cross`; the release clears it after both plans
   land.
+- `docs/requirements.md` item 10 (lines 29 to 30), owner documentation hotfix - says "Every object
+  reports an axis-aligned bounding box" and then "An infinite plane has no box". The implementation
+  reports `Option<Aabb>`, with the plane and the scene list returning `None`. Tighten the wording
+  only if the user agrees, because this requirement is user owned. Moved from plan-b: the
+  documentation hotfix owns it after the last release.
+- `README.md` line 5, owner documentation hotfix - the code fence is tagged `sh`, which is not in
+  the style guide's illustrative language list. Cosmetic. Moved from plan-b: the documentation
+  hotfix owns it after the last release.
+- `AGENT-INSTRUCTIONS/LOCAL/project.md` line 5, owner plan-a - the repository map describes the
+  materials module as the trait plus diffuse and metal, but the merged product adds the glass
+  `Dielectric`. Update when plan-a's release merge brings its materials onto the integration
+  branch. Moved from plan-b.

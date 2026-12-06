@@ -55,14 +55,20 @@ impl HitRecord {
 `front_face = ray.direction.dot(outward_normal) < 0.0`, flips the normal for a back-face hit, and is
 the only constructor. Every shape builds through it. This code is identical to the shared design.
 
+B3's bounding boxes stay. The `Hittable` trait keeps its required
+`bounding_box(&self) -> Option<Aabb>`, `HittableList::hit` keeps the box-before-object check, and
+`HittableList::bounding_box` returns `None`.
+
 ## Merge edits
 
 ### `src/hittable.rs`
 
 Take plan-a's `use std::rc::Rc;` and `use crate::material::Material;`, the `material: Rc<dyn
 Material>` field and the material doc. Add B1's `front_face`, `u` and `v` fields and the material
-field. Write the seven-argument constructor above. Remove every derive. Change `HittableList::hit`
-to plan-a's `nearest.as_ref().map_or(t_max, |hit| hit.t)`.
+field. Write the seven-argument constructor above. Remove every derive. Keep B3's `use
+crate::aabb::Aabb;`, the required `bounding_box` method on `Hittable`, the box-before-object check in
+`HittableList::hit` and `HittableList::bounding_box` returning `None`. Change `HittableList::hit` to
+plan-a's `nearest.as_ref().map_or(t_max, |hit| hit.t)`.
 
 ### `src/sphere.rs`
 
@@ -74,15 +80,17 @@ and longitude (u, v) and ends:
 Some(HitRecord::new(ray, t, point, outward_normal, u, v, Rc::clone(&self.material)))
 ```
 
+Keep B3's `bounding_box` returning `Some(Aabb)` around `center - radius..center + radius`.
+
 ### `src/plane.rs` and `src/triangle.rs`
 
-These are B2's files and this worktree does not contain them. The merge edits below apply after B2
-creates them, and their types and constructors follow the shared design. Add `use std::rc::Rc;` and
-`use crate::material::Material;` beside B2's `hittable`, `ray` and `vec3` imports. Add `pub
-material: Rc<dyn Material>` to `Plane` and to `Triangle`, take `material` as the last argument of
-each `new`, and pass `u`, `v` and `Rc::clone(&self.material)` to `HitRecord::new`. Their tests
-import `crate::material::Lambertian`, `crate::vec3::Colour` and `std::rc::Rc`, pass an `Rc<dyn
-Material>` (a `Lambertian`) to `new`, and keep their `front_face` and (u, v) assertions.
+These are B2's files. Add `use std::rc::Rc;` and `use crate::material::Material;` beside B2's
+`hittable`, `ray` and `vec3` imports. Add `pub material: Rc<dyn Material>` to `Plane` and to
+`Triangle`, take `material` as the last argument of each `new`, and pass `u`, `v` and
+`Rc::clone(&self.material)` to `HitRecord::new`. Keep B3's `bounding_box`: `Plane` returns `None`,
+and `Triangle` returns the min/max box of its three vertices. Their tests import
+`crate::material::Lambertian`, `crate::vec3::Colour` and `std::rc::Rc`, pass an `Rc<dyn Material>` (a
+`Lambertian`) to `new`, and keep their `front_face` and (u, v) assertions.
 
 ### `src/vec3.rs`
 
@@ -92,9 +100,10 @@ Keep B2's removal of the plan comment and the `#[allow(dead_code)]` above `cross
 
 Use plan-a's `src/main.rs` as the base. Keep `use std::rc::Rc;`, `use material::{Lambertian,
 Metal};`, `use rng::Rng;`, `SEED`, `MAX_BOUNCES`, `ray_colour`, `sky_colour`, `render`, `to_byte`,
-`write_ppm` and the test module. Delete plan-b's `the_center_pixel_shows_the_sphere_facing_the_camera`,
-which asserts the normal colouring that the material loop replaces. Keep only `the_top_row_is_sky`.
-Add `mod plane;` with its `#[allow(dead_code)]` when the scene holds no plane, add `mod triangle;`
+`write_ppm` and the test module. Keep `mod aabb;` and B3's box-before-object traversal.
+Delete plan-b's `the_center_pixel_shows_the_sphere_facing_the_camera`, which asserts the normal
+colouring that the material loop replaces. Keep only `the_top_row_is_sky`.
+Add `#[allow(dead_code)] mod plane;` when the scene holds no plane, add `mod triangle;`
 and `use triangle::Triangle;`. Add B2's triangle to `scene()` with a `Lambertian`:
 
 ```rust
@@ -109,7 +118,7 @@ world.add(Box::new(Triangle::new(
 ### `AGENT-INSTRUCTIONS/LOCAL/project.md`
 
 The repository map names both plans' modules: `material.rs` with the `Material` trait and its
-implementors, `plane.rs` and `triangle.rs`.
+implementors, `aabb.rs`, `plane.rs` and `triangle.rs`.
 
 ## After the merge
 

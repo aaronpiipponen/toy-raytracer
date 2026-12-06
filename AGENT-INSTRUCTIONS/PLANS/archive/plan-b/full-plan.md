@@ -18,7 +18,7 @@
 | B2r | Release merge delta | done | minimal | B1 | `done/B2r-release-merge-delta.md` | the plan records how the release merge adds the material dimension to the hit record and the shapes | the note matches the shared design and both worktrees |
 | B2 | Planes and triangles | done | standard | B1 | `done/B2-planes-and-triangles.md` | the scene can hold planes and triangles | gates green, rendered image shows a triangle |
 | B3 | Bounding boxes | done | standard | B2 | `done/B3-bounding-boxes.md` | the scene list skips objects whose box the ray misses | gates green, same image as before |
-| Z1 | Closing survey and user acceptance | active | minimal | B1 + B2 + B3 | `phases/Z1-closing-survey-and-user-acceptance.md` | the closing survey note is written and the user accepts the result | the user accepts |
+| Z1 | Closing survey and user acceptance | done | minimal | B1 + B2 + B3 | `done/Z1-closing-survey-and-user-acceptance.md` | the closing survey note is written and the user accepts the result | the user accepts |
 
 ## How to implement this plan
 
