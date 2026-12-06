@@ -138,6 +138,7 @@ impl Aabb {
     }
 }
 
+/// A shape that a ray can hit and that reports a bounding box.
 pub trait Hittable {
     /// The nearest hit with `t` in `t_min..t_max`, if any.
     fn hit(&self, ray: &Ray, t_min: f64, t_max: f64) -> Option<HitRecord>;
@@ -153,6 +154,7 @@ pub struct HittableList {
 }
 
 impl HittableList {
+    /// Add an object to the scene.
     pub fn add(&mut self, object: Box<dyn Hittable>) {
         self.objects.push(object);
     }

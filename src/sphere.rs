@@ -8,6 +8,7 @@ use crate::material::Material;
 use crate::ray::Ray;
 use crate::vec3::Vec3;
 
+/// A sphere with a surface material.
 pub struct Sphere {
     pub center: Vec3,
     pub radius: f64,

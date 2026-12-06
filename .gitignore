@@ -2,3 +2,5 @@
 *.ppm
 *.png
 !docs/images/*.png
+
+/transcripts

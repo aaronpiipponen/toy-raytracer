@@ -157,6 +157,15 @@ fn a_png_matches_the_ppm_rendering_of_the_same_scene() {
 }
 
 #[test]
+fn the_same_options_produce_the_same_bytes() {
+    let first = Scratch::new("first.png");
+    let second = Scratch::new("second.png");
+    assert!(run_render(&first, &[]).status.success());
+    assert!(run_render(&second, &[]).status.success());
+    assert_eq!(first.bytes(), second.bytes());
+}
+
+#[test]
 fn a_bad_option_exits_with_status_two_and_writes_nothing() {
     let output = Scratch::new("bad.ppm");
     let run = run(&["--bogus", "value", "--output", output.as_str()]);

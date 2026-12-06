@@ -3,6 +3,7 @@
 use crate::ray::Ray;
 use crate::vec3::Vec3;
 
+/// A pinhole camera that turns viewport points into rays.
 pub struct Camera {
     origin: Vec3,
     lower_left: Vec3,

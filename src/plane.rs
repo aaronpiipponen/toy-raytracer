@@ -7,6 +7,7 @@ use crate::material::Material;
 use crate::ray::Ray;
 use crate::vec3::Vec3;
 
+/// An infinite plane with a surface material.
 pub struct Plane {
     point: Vec3,
     normal: Vec3,

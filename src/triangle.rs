@@ -7,6 +7,7 @@ use crate::material::Material;
 use crate::ray::Ray;
 use crate::vec3::Vec3;
 
+/// A triangle with a surface material.
 pub struct Triangle {
     a: Vec3,
     b: Vec3,

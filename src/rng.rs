@@ -1,14 +1,17 @@
 //! A small seeded random number generator (xorshift64*), so every render is reproducible.
 
+/// A seeded xorshift64* generator.
 pub struct Rng {
     state: u64,
 }
 
 impl Rng {
+    /// A generator with the given seed; a zero seed is replaced by one.
     pub fn new(seed: u64) -> Self {
         Rng { state: seed.max(1) }
     }
 
+    /// The next 64 bits of the stream.
     pub fn next_u64(&mut self) -> u64 {
         self.state ^= self.state >> 12;
         self.state ^= self.state << 25;

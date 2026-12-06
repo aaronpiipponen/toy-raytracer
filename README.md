@@ -21,6 +21,11 @@ toy-raytracer traces rays through a fixed 3D scene of spheres, a ground plane an
 models diffuse, metal and glass surfaces, averages many jittered samples per pixel, and writes the
 result to a PNG or a PPM file. It uses only the Rust standard library.
 
+![The fixed scene](docs/images/fixed-scene.png)
+
+The fixed scene, rendered at 800 by 400 with 64 samples: a diffuse red sphere, a metal sphere, a
+glass sphere, a ground plane and a triangle.
+
 ## What the project contains
 
 - `src/` holds the renderer, one module per concept: `camera`, `ray`, `vec3`, `hittable`, `sphere`,
