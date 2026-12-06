@@ -13,7 +13,6 @@ pub struct HitRecord {
     pub t: f64,
     pub point: Vec3,
     pub normal: Vec3,
-    #[allow(dead_code)]
     pub front_face: bool,
     #[allow(dead_code)]
     pub u: f64,
