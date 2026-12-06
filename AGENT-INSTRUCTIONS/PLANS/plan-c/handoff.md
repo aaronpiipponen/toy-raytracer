@@ -2,14 +2,18 @@
 
 ## Next action
 
-Spawn `phase-advancer` in `REVIEW AND ADVANCE` mode for C1 of plan-c, with the implementer receipt
-(base `e180476`, tested head `4180a90`).
+Start C3's implementer with `phase_subagent` for phase id `C3`. The orchestrator acceptance check
+passed on `phases/C3-progress-line.md`.
 
 ## Current state
 
-C1 (PNG writer and command line) is implemented, verified and committed at `4180a90`; implementer
-review ran clean; user test not required. Awaiting advancer review to compress the phase into
-`done/C1-...` and flip the status row before C3. C3 (progress line) and Z1 (closing survey) remain
-planned. `docs-pass.md` holds the release item for the shared `gates.md` fallback sentence.
+C1 is `done` at commit `4180a90` (`done/C1-png-writer-and-command-line.md`). C3 (progress line) is
+`active` and detailed; its gate level was raised from the plan's expected `minimal` to `standard`
+because it changes what the binary writes to standard error, which `minimal` forbids. Z1 (closing
+survey) is planned. `docs-pass.md` holds the release item for the shared `gates.md` fallback
+sentence.
+
+Observed out-of-scope debt for the closing survey to consider, not touched: comments in
+`src/main.rs` and `src/vec3.rs` name future plan work; both predate C1.
 
 ## Learned rules
