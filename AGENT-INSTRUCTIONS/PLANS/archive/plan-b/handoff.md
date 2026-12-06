@@ -2,16 +2,14 @@
 
 ## Next action
 
-Z1 is active and orchestrator-run. Four area `ops-scout`s are being dispatched; then one independent
-cross-check scout, then I write `findings/closing-survey-2026-12-06.md`, render the final scene once,
-and ask the user to accept the survey and image. No `phase_subagent` for Z1.
+None. The plan is complete; every phase is `done` and frozen under `done/`. The release closes the
+plan after the user's explicit authorization. Do not archive.
 
 ## Current state
 
-B1, B2 and B3 are done; tested head `c666275` with a clean worktree. Z1
-(`phases/Z1-closing-survey-and-user-acceptance.md`) passed the orchestrator acceptance check and is
-being executed. Nothing is fixed in Z1; findings go to the note's user-review list. The plan is not
-closed or archived by us.
+All four phases are done at tested head `c666275`, worktree clean. Z1's closing survey was accepted
+by the user on 2026-12-06 (`findings/closing-survey-2026-12-06.md`); deferred documentation items are
+in `docs-pass.md`. `/tmp/opencode/render-z1-final.ppm` is the accepted final scene.
 
 ## Learned rules
 
@@ -23,3 +21,4 @@ closed or archived by us.
 - Z1 is an orchestrator-run survey, not an implementer phase; no `phase_subagent` for it.
 - User acceptance of the closing survey and image is a required user gate; autonomous mode does not
   cover plan closure.
+- Plan progression edits (phase compression, status flip) go to the phase-advancer, not to me.
