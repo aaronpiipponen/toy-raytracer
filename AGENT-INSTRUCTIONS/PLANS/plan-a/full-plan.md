@@ -14,8 +14,8 @@
 
 | Phase | Title | Status | Gate level | Depends on | Phase file | Exit state | Move-on gate |
 |---|---|---|---|---|---|---|---|
-| A1 | Diffuse and metal materials | active | standard | - | phases/A1-diffuse-and-metal-materials.md | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
-| A2 | Glass | planned | standard | A1 | - | a glass sphere refracts | gates green, rendered image shows a glass sphere |
+| A1 | Diffuse and metal materials | done | standard | - | `done/A1-diffuse-and-metal-materials.md` | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
+| A2 | Glass | active | standard | A1 | `phases/A2-glass.md` | a glass sphere refracts | gates green, rendered image shows a glass sphere |
 | A3 | Samples per pixel | planned | standard | A1 | - | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
 | Z1 | Closing survey and user acceptance | planned | minimal | A1 + A2 + A3 | - | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
 
@@ -33,8 +33,9 @@ Commit whenever useful. Run the fast gate in `AGENT-INSTRUCTIONS/LOCAL/gates.md`
   without knowing the object.
 - All randomness uses `src/rng.rs` with a fixed seed.
 - Glass tells entering from leaving from the outward normal already on the hit record and the ray's
-  direction; it adds no face flag of its own. The shared shape with the geometry plan's face-side
-  change is settled through the coordinator before A2 is detailed.
+  direction; it adds no face flag of its own. This plan runs alone with no parallel geometry plan to
+  settle against, so A2 is detailed against that outward normal; the geometry plan's later face-side
+  change is outside this plan.
 
 ## Starting state
 
@@ -46,19 +47,14 @@ radius. `src/rng.rs` exists and is unused.
 
 ### A1 - Diffuse and metal materials
 
-`src/material.rs` with the `Material` trait and two materials, diffuse (`Lambertian`, an albedo)
-and metal (`Metal`, an albedo and a fuzz factor). `HitRecord` gains the hit object's material;
-`Sphere` gains a material and puts it on the record. The render loop in `src/main.rs` follows
-scattered rays up to 50 bounces and applies gamma 2 on output. The scene gives the centre sphere a
-diffuse material, the ground a diffuse material, and adds a metal sphere.
+Done. See `done/A1-diffuse-and-metal-materials.md` for the frozen contract.
 
 ### A2 - Glass
 
 A `Dielectric` material with a refractive index: Snell's law, total internal reflection, Schlick's
 approximation. It tells entering from leaving from the outward normal on the hit record and the
 ray's direction, and works with the normal in the glass's frame. The scene gains a glass sphere.
-The face-side shape shared with the geometry plan is settled with that plan through the coordinator
-before this phase is detailed.
+It is detailed against the outward normal the hit record carries now; no face flag is added here.
 
 ### A3 - Samples per pixel
 
@@ -116,6 +112,6 @@ the rendered image.
 
 ## Carry-overs
 
-- A2 reads the outward normal the hit record carries today. The geometry plan's face-side change
-  replaces that normal with one that always faces the ray; the shape both plans share is settled
-  through the coordinator before A2 is detailed, and A2 must keep working under it.
+- A2 reads the outward normal the hit record carries today. If the geometry plan later replaces that
+  normal with one that always faces the ray and adds a front-face flag, adapting the glass is that
+  plan's work; this plan does not add the flag or pre-empt the change.
