@@ -18,9 +18,21 @@ under its own stale-plan-statement rule.
 
 ## Findings
 
-- PNG writer: none.
-- Render loop, sampling and progress line: none.
-- Command line and settings: none attributable to this plan. The scout flagged
+- PNG writer: none. `src/png.rs:1-92` read against requirement 11 and the C1 done
+  contract: the signature, the 13-byte `IHDR` (8-bit, colour type 2, no interlace), one
+  `IDAT` with the `0x78 0x01` header, stored blocks of at most 65535 bytes with the
+  16-bit length and complement, filter byte `0` per scanline, per-chunk CRC-32 and the
+  Adler-32 trailer all check out; no crate, table, `unsafe` or compression.
+- Render loop, sampling and progress line: none. `src/main.rs:60-89` and
+  `src/main.rs:186-201` read against requirement 13 and the C3 done contract: one render
+  loop, the same unjittered ray evaluated `samples` times per pixel, the `\r{completed}/{height} rows` write
+  and flush per row, one terminating newline, standard error only, and the
+  progress error propagated through `?`.
+- Command line and settings: none attributable to this plan. `src/main.rs:23-42`,
+  `src/main.rs:114-184` and `src/main.rs:203-218` read against requirement 12 and the C1
+  done contract: the five options, the defaults, the minimums, repeated-option last-wins,
+  extension-resolved format with an explicit `--format` winning, `error:` plus usage with
+  exit 2, and `error:` with exit 1 all check out. The scout flagged
   `#[allow(dead_code)] mod rng;` at `src/main.rs:8-9` as unused code silenced by the attribute. It
   predates the plan (`git blame` e1293ef), the seeded generator it holds is required by
   `docs/requirements.md:19`, and `src/main.rs:7` says it exists for the scattering and sampling the

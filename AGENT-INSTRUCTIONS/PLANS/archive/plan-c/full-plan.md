@@ -18,7 +18,7 @@
 | C1 | PNG writer and command line | done | standard | - | `done/C1-png-writer-and-command-line.md` | the program writes a real PNG at the chosen size, path and format from the command line | fast gate green, the written PNG opens, PPM still writes |
 | C2 | (merged into C1) | not applicable | - | - | - | - | - |
 | C3 | Progress line | done | standard | C1 | `done/C3-progress-line.md` | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
-| Z1 | Closing survey and user acceptance | active | minimal | C1 + C3 | `phases/Z1-closing-survey.md` | the closing survey note is written and the user accepts the result | the user accepts |
+| Z1 | Closing survey and user acceptance | done | minimal | C1 + C3 | `done/Z1-closing-survey.md` | the closing survey note is written and the user accepts the result | the user accepts |
 
 C2 was folded into C1 so that PPM never becomes unreachable code and the format choice exists in
 the same change that makes `render.png` the default.
@@ -188,7 +188,7 @@ one line instead of printing a new one per row.
 
 ### Z1 - Closing survey and user acceptance
 
-**Status:** active.
+**Status:** done.
 **Depends on:** C1 + C3.
 **Scope:** the binding closing survey of everything this plan added or changed, then the user's
 acceptance of the result.
