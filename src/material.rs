@@ -7,6 +7,8 @@ use crate::vec3::{Colour, Vec3};
 
 /// A surface material: how an incoming ray scatters, or nothing when it is absorbed.
 pub trait Material {
+    /// Return the attenuation and the scattered ray, or nothing when the ray is absorbed. The
+    /// scattered ray starts at the hit point.
     fn scatter(&self, ray_in: &Ray, hit: &HitRecord, rng: &mut Rng) -> Option<(Colour, Ray)>;
 }
 
@@ -16,6 +18,7 @@ pub struct Lambertian {
 }
 
 impl Lambertian {
+    /// Create a diffuse material with the given albedo.
     pub fn new(albedo: Colour) -> Self {
         Lambertian { albedo }
     }
