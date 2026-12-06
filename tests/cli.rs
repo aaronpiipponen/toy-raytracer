@@ -283,3 +283,30 @@ fn selects_the_format_from_the_output_extension_and_lets_an_explicit_format_win(
         "an unknown extension writes no file"
     );
 }
+
+#[test]
+fn reports_progress_on_standard_error_and_keeps_standard_output_empty() {
+    let scratch = ScratchDir::new("progress");
+    let output = scratch.join("progress.png");
+    let output_arg = output.to_str().unwrap();
+
+    let result = run(&[
+        "--width",
+        "8",
+        "--height",
+        "4",
+        "--samples",
+        "1",
+        "--output",
+        output_arg,
+    ]);
+    assert!(result.status.success(), "the render succeeds");
+    assert!(result.stdout.is_empty(), "standard output stays empty");
+    assert!(!result.stderr.is_empty(), "progress goes to standard error");
+    assert_eq!(
+        result.stderr.last(),
+        Some(&b'\n'),
+        "the progress line ends with a newline"
+    );
+    assert!(output.exists(), "the image file is written");
+}
