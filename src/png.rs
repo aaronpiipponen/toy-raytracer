@@ -64,7 +64,7 @@ fn write_chunk(out: &mut impl Write, kind: &[u8; 4], data: &[u8]) -> io::Result<
     out.write_all(&chunk_crc(kind, data).to_be_bytes())
 }
 
-/// The standard reflected CRC-32 of the chunk type followed by its data.
+/// Compute the standard reflected CRC-32 of the chunk type followed by its data.
 fn chunk_crc(kind: &[u8], data: &[u8]) -> u32 {
     let mut crc = 0xFFFF_FFFFu32;
     for &byte in kind.iter().chain(data.iter()) {
@@ -80,7 +80,7 @@ fn chunk_crc(kind: &[u8], data: &[u8]) -> u32 {
     crc ^ 0xFFFF_FFFF
 }
 
-/// The Adler-32 of the raw scanline data, as the zlib trailer.
+/// Compute the Adler-32 of the raw scanline data, as the zlib trailer.
 fn adler32(data: &[u8]) -> u32 {
     let mut a = 1u32;
     let mut b = 0u32;
