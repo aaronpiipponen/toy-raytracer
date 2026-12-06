@@ -2,16 +2,17 @@
 
 ## Next action
 
-Spawn the C1 implementer with `phase_subagent` (phase id `C1`) and run the loop through
-C3 and Z1 to the closing survey.
+Spawn a fresh `phase-advancer` in `REVIEW AND ADVANCE` mode for C1 with the implementer
+receipt, then continue the loop through C3 and Z1.
 
 ## Current state
 
-The plan is scoped. C1 (`phases/C1-png-writer-and-command-line.md`) passed the orchestrator
-acceptance check: it matches requirements 11 and 12, keeps PPM reachable, stays inside the
-no-dependency and reproducibility invariants, adds no record machinery, and uses 2 changed
-plus 3 new test functions within the §3a cap. The implementer has not started. C2 is
-`not applicable` (folded into C1). `docs-pass.md` holds one release item and
-`autonomous-decisions.md` records the format-precedence decision C1 relies on.
+C1 is implemented on `plan-c` at commit `55517b0` (base `e180476`), verification green:
+build, tests, clippy, fmt, `git diff --check`, rendered PNG and PPM at 80x40, default
+`render.png` at 400x200, bad extension exits 2 with usage and no file. Test budget 3
+added/0 deleted. The implementer's review loop ended with comment-wording fixes only.
+`gates.md` was correctly left unchanged; its stale sentence stays a release item in
+`docs-pass.md`. C2 is `not applicable`. Next after C1: C3 (progress line), then Z1
+(closing survey, needs the user's acceptance).
 
 ## Learned rules
