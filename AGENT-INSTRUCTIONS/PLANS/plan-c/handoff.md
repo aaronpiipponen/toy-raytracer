@@ -2,17 +2,18 @@
 
 ## Next action
 
-Spawn a fresh `phase-advancer` in `REVIEW AND ADVANCE` mode for C1 with the implementer
-receipt, then continue the loop through C3 and Z1.
+Spawn the C3 implementer with `phase_subagent` (phase id `C3`), then run the advancer
+review and continue to Z1 (closing survey, needs the user's acceptance).
 
 ## Current state
 
-C1 is implemented on `plan-c` at commit `55517b0` (base `e180476`), verification green:
-build, tests, clippy, fmt, `git diff --check`, rendered PNG and PPM at 80x40, default
-`render.png` at 400x200, bad extension exits 2 with usage and no file. Test budget 3
-added/0 deleted. The implementer's review loop ended with comment-wording fixes only.
-`gates.md` was correctly left unchanged; its stale sentence stays a release item in
-`docs-pass.md`. C2 is `not applicable`. Next after C1: C3 (progress line), then Z1
-(closing survey, needs the user's acceptance).
+C1 is done (`done/C1-png-writer-and-command-line.md`, head `55517b0`). C3
+(`phases/C3-progress-line.md`) passed the orchestrator acceptance check: it matches
+requirement 13, keeps pixels byte-identical, adds 0 test functions (2 adapted), writes
+only transient stderr progress, and propagates a failed write through the existing error
+path. Its gate level was raised to `standard` because the render loop gains I/O and an
+`io::Result`. The implementer has not started. C2 is `not applicable`. `docs-pass.md`
+holds one release item (`gates.md` stale fallback sentence) and
+`autonomous-decisions.md` holds the format-precedence decision.
 
 ## Learned rules

@@ -2,15 +2,16 @@
 
 ## Next action
 
-Make the held `phase_subagent` call for B2 so the coordinator records the stop and opens the
-`plan-a-A2+plan-b-B2` channel. B2's phase document passed the orchestrator acceptance check.
+The shared design is written at `PLANS/shared/plan-a-A2+plan-b-B2.md` and plan-a agreed. Spawn the
+`DETAIL RESOLUTION` advancer to write both resolution phases (`A2r` and `B2r`), run the acceptance
+check on both, then `channel_close`.
 
 ## Current state
 
-B1 is done (commit `ada7172`, compressed to `done/B1-face-side-and-texture-coordinates.md`). B2 is
-active and detailed at `phases/B2-planes-and-triangles.md`; the advancer's spec audit passed. A
-coordinator hold is armed on B2 (paired with plan-a A2): plan-b leads because B1's face-side
-`HitRecord` contract is the fixed base A2 must adopt. No B2 code is implemented.
+B1 is done (commit `ada7172`). B2 is held, detailed and acceptance-checked. The pair
+`plan-a-A2+plan-b-B2` is settled: the merged hit record is the union of B1's face side/`u`/`v` and
+A1's material; plan-a's A2r adopts B1's record on its branch, plan-b's B2 stays on the 6-arg
+constructor and B2r records the release-merge delta.
 
 ## Learned rules
 
