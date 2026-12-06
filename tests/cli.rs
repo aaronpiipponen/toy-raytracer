@@ -180,6 +180,39 @@ fn selects_the_format_from_the_output_extension_and_lets_an_explicit_format_win(
     assert!(!jpg_path.exists(), "wrote a file for an unknown extension");
 }
 
+#[test]
+fn reports_row_progress_on_standard_error_only() {
+    let dir = ScratchDir::new("progress");
+    let output = dir.path.join("progress.png");
+    let result = run(&[
+        "--width",
+        "8",
+        "--height",
+        "4",
+        "--samples",
+        "1",
+        "--output",
+        output.to_str().unwrap(),
+    ]);
+    assert!(
+        result.status.success(),
+        "render failed: {}",
+        stderr(&result)
+    );
+    assert!(result.stdout.is_empty(), "wrote to standard output");
+    let progress = stderr(&result);
+    assert!(!progress.trim().is_empty(), "printed no progress");
+    assert!(
+        progress.ends_with('\n'),
+        "left the progress line unterminated"
+    );
+    assert_eq!(
+        progress.matches('\n').count(),
+        1,
+        "printed more than one line"
+    );
+}
+
 fn u16_le(bytes: &[u8]) -> u16 {
     u16::from_le_bytes([bytes[0], bytes[1]])
 }

@@ -58,10 +58,17 @@ fn scene() -> HittableList {
 }
 
 /// Every pixel's colour, row by row from the top. Each pixel averages `samples` rays.
-fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
+/// Writes the finished row count to `progress` after each row.
+fn render(
+    width: usize,
+    height: usize,
+    samples: usize,
+    progress: &mut impl Write,
+) -> io::Result<Vec<Colour>> {
     let world = scene();
     let camera = Camera::new(width as f64 / height as f64);
     let mut pixels = Vec::with_capacity(width * height);
+    let mut completed = 0;
     for row in (0..height).rev() {
         for column in 0..width {
             let u = column as f64 / (width - 1) as f64;
@@ -73,8 +80,12 @@ fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
             }
             pixels.push(colour / samples as f64);
         }
+        completed += 1;
+        write!(progress, "\r{completed}/{height} rows")?;
+        progress.flush()?;
     }
-    pixels
+    writeln!(progress)?;
+    Ok(pixels)
 }
 
 pub(crate) fn to_byte(channel: f64) -> u8 {
@@ -174,7 +185,13 @@ fn resolve_format(explicit: Option<Format>, output: &Path) -> Result<Format, Str
 
 /// Render once and write the image to the resolved output path.
 fn run(settings: &Settings) -> io::Result<()> {
-    let pixels = render(settings.width, settings.height, settings.samples);
+    let mut progress = io::stderr().lock();
+    let pixels = render(
+        settings.width,
+        settings.height,
+        settings.samples,
+        &mut progress,
+    )?;
     let mut bytes = Vec::new();
     match settings.format {
         Format::Png => png::write_png(&mut bytes, settings.width, settings.height, &pixels)?,
@@ -207,14 +224,14 @@ mod tests {
     #[test]
     fn the_center_pixel_shows_the_sphere_facing_the_camera() {
         let (width, height) = (200, 100);
-        let pixels = render(width, height, 16);
+        let pixels = render(width, height, 16, &mut io::sink()).expect("render");
         let center = pixels[(height / 2) * width + width / 2];
         assert!(center.z > 0.9, "the normal faces the camera: {center:?}");
     }
 
     #[test]
     fn the_top_row_is_sky() {
-        let pixels = render(200, 100, 16);
+        let pixels = render(200, 100, 16, &mut io::sink()).expect("render");
         assert!(pixels[0].z > pixels[0].x, "the sky is bluer than it is red");
     }
 }
