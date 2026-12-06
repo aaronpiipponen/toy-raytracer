@@ -2,14 +2,15 @@
 
 ## Next action
 
-Make the `phase_subagent` call for held phase A2, then follow the coordinator hold (start nothing
-else; wait for `RESOLVED` from plan-b, which leads the A2/B2 resolution).
+Wait for the A2r implementer (`phase_subagent`, phase `A2r`) to return its verification receipt, then
+run the `REVIEW AND ADVANCE` advancer for A2r.
 
 ## Current state
 
-A1 is done at `146f97a` and frozen to `done/A1-diffuse-and-metal-materials.md`; the A1 row is
-`done`. A2 is `active` with no phase file: the `HitRecord` face-side/material shape must be settled
-through the coordinator with plan-b's landed B1 contract before A2 is detailed. The A2/B2 hold is
-armed, plan-b leads. `docs-pass.md` holds one release-pass item.
+A1 is done at `146f97a`. The A2/B2 overlap is resolved by the shared design in
+`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-B2.md`; A2r is active, detailed in
+`phases/A2r-adopt-the-face-side-hit-record.md`, and has passed the orchestrator acceptance check. Its
+implementer is running. A2 is planned again and will be detailed after A2r. `docs-pass.md` holds one
+release-pass item.
 
 ## Learned rules
