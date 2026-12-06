@@ -81,7 +81,7 @@
 - [ ] The note exists under `AGENT-INSTRUCTIONS/PLANS/plan-c/findings/` with the run date in its name and the surveyed head recorded.
 - [ ] The note carries a `Release merge resolution` section naming the pair, the shared design path, plan-c's existing contract, plan-a's interim contract, the target `src/main.rs` and the release-merge obligation.
 - [ ] Every path, signature, constant and test name in the section matches current source or the shared design.
-- [ ] No product, test or permanent-doc file changed; `git status --porcelain` in the plan-c worktree shows only the intended note.
+- [ ] No product, test or permanent-doc file changed; `git status --porcelain` in the plan-c worktree shows only the intended plan files.
 - [ ] `docs-pass.md` still holds its rendered-image fallback item and gains no entry.
 - [ ] Z1's survey method is unchanged, and its phase file records that the survey keeps the existing resolution section when it writes the note.
 - [ ] Z1's survey findings, cross-check verdicts and evidence render are left to Z1.

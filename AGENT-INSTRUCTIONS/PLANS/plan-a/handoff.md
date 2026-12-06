@@ -2,16 +2,16 @@
 
 ## Next action
 
-Make the `phase_subagent` call for held phase A3, then follow the coordinator hold: start nothing
-else, wait for plan-c (leader) to send `RESOLVED` naming the A3r resolution phase, run the acceptance
-check on it and continue.
+Wait for the A3r implementer (`phase_subagent`, phase `A3r`) to return its verification receipt, then
+run the `REVIEW AND ADVANCE` advancer for A3r. That advancer must record A3 as satisfied by A3r
+(never run A3 again, so the determinism test is added once) and detail Z1.
 
 ## Current state
 
-A1 (`146f97a`), A2r (`58c23a4`) and A2 (`01abb33`) are done and frozen. A3 is active, detailed in
-`phases/A3-samples-per-pixel.md` and has passed the orchestrator acceptance check; its implementer
-start is held against plan-c's output work (plan-c leads). `docs-pass.md` holds one release-pass item.
-The advancer noted for Z1 detailing that its TODOs name `ops-scout`; reconcile the scout agent name at
-that point.
+A1 (`146f97a`), A2r (`58c23a4`) and A2 (`01abb33`) are done. The A3/Z1 overlap is resolved by
+`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A3+plan-c-Z1.md`; A3r is active, detailed in
+`phases/A3r-samples-per-pixel-resolution.md` and has passed the orchestrator acceptance check. Its
+implementer is running. A3 stays `planned` only until A3r is advanced. The release merge (not this
+plan) resolves `src/main.rs` to the shared design. `docs-pass.md` holds one release-pass item.
 
 ## Learned rules

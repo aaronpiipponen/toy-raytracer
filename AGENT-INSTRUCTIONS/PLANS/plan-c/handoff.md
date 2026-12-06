@@ -2,19 +2,23 @@
 
 ## Next action
 
-After the resolution advancer returns, run the acceptance check on both resolution phase files
-(`plan-c/phases/Z1r-*` and `plan-a/phases/A3r-*`), call `channel_close` naming plan-a's file once
-both pass, then run plan-c's resolution phase and resume the Z1 survey and its user acceptance.
+Spawn a fresh `phase-advancer` in `REVIEW AND ADVANCE` mode for Z1r (compress it, flip its row,
+promote Z1). Then finish Z1: write the survey findings into the existing note from the saved
+returns, render evidence is already at `/tmp/opencode/survey-final.png`, and put the note and image
+to the user for acceptance.
 
 ## Current state
 
-C1 (`done/`, head `55517b0`) and C3 (`done/`, head `9167690`) are complete. Z1 is detailed and was
-held because it overlaps plan-a's A3 on `render`/`to_byte` in `src/main.rs`. The pair
-`plan-a-A3+plan-c-Z1` is settled: both orchestrators agreed the shared design in
-`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A3+plan-c-Z1.md` (plan-c leads). The four Z1 area surveys
-and the cross-check are saved in `/tmp/opencode/plan-c-survey-returns.md` and
+C1 (`done/`, head `55517b0`) and C3 (`done/`, head `9167690`) are complete. The pair
+`plan-a-A3+plan-c-Z1` is settled (`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A3+plan-c-Z1.md`,
+plan-c leads) and the channel is closed; plan-a has its RESOLVED message. Z1r is executed: the
+note `findings/closing-survey-2026-12-06.md` exists with the surveyed head and the
+`Release merge resolution` section; no product change. Saved survey returns are in
+`/tmp/opencode/plan-c-survey-returns.md`, cross-check in
 `/tmp/opencode/plan-c-survey-crosscheck.md`; cross-check found no product defect, only minor
-test-proof/doc gaps. The evidence render is `/tmp/opencode/survey-final.png`. Z1's survey note is
-not written yet.
+test-proof and documentation gaps (CRC/Adler test oracle duplication, usage-line and empty-stdout
+assertions, default `render.png` untested, multi-block PNG path and chunk order not exercised, C3
+done-contract first-row percentage wording, `docs-pass.md` PPM-sentence ambiguity). The evidence
+render `/tmp/opencode/survey-final.png` is 400x200, empty stdout, `100%` stderr line.
 
 ## Learned rules
