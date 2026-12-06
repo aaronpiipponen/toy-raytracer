@@ -72,8 +72,8 @@ impl Dielectric {
 impl Material for Dielectric {
     fn scatter(&self, ray_in: &Ray, hit: &HitRecord, rng: &mut Rng) -> Option<(Colour, Ray)> {
         let unit_direction = ray_in.direction.unit();
-        let entering = unit_direction.dot(hit.normal) < 0.0;
-        let normal = if entering { hit.normal } else { -hit.normal };
+        let normal = hit.normal;
+        let entering = hit.front_face;
         let eta_ratio = if entering {
             1.0 / self.refractive_index
         } else {
@@ -130,13 +130,16 @@ mod tests {
     use super::*;
     use std::rc::Rc;
 
-    fn hit_with(normal: Vec3, material: Rc<dyn Material>) -> HitRecord {
-        HitRecord {
-            t: 1.0,
-            point: Vec3::new(0.0, 0.0, -1.0),
-            normal,
+    fn hit_with(ray: &Ray, outward_normal: Vec3, material: Rc<dyn Material>) -> HitRecord {
+        HitRecord::new(
+            ray,
+            1.0,
+            Vec3::new(0.0, 0.0, -1.0),
+            outward_normal,
+            0.0,
+            0.0,
             material,
-        }
+        )
     }
 
     #[test]
@@ -144,8 +147,8 @@ mod tests {
         let albedo = Colour::new(0.7, 0.3, 0.3);
         let material = Lambertian::new(albedo);
         let normal = Vec3::new(0.0, 0.0, 1.0);
-        let hit = hit_with(normal, Rc::new(Lambertian::new(albedo)));
         let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
+        let hit = hit_with(&ray, normal, Rc::new(Lambertian::new(albedo)));
         let mut rng = Rng::new(7);
         for _ in 0..3 {
             let (attenuation, scattered) = material
@@ -164,8 +167,8 @@ mod tests {
         let albedo = Colour::new(0.8, 0.8, 0.8);
         let material = Metal::new(albedo, 0.0);
         let normal = Vec3::new(0.0, 0.0, 1.0);
-        let hit = hit_with(normal, Rc::new(Metal::new(albedo, 0.0)));
         let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
+        let hit = hit_with(&ray, normal, Rc::new(Metal::new(albedo, 0.0)));
         let mut rng = Rng::new(7);
         let (attenuation, scattered) = material
             .scatter(&ray, &hit, &mut rng)
@@ -180,20 +183,27 @@ mod tests {
     #[test]
     fn a_metal_reflection_into_the_surface_is_absorbed() {
         let albedo = Colour::new(0.8, 0.8, 0.8);
-        let material = Metal::new(albedo, 0.0);
-        let normal = Vec3::new(0.0, 0.0, -1.0);
-        let hit = hit_with(normal, Rc::new(Metal::new(albedo, 0.0)));
-        let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
+        let material = Metal::new(albedo, 1.0);
+        let normal = Vec3::new(0.0, 0.0, 1.0);
+        let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 0.0, -0.001));
+        let hit = hit_with(&ray, normal, Rc::new(Metal::new(albedo, 1.0)));
         let mut rng = Rng::new(7);
-        assert!(material.scatter(&ray, &hit, &mut rng).is_none());
+        let mut absorbed = false;
+        for _ in 0..32 {
+            if material.scatter(&ray, &hit, &mut rng).is_none() {
+                absorbed = true;
+                break;
+            }
+        }
+        assert!(absorbed, "a fuzzed reflection can point into the surface");
     }
 
     #[test]
     fn a_glass_ray_leaving_beyond_the_critical_angle_reflects() {
         let material = Dielectric::new(1.5);
         let normal = Vec3::new(0.0, 0.0, 1.0);
-        let hit = hit_with(normal, Rc::new(Dielectric::new(1.5)));
         let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.8, 0.0, 0.6));
+        let hit = hit_with(&ray, normal, Rc::new(Dielectric::new(1.5)));
         let mut rng = Rng::new(7);
         let (attenuation, scattered) = material
             .scatter(&ray, &hit, &mut rng)
@@ -209,8 +219,8 @@ mod tests {
     fn a_glass_ray_entering_refracts_toward_the_normal() {
         let material = Dielectric::new(1.5);
         let normal = Vec3::new(0.0, 0.0, 1.0);
-        let hit = hit_with(normal, Rc::new(Dielectric::new(1.5)));
         let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.6, 0.0, -0.8));
+        let hit = hit_with(&ray, normal, Rc::new(Dielectric::new(1.5)));
         let mut rng = Rng::new(7);
         let (attenuation, scattered) = material
             .scatter(&ray, &hit, &mut rng)
