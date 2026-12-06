@@ -14,8 +14,8 @@
 
 | Phase | Title | Status | Gate level | Depends on | Phase file | Exit state | Move-on gate |
 |---|---|---|---|---|---|---|---|
-| A1 | Diffuse and metal materials | active | standard | - | phases/A1-diffuse-and-metal-materials.md | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
-| A2 | Glass | planned | standard | A1 | - | a glass sphere refracts | gates green, rendered image shows a glass sphere |
+| A1 | Diffuse and metal materials | done | standard | - | done/A1-diffuse-and-metal-materials.md | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
+| A2 | Glass | blocked | standard | A1 | - | a glass sphere refracts | gates green, rendered image shows a glass sphere |
 | A3 | Samples per pixel | planned | standard | A1 | - | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
 | Z1 | Closing survey and user acceptance | planned | minimal | A1 + A2 + A3 | - | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
 
@@ -46,11 +46,7 @@ radius. `src/rng.rs` exists and is unused.
 
 ### A1 - Diffuse and metal materials
 
-`src/material.rs` with the `Material` trait and two materials, diffuse (`Lambertian`, an albedo)
-and metal (`Metal`, an albedo and a fuzz factor). `HitRecord` gains the hit object's material;
-`Sphere` gains a material and puts it on the record. The render loop in `src/main.rs` follows
-scattered rays up to 50 bounces and applies gamma 2 on output. The scene gives the centre sphere a
-diffuse material, the ground a diffuse material, and adds a metal sphere.
+**Status:** done. See `done/A1-diffuse-and-metal-materials.md` for the frozen contract.
 
 ### A2 - Glass
 
