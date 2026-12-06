@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img"
+     aria-labelledby="t d" font-family="system-ui, sans-serif">
+  <title id="t">Render pipeline</title>
+  <desc id="d">One pixel sample travels from the camera ray through the scene list, hit record and material scatter into the bounce loop, then the averaged pixel is written as PNG or PPM, and a ray that misses the scene returns the sky gradient to the pixel average.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a3a4b8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="720" rx="12" fill="#232434"/>
+
+  <rect x="80" y="48" width="280" height="64" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="220" y="74" text-anchor="middle" font-size="16" fill="#ececf2">Camera ray</text>
+  <text x="220" y="96" text-anchor="middle" font-size="14" fill="#a3a4b8">one jittered sample</text>
+
+  <rect x="80" y="144" width="280" height="64" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="220" y="170" text-anchor="middle" font-size="16" fill="#ececf2">Scene list</text>
+  <text x="220" y="192" text-anchor="middle" font-size="14" fill="#a3a4b8">box test, nearest hit</text>
+
+  <rect x="80" y="240" width="280" height="64" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="220" y="266" text-anchor="middle" font-size="16" fill="#ececf2">Hit record</text>
+  <text x="220" y="288" text-anchor="middle" font-size="14" fill="#a3a4b8">distance, normal, texture</text>
+
+  <rect x="80" y="336" width="280" height="64" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="220" y="362" text-anchor="middle" font-size="16" fill="#ececf2">Material scatter</text>
+  <text x="220" y="384" text-anchor="middle" font-size="14" fill="#a3a4b8">attenuation, scattered ray</text>
+
+  <rect x="80" y="432" width="280" height="64" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="220" y="458" text-anchor="middle" font-size="16" fill="#ececf2">Bounce loop</text>
+  <text x="220" y="480" text-anchor="middle" font-size="14" fill="#a3a4b8">limit 50, black at the limit</text>
+
+  <rect x="80" y="528" width="280" height="64" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="220" y="554" text-anchor="middle" font-size="16" fill="#ececf2">Pixel sample average</text>
+  <text x="220" y="576" text-anchor="middle" font-size="14" fill="#a3a4b8">mean over the samples</text>
+
+  <rect x="80" y="624" width="280" height="64" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="220" y="650" text-anchor="middle" font-size="16" fill="#ececf2">Write image</text>
+  <text x="220" y="672" text-anchor="middle" font-size="14" fill="#a3a4b8">PNG or PPM</text>
+
+  <rect x="600" y="144" width="280" height="64" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="740" y="170" text-anchor="middle" font-size="16" fill="#ececf2">Sky on a miss</text>
+  <text x="740" y="192" text-anchor="middle" font-size="14" fill="#a3a4b8">gradient by direction</text>
+
+  <path d="M220 112 V144" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M220 208 V240" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M220 304 V336" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M220 400 V432" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M220 496 V528" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M220 592 V624" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M360 176 H600" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M740 208 V560 H360" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M360 464 H420 V368 H360" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="480" y="162" text-anchor="middle" font-size="14" fill="#a3a4b8">miss</text>
+  <text x="430" y="420" text-anchor="start" font-size="14" fill="#a3a4b8">up to 50 bounces</text>
+  <text x="232" y="516" text-anchor="start" font-size="14" fill="#a3a4b8">returned colour</text>
+</svg>
