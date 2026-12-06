@@ -2,16 +2,16 @@
 
 ## Next action
 
-Start B1's implementer with `phase_subagent B1`. The orchestrator acceptance check of
-`phases/B1-face-side-and-texture-coordinates.md` passed; the phase is standard product work, test
-budget respected (2 new test functions, 1 adapted, cap 3).
+`phase-advancer` in REVIEW AND ADVANCE for B1, then detail and implement B2 (held by the
+coordinator pair `plan-a-A2+plan-b-B2`).
 
 ## Current state
 
-The plan is scoped. B1 is `active`, detailed in
-`phases/B1-face-side-and-texture-coordinates.md` and accepted. No code is implemented yet.
-B2 and B3 are scoped, Z1 is the closing survey. `full-plan.md` Z1 note path corrected to the
-plan's `findings/`.
+B1 implemented on branch `plan-b`: commits `c76813f` (code) and `cc1abf2` (wording-only doc
+comment), base `e180476`, tested head `cc1abf2`. Implementer receipt: 7 tests pass, build, clippy,
+fmt, `git diff --check` pass, rendered PPM byte-identical to base, no docs change needed, no user
+test. B1 is `active` until the advancer compresses it. B2 and B3 are scoped; B2 is now under the
+coordinator hold. Z1 is the closing survey.
 
 ## Learned rules
 

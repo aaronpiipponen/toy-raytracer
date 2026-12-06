@@ -2,15 +2,14 @@
 
 ## Next action
 
-Start C1's implementer with `phase_subagent` for phase id `C1`. The orchestrator acceptance check
-passed on `phases/C1-png-writer-and-command-line.md`.
+Spawn `phase-advancer` in `REVIEW AND ADVANCE` mode for C1 of plan-c, with the implementer receipt
+(base `e180476`, tested head `4180a90`).
 
 ## Current state
 
-C1 (PNG writer and command line) is `active`, detailed and accepted; no code is implemented yet.
-C2 is `not applicable` (folded into C1). C3 (progress line) and Z1 (closing survey) are planned.
-`docs-pass.md` holds the release item for the shared `gates.md` fallback sentence, and
-`autonomous-decisions.md` records the format-precedence decision. I corrected C1's stale
-`gates.md` wording in `full-plan.md` to match binding design rule 8.
+C1 (PNG writer and command line) is implemented, verified and committed at `4180a90`; implementer
+review ran clean; user test not required. Awaiting advancer review to compress the phase into
+`done/C1-...` and flip the status row before C3. C3 (progress line) and Z1 (closing survey) remain
+planned. `docs-pass.md` holds the release item for the shared `gates.md` fallback sentence.
 
 ## Learned rules
