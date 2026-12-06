@@ -60,7 +60,7 @@ fn scene() -> HittableList {
 /// Return every pixel's colour, row by row from the top.
 ///
 /// Each pixel averages the same ray over `samples` samples because the ray is not
-/// jittered yet.
+/// jittered.
 fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
     let world = scene();
     let camera = Camera::new(width as f64 / height as f64);

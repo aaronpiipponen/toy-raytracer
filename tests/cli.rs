@@ -205,7 +205,8 @@ fn writes_a_png_whose_pixels_match_the_ppm_render() {
     let ppm_pixels = read_ppm(&fs::read(&ppm_path).unwrap());
     assert_eq!(ppm_pixels.len(), 32, "PPM pixel count");
 
-    for index in [0, 16, 31] {
+    // Index 0 is sky, 11 a sphere pixel, 16 ground and 31 sky again.
+    for index in [0, 11, 16, 31] {
         assert_eq!(
             png_pixels[index], ppm_pixels[index],
             "pixel {index} differs between PNG and PPM"
