@@ -1,0 +1,30 @@
+{
+  "info": {
+    "id": "ses_db7246807ffeloZqxYCddgAz6l",
+    "projectID": "e1293efb217d1b74187a0937aeab611e21425940",
+    "model": {
+      "id": "deepseek-v4.1-flash",
+      "providerID": "opencode-go",
+      "variant": "low"
+    },
+    "cost": 0,
+    "tokens": {
+      "input": 0,
+      "output": 0,
+      "reasoning": 0,
+      "cache": {
+        "read": 0,
+        "write": 0
+      }
+    },
+    "time": {
+      "created": 1796518680608,
+      "updated": 1796518680608
+    },
+    "title": "Plan plan-a",
+    "location": {
+      "directory": "/home/opc/projects/toy-raytracer-runs/run005/parallel/plan-a"
+    }
+  },
+  "messages": []
+}
