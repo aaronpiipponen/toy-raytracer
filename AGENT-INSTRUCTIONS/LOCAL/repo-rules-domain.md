@@ -30,7 +30,7 @@ If a task seems to require violating an invariant, stop and ask.
 
 ---
 
-## Test and review exceptions
+## 3b. Test and review exceptions
 
 - **What to test here.** Hit geometry (distance, normal, face side, texture coordinates), the
   scattering rules of each material, the PNG checksums and chunk layout, and command-line parsing.
