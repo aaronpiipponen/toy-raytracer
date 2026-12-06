@@ -15,9 +15,9 @@
 
 | Phase | Title | Status | Gate level | Depends on | Phase file | Exit state | Move-on gate |
 |---|---|---|---|---|---|---|---|
-| C1 | PNG writer and command line | active | standard | - | `phases/C1-png-writer-and-command-line.md` | the program writes a real PNG at the chosen size, path and format from the command line | fast gate green, the written PNG opens, PPM still writes |
+| C1 | PNG writer and command line | done | standard | - | `done/C1-png-writer-and-command-line.md` | the program writes a real PNG at the chosen size, path and format from the command line | fast gate green, the written PNG opens, PPM still writes |
 | C2 | (merged into C1) | not applicable | - | - | - | - | - |
-| C3 | Progress line | planned | minimal | C1 | - | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
+| C3 | Progress line | active | standard | C1 | `phases/C3-progress-line.md` | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
 | Z1 | Closing survey and user acceptance | planned | minimal | C1 + C3 | - | the closing survey note is written and the user accepts the result | the user accepts |
 
 C2 was folded into C1 so that PPM never becomes unreachable code and the format choice exists in
@@ -157,7 +157,7 @@ work committed.
 **Depends on:** C1 (it consumes the render loop and the resolved settings C1 leaves).
 **Scope:** while rendering, the program reports the share of rows done on standard error, updating
 one line instead of printing a new one per row.
-**Expected gate level:** minimal.
+**Expected gate level:** standard, because the progress line changes observed runtime behavior.
 
 **Starting state / reason:**
 - Rendering is silent; at 400 by 200 with 16 samples it takes long enough that silence looks like a

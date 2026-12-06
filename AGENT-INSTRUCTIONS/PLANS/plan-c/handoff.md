@@ -2,15 +2,14 @@
 
 ## Next action
 
-Spawn a fresh `phase-advancer` for `REVIEW AND ADVANCE` on phase C1 (commit `32938e6`).
+Start C3's implementer with `phase_subagent` and phase id `C3`.
 
 ## Current state
 
-C1 is implemented and committed on branch `plan-c` at `32938e6` (base `e180476`); receipt is all
-green, user test not required, review loop finished. Awaiting the advancer's review, C1 compression to
-`done/` and status advancement, and its C3 detail handoff. C2 is `not applicable`; C3 and Z1 are
-`planned`. `docs-pass.md` holds the `gates.md` release item; `autonomous-decisions.md` holds the
-`--format`-wins decision.
+C1 is done and frozen in `done/C1-png-writer-and-command-line.md`. C3
+(`phases/C3-progress-line.md`) is active, detailed at gate level `standard` and passed the
+orchestrator acceptance check. C2 is `not applicable`; Z1 is `planned`. `docs-pass.md` holds the
+`gates.md` release item; `autonomous-decisions.md` holds the `--format`-wins decision.
 
 ## Learned rules
 
