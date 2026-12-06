@@ -1,0 +1,137 @@
+{
+ "run": "run005/serial",
+ "started": 1796519114000,
+ "ended": 1796520295000,
+ "stalled": true,
+ "sessions": [
+  {
+   "id": "ses_db71dc9f5ffeTSybrmFOBIF9v8",
+   "parent": null,
+   "role": "plan",
+   "title": "Plan plan-a",
+   "key": null,
+   "created": 1796519114253,
+   "ended": 1796520297867,
+   "tokens": {
+    "uncached_read": 76406,
+    "cached_read": 1130624,
+    "uncached_write": 13862,
+    "cached_write": 0
+   },
+   "cost": 0.02317
+  },
+  {
+   "id": "ses_db71d10f3ffeg4d3jwaD004QgB",
+   "parent": "ses_db71dc9f5ffeTSybrmFOBIF9v8",
+   "role": "phase-implementer",
+   "title": "Implement phase A1",
+   "key": null,
+   "created": 1796519161615,
+   "ended": 1796519548524,
+   "tokens": {
+    "uncached_read": 74569,
+    "cached_read": 1591552,
+    "uncached_write": 21936,
+    "cached_write": 0
+   },
+   "cost": 0.029122
+  },
+  {
+   "id": "ses_db71b0c80ffee1X4mIwymlfH2e",
+   "parent": "ses_db71d10f3ffeg4d3jwaD004QgB",
+   "role": "phase-implementation-reviewer",
+   "title": "Review phase A1 implementation",
+   "key": null,
+   "created": 1796519293852,
+   "ended": 1796519443023,
+   "tokens": {
+    "uncached_read": 59579,
+    "cached_read": 27264,
+    "uncached_write": 12568,
+    "cached_write": 0
+   },
+   "cost": 0.016559
+  },
+  {
+   "id": "ses_db7184733ffehtptHGf6J5l7gR",
+   "parent": "ses_db71d10f3ffeg4d3jwaD004QgB",
+   "role": "phase-implementation-reviewer",
+   "title": "Second review of phase A1",
+   "key": null,
+   "created": 1796519475408,
+   "ended": 1796519538286,
+   "tokens": {
+    "uncached_read": 42252,
+    "cached_read": 34304,
+    "uncached_write": 7882,
+    "cached_write": 0
+   },
+   "cost": 0.01117
+  },
+  {
+   "id": "ses_db716ff40ffe5sge5uUgHJ91Gj",
+   "parent": "ses_db71dc9f5ffeTSybrmFOBIF9v8",
+   "role": "plan",
+   "title": "Review and advance phase A1",
+   "key": null,
+   "created": 1796519559363,
+   "ended": 1796519733583,
+   "tokens": {
+    "uncached_read": 82246,
+    "cached_read": 615552,
+    "uncached_write": 18853,
+    "cached_write": 0
+   },
+   "cost": 0.025495
+  },
+  {
+   "id": "ses_db713d44bffehstUUtPmfU0zzh",
+   "parent": "ses_db71dc9f5ffeTSybrmFOBIF9v8",
+   "role": "plan",
+   "title": "Detail active phase A2",
+   "key": null,
+   "created": 1796519766968,
+   "ended": 1796520270594,
+   "tokens": {
+    "uncached_read": 96299,
+    "cached_read": 1408000,
+    "uncached_write": 26595,
+    "cached_write": 0
+   },
+   "cost": 0.034626
+  },
+  {
+   "id": "ses_db710c9e8fferX4IJK5tUNwtlp",
+   "parent": "ses_db713d44bffehstUUtPmfU0zzh",
+   "role": "plan",
+   "title": "Audit A2 glass phase spec",
+   "key": null,
+   "created": 1796519966235,
+   "ended": 1796520257085,
+   "tokens": {
+    "uncached_read": 88322,
+    "cached_read": 222720,
+    "uncached_write": 35028,
+    "cached_write": 0
+   },
+   "cost": 0.034933
+  },
+  {
+   "id": "ses_db70bca92ffeuyyBeWSJ3ofOQu",
+   "parent": "ses_db71dc9f5ffeTSybrmFOBIF9v8",
+   "role": "phase-implementer",
+   "title": "Implement phase A2",
+   "key": null,
+   "created": 1796520293745,
+   "ended": 1796520296888,
+   "tokens": {
+    "uncached_read": 30519,
+    "cached_read": 0,
+    "uncached_write": 150,
+    "cached_write": 0
+   },
+   "cost": 0.004668
+  }
+ ],
+ "events": []
+}
