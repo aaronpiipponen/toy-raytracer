@@ -2,19 +2,18 @@
 
 ## Next action
 
-Spawn a fresh `phase-advancer` in `REVIEW AND ADVANCE` mode for C3 with the implementer
-receipt; then handle Z1 (closing survey) and put the result to the user for acceptance.
+Execute Z1 (orchestrator-run, no `phase_subagent`): confirm HEAD, run four parallel
+read-only `ops-scout` area surveys, one cross-checking `ops-scout`, render the evidence
+image, write `findings/closing-survey-<date>.md`, then put the note and render to the user
+for acceptance.
 
 ## Current state
 
-C1 is done (`done/C1-png-writer-and-command-line.md`, head `55517b0`). C3 is implemented
-at commit `9167690` (base `55517b0`): `render` returns `io::Result<Vec<Colour>>`, writes
-`\r<percent>%` per row to stderr and terminates the line; `run` propagates the error; the
-two unit tests adapted. Verification green: build, tests (5 unit + 3 CLI), clippy, fmt,
-`git diff --check`; rendered-image gate shows empty stdout, 40 CRs ending in newline on
-stderr, `cmp` identical to the C1 render, PNG opens at 80x40. Test budget 0 added, 2
-changed. One review pass, no real finding. The advancer must compress C3 into
-`done/C3-progress-line.md` and flip its row, then detail Z1. `docs-pass.md` holds one
-release item; `autonomous-decisions.md` holds the format-precedence decision.
+C1 (`done/`, head `55517b0`) and C3 (`done/`, head `9167690`) are complete and verified.
+Z1 is detailed at `phases/Z1-closing-survey-and-user-acceptance.md` and passed the
+orchestrator acceptance check: four area scouts in parallel, one cross-check, orchestrator
+writes one dated note, nothing fixed, no test functions, no record machinery beyond the
+note. HEAD `9167690`, worktree clean. `docs-pass.md` holds one release item (`gates.md`
+stale fallback sentence). The plan is not archived; the release closes it.
 
 ## Learned rules
