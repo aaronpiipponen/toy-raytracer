@@ -19,7 +19,7 @@
 | A2 | Glass | done | standard | A2r | done/A2-glass.md | a glass sphere refracts | gates green, rendered image shows a glass sphere |
 | A3r | Samples per pixel resolution | done | standard | A1 + A2 + `PLANS/shared/plan-a-A3+plan-c-Z1.md` | done/A3r-samples-per-pixel-resolution.md | each pixel averages jittered samples on plan-a's interim branch | fast gate green, edges are smooth in the rendered image |
 | A3 | Samples per pixel | done | standard | A1 | done/A3r-samples-per-pixel-resolution.md | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
-| Z1 | Closing survey and user acceptance | active | minimal | A1 + A2 + A3 | `phases/Z1-closing-survey-and-user-acceptance.md` | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
+| Z1 | Closing survey and user acceptance | done | minimal | A1 + A2 + A3 | done/Z1-closing-survey-and-user-acceptance.md | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
 
 ## How to implement this plan
 

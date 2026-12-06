@@ -8,9 +8,19 @@ the orchestrator from those saved returns and the final render. The branch is th
 side of the release design: PPM to standard output, `Vec<Colour>` render, private `to_byte`,
 no command line, progress line or PNG writer.
 
+## Remediation after acceptance (2026-12-06)
+
+The user accepted the survey and approved two behaviour-neutral cleanups. Commit `1bbccc5` on
+branch `plan-a` removes the stale `#[allow(dead_code)]` on `front_face` (F2) and changes
+`the_top_row_is_sky` to render a 20x10 image at four samples instead of the full frame (F1). The
+fast gate passes (12 tests, build, clippy, fmt, diff check) and the release render is byte-identical
+to the accepted image. F1 and F2 are closed; F3 to F6 remain reported and were not fixed. The two
+release documentation items are recorded in `docs-pass.md`.
+
 ## Confirmed findings
 
 ### F1 - Medium - the sky test renders a full frame to check one pixel
+- Status: fixed in `1bbccc5`.
 - Evidence: `src/main.rs:134-137` calls `render(WIDTH, HEIGHT, SAMPLES)` (200x100, 16
   samples, up to 50 bounces) and asserts only `pixels[0]`.
 - Rule: `AGENT-INSTRUCTIONS/LOCAL/repo-rules-domain.md:37` says rendering tests check a few
@@ -21,6 +31,7 @@ no command line, progress line or PNG writer.
   full default render for one assertion, and the test drifts from the workspace rule.
 
 ### F2 - Low - stale `#[allow(dead_code)]` on `front_face`
+- Status: fixed in `1bbccc5`.
 - Evidence: `src/hittable.rs:16-17` still suppresses dead-code for `pub front_face`; the field
   is read in production at `src/material.rs:74` inside `Dielectric::scatter`.
 - Contract: the A2r frozen contract (`done/A2r-adopt-the-face-side-hit-record.md:10`) says the

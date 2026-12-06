@@ -14,9 +14,10 @@
   The same generator feeds the pixel jitter and every material bounce.
 - `main` calls `render(WIDTH, HEIGHT, SAMPLES)` and writes the result with `write_ppm` to standard
   output. The scene, camera, materials, bounce loop, gamma and `to_byte` visibility are unchanged.
-- Tests: `src/main.rs` `the_top_row_is_sky` calls `render(WIDTH, HEIGHT, SAMPLES)` with its assertion
-  unchanged, and `rendering_twice_with_the_same_seed_gives_the_same_pixels` calls `render(20, 10, 4)`
-  twice and asserts the pixel vectors are equal. Test budget: 1 added, 0 deleted.
+- Tests: `src/main.rs` `the_top_row_is_sky` renders a 20 by 10 image at four samples with its
+  assertion unchanged (shrunk from the full frame after the closing survey), and
+  `rendering_twice_with_the_same_seed_gives_the_same_pixels` calls `render(20, 10, 4)` twice and
+  asserts the pixel vectors are equal. Test budget: 1 added, 0 deleted.
 - `docs/requirements.md` item 5 states this behavior, so no documentation page changed.
 - The branch stays interim: `Vec<Colour>` return, PPM on standard output, private `to_byte`, no command
   line, no progress line, no PNG writer and no plan-c symbol. At the release merge `src/main.rs`
