@@ -1,15 +1,12 @@
 {
- "run": "run003",
  "started": 1795479637325,
  "ended": 1795506077890,
- "stalled": false,
  "sessions": [
   {
    "id": "ses_df512f2c1ffesUgk0sDYk9NEsK",
    "parent": null,
    "role": null,
    "title": "User",
-   "key": null,
    "created": 1795479637325,
    "ended": 1795479637325,
    "tokens": {
@@ -25,7 +22,6 @@
    "parent": null,
    "role": "plan",
    "title": "Plan plan-a",
-   "key": null,
    "created": 1795479641863,
    "ended": 1795487477319,
    "tokens": {
@@ -41,7 +37,6 @@
    "parent": null,
    "role": "plan",
    "title": "Plan plan-b",
-   "key": null,
    "created": 1795479643021,
    "ended": 1795485177720,
    "tokens": {
@@ -57,7 +52,6 @@
    "parent": null,
    "role": "plan",
    "title": "Plan plan-c",
-   "key": null,
    "created": 1795479644178,
    "ended": 1795482917315,
    "tokens": {
@@ -73,7 +67,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "plan",
    "title": "Detail active phase B1",
-   "key": null,
    "created": 1795479674239,
    "ended": 1795479901107,
    "tokens": {
@@ -89,7 +82,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Detail active phase A1",
-   "key": null,
    "created": 1795479736042,
    "ended": 1795479992653,
    "tokens": {
@@ -105,7 +97,6 @@
    "parent": "ses_df5122355ffeqmtDH0GXuWM6HT",
    "role": "conflict-investigator",
    "title": "plan-a vs plan-b overlap",
-   "key": null,
    "created": 1795479760146,
    "ended": 1795479776144,
    "tokens": {
@@ -121,7 +112,6 @@
    "parent": "ses_df5126284ffe5bTxYkXPpEUc1o",
    "role": "plan",
    "title": "Audit B1 phase spec",
-   "key": null,
    "created": 1795479764184,
    "ended": 1795479893157,
    "tokens": {
@@ -137,7 +127,6 @@
    "parent": "ses_df512d7f0ffexMfqnde6RhwXoc",
    "role": "plan",
    "title": "Detail active phase C1",
-   "key": null,
    "created": 1795479801766,
    "ended": 1795480090286,
    "tokens": {
@@ -153,7 +142,6 @@
    "parent": "ses_df511712dffeKqMZXjigRjv9Fa",
    "role": "plan",
    "title": "Audit A1 phase document",
-   "key": null,
    "created": 1795479860230,
    "ended": 1795479987309,
    "tokens": {
@@ -169,7 +157,6 @@
    "parent": "ses_df510705dffe5nZMMNMpXMhfAu",
    "role": "plan",
    "title": "Audit C1 phase detail",
-   "key": null,
    "created": 1795479933686,
    "ended": 1795480058527,
    "tokens": {
@@ -185,7 +172,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "plan",
    "title": "Detail B1 resolution phase",
-   "key": null,
    "created": 1795480161477,
    "ended": 1795480390964,
    "tokens": {
@@ -201,7 +187,6 @@
    "parent": "ses_df512d7f0ffexMfqnde6RhwXoc",
    "role": "plan",
    "title": "Correct C1 gates.md scope",
-   "key": null,
    "created": 1795480194391,
    "ended": 1795480275505,
    "tokens": {
@@ -217,7 +202,6 @@
    "parent": null,
    "role": null,
    "title": "Lock holder",
-   "key": null,
    "created": 1795480201148,
    "ended": 1795480225505,
    "tokens": {
@@ -233,7 +217,6 @@
    "parent": null,
    "role": null,
    "title": "Lock contender",
-   "key": null,
    "created": 1795480217524,
    "ended": 1795480220448,
    "tokens": {
@@ -249,7 +232,6 @@
    "parent": "ses_df50a72acffeTVC2Qp2uUlfCxk",
    "role": "plan",
    "title": "Delta audit C1 corrective detail",
-   "key": null,
    "created": 1795480230227,
    "ended": 1795480264769,
    "tokens": {
@@ -265,7 +247,6 @@
    "parent": "ses_df50af34dffe5E4XnFhxRXRiml",
    "role": "plan",
    "title": "Audit B1r resolution phase",
-   "key": null,
    "created": 1795480269755,
    "ended": 1795480350036,
    "tokens": {
@@ -281,7 +262,6 @@
    "parent": "ses_df512d7f0ffexMfqnde6RhwXoc",
    "role": "phase-implementer",
    "title": "Implement phase C1",
-   "key": null,
    "created": 1795480288802,
    "ended": 1795480470929,
    "tokens": {
@@ -297,7 +277,6 @@
    "parent": "ses_df50af34dffe5E4XnFhxRXRiml",
    "role": "plan",
    "title": "Delta re-audit B1r fix",
-   "key": null,
    "created": 1795480367625,
    "ended": 1795480374038,
    "tokens": {
@@ -313,7 +292,6 @@
    "parent": "ses_df50901e1ffeqRnUVhAmCzp2ZU",
    "role": "phase-implementation-reviewer",
    "title": "Review phase C1 implementation",
-   "key": null,
    "created": 1795480378266,
    "ended": 1795480436034,
    "tokens": {
@@ -329,7 +307,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Detail pair resolution phase",
-   "key": null,
    "created": 1795480465258,
    "ended": 1795480604505,
    "tokens": {
@@ -345,7 +322,6 @@
    "parent": "ses_df512d7f0ffexMfqnde6RhwXoc",
    "role": "plan",
    "title": "Review and advance C1",
-   "key": null,
    "created": 1795480480533,
    "ended": 1795480662105,
    "tokens": {
@@ -361,7 +337,6 @@
    "parent": "ses_df5122355ffeqmtDH0GXuWM6HT",
    "role": "conflict-investigator",
    "title": "plan-a vs plan-b re-check",
-   "key": null,
    "created": 1795480487972,
    "ended": 1795480520001,
    "tokens": {
@@ -377,7 +352,6 @@
    "parent": "ses_df506509bffeOWwn7098UDym74",
    "role": "plan",
    "title": "Audit both resolution phase files",
-   "key": null,
    "created": 1795480521161,
    "ended": 1795480601560,
    "tokens": {
@@ -393,7 +367,6 @@
    "parent": "ses_df50614eeffeIR6qgGK7u2CBZ4",
    "role": "plan",
    "title": "Audit C3 progress-line phase",
-   "key": null,
    "created": 1795480569470,
    "ended": 1795480654272,
    "tokens": {
@@ -409,7 +382,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "phase-implementer",
    "title": "Implement phase B1r",
-   "key": null,
    "created": 1795480579202,
    "ended": 1795480711596,
    "tokens": {
@@ -425,7 +397,6 @@
    "parent": "ses_df5122355ffeqmtDH0GXuWM6HT",
    "role": "conflict-investigator",
    "title": "plan-a vs plan-c overlap",
-   "key": null,
    "created": 1795480579492,
    "ended": 1795480604892,
    "tokens": {
@@ -441,7 +412,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "phase-implementer",
    "title": "Implement phase A1r",
-   "key": null,
    "created": 1795480584701,
    "ended": 1795480813482,
    "tokens": {
@@ -457,7 +427,6 @@
    "parent": "ses_df5049382ffeSzJ8pI5DNS0nA6",
    "role": "phase-implementation-reviewer",
    "title": "Review plan-b phase B1r",
-   "key": null,
    "created": 1795480609335,
    "ended": 1795480626106,
    "tokens": {
@@ -473,7 +442,6 @@
    "parent": "ses_df5047e06ffevOPyveSY09ZrUW",
    "role": "phase-implementation-reviewer",
    "title": "Review plan-a A1r settlement",
-   "key": null,
    "created": 1795480625043,
    "ended": 1795480669421,
    "tokens": {
@@ -489,7 +457,6 @@
    "parent": "ses_df5049382ffeSzJ8pI5DNS0nA6",
    "role": "phase-implementation-reviewer",
    "title": "Re-review plan-b B1r",
-   "key": null,
    "created": 1795480633686,
    "ended": 1795480673324,
    "tokens": {
@@ -505,7 +472,6 @@
    "parent": "ses_df5049382ffeSzJ8pI5DNS0nA6",
    "role": "phase-implementation-reviewer",
    "title": "Third review plan-b B1r",
-   "key": null,
    "created": 1795480682320,
    "ended": 1795480706728,
    "tokens": {
@@ -521,7 +487,6 @@
    "parent": "ses_df5047e06ffevOPyveSY09ZrUW",
    "role": "phase-implementation-reviewer",
    "title": "Re-review plan-a A1r settlement",
-   "key": null,
    "created": 1795480693686,
    "ended": 1795480747433,
    "tokens": {
@@ -537,7 +502,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "plan",
    "title": "Review and advance B1r",
-   "key": null,
    "created": 1795480719733,
    "ended": 1795481268711,
    "tokens": {
@@ -553,7 +517,6 @@
    "parent": "ses_df5047e06ffevOPyveSY09ZrUW",
    "role": "phase-implementation-reviewer",
    "title": "Final review plan-a A1r settlement",
-   "key": null,
    "created": 1795480765223,
    "ended": 1795480805499,
    "tokens": {
@@ -569,7 +532,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Review and advance A1r",
-   "key": null,
    "created": 1795480823374,
    "ended": 1795480930298,
    "tokens": {
@@ -585,7 +547,6 @@
    "parent": "ses_df5026e8dffeDLWHg63fbtxnfv",
    "role": "plan",
    "title": "Audit B2 phase spec",
-   "key": null,
    "created": 1795481011313,
    "ended": 1795481245544,
    "tokens": {
@@ -601,7 +562,6 @@
    "parent": "ses_df512d7f0ffexMfqnde6RhwXoc",
    "role": "plan",
    "title": "Detail C3r resolution",
-   "key": null,
    "created": 1795481055589,
    "ended": 1795481198788,
    "tokens": {
@@ -617,7 +577,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Detail A1r2 settlement",
-   "key": null,
    "created": 1795481083387,
    "ended": 1795481357928,
    "tokens": {
@@ -633,7 +592,6 @@
    "parent": "ses_df4fce207ffeOLoNIOsKDl5aDs",
    "role": "plan",
    "title": "Audit A1r2 phase spec",
-   "key": null,
    "created": 1795481183903,
    "ended": 1795481342630,
    "tokens": {
@@ -649,7 +607,6 @@
    "parent": "ses_df5122355ffeqmtDH0GXuWM6HT",
    "role": "conflict-investigator",
    "title": "plan-a vs plan-b scene overlap",
-   "key": null,
    "created": 1795481220345,
    "ended": 1795481292547,
    "tokens": {
@@ -665,7 +622,6 @@
    "parent": "ses_df512d7f0ffexMfqnde6RhwXoc",
    "role": "phase-implementer",
    "title": "Implement phase C3",
-   "key": null,
    "created": 1795481224206,
    "ended": 1795481285209,
    "tokens": {
@@ -681,7 +637,6 @@
    "parent": "ses_df4fabbf8ffeZ5YDz6lPwdLqiO",
    "role": "phase-implementation-reviewer",
    "title": "Review C3 progress line",
-   "key": null,
    "created": 1795481261567,
    "ended": 1795481275740,
    "tokens": {
@@ -697,7 +652,6 @@
    "parent": "ses_df512d7f0ffexMfqnde6RhwXoc",
    "role": "plan",
    "title": "Review and advance C3",
-   "key": null,
    "created": 1795481294717,
    "ended": 1795481466003,
    "tokens": {
@@ -713,7 +667,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "phase-implementer",
    "title": "Implement phase A1r2",
-   "key": null,
    "created": 1795481366647,
    "ended": 1795481569014,
    "tokens": {
@@ -729,7 +682,6 @@
    "parent": "ses_df4f9a886ffe68TlfaE0UcJjWz",
    "role": "plan",
    "title": "Audit Z1 phase spec",
-   "key": null,
    "created": 1795481377343,
    "ended": 1795481456833,
    "tokens": {
@@ -745,7 +697,6 @@
    "parent": "ses_df4f88f90ffe28jz5oP5BuidRw",
    "role": "phase-implementation-reviewer",
    "title": "Review phase A1r2 implementation",
-   "key": null,
    "created": 1795481436654,
    "ended": 1795481492343,
    "tokens": {
@@ -761,7 +712,6 @@
    "parent": "ses_df512d7f0ffexMfqnde6RhwXoc",
    "role": "plan",
    "title": "Re-detail Z1 survey method",
-   "key": null,
    "created": 1795481493667,
    "ended": 1795481621317,
    "tokens": {
@@ -777,7 +727,6 @@
    "parent": "ses_df4f88f90ffe28jz5oP5BuidRw",
    "role": "phase-implementation-reviewer",
    "title": "Re-review phase A1r2 after fix",
-   "key": null,
    "created": 1795481517521,
    "ended": 1795481559900,
    "tokens": {
@@ -793,7 +742,6 @@
    "parent": "ses_df4f69f60ffeKPqmCqnAuMya4h",
    "role": "plan",
    "title": "Audit re-detailed Z1 phase",
-   "key": null,
    "created": 1795481540651,
    "ended": 1795481617303,
    "tokens": {
@@ -809,7 +757,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Review and advance A1r2",
-   "key": null,
    "created": 1795481579373,
    "ended": 1795481684007,
    "tokens": {
@@ -825,7 +772,6 @@
    "parent": "ses_df512d7f0ffexMfqnde6RhwXoc",
    "role": "plan",
    "title": "Survey PNG writer area",
-   "key": null,
    "created": 1795481631919,
    "ended": 1795481689224,
    "tokens": {
@@ -841,7 +787,6 @@
    "parent": "ses_df512d7f0ffexMfqnde6RhwXoc",
    "role": "plan",
    "title": "Survey command line area",
-   "key": null,
    "created": 1795481633543,
    "ended": 1795481681451,
    "tokens": {
@@ -857,7 +802,6 @@
    "parent": "ses_df512d7f0ffexMfqnde6RhwXoc",
    "role": "plan",
    "title": "Survey render and progress area",
-   "key": null,
    "created": 1795481635561,
    "ended": 1795481677859,
    "tokens": {
@@ -873,7 +817,6 @@
    "parent": "ses_df512d7f0ffexMfqnde6RhwXoc",
    "role": "plan",
    "title": "Survey documents area",
-   "key": null,
    "created": 1795481637424,
    "ended": 1795481811787,
    "tokens": {
@@ -889,7 +832,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Detail A1r3 and B2r",
-   "key": null,
    "created": 1795481772446,
    "ended": 1795482210104,
    "tokens": {
@@ -905,7 +847,6 @@
    "parent": "ses_df512d7f0ffexMfqnde6RhwXoc",
    "role": "plan",
    "title": "Cross-check survey findings",
-   "key": null,
    "created": 1795481829485,
    "ended": 1795481934916,
    "tokens": {
@@ -921,7 +862,6 @@
    "parent": "ses_df4f25e65ffebiabgyeTRqT3yZ",
    "role": "plan",
    "title": "Audit A1r3 phase file",
-   "key": null,
    "created": 1795481903774,
    "ended": 1795482001840,
    "tokens": {
@@ -937,7 +877,6 @@
    "parent": "ses_df4f25e65ffebiabgyeTRqT3yZ",
    "role": "plan",
    "title": "Audit B2r phase file",
-   "key": null,
    "created": 1795481908364,
    "ended": 1795481970602,
    "tokens": {
@@ -953,7 +892,6 @@
    "parent": "ses_df4f25e65ffebiabgyeTRqT3yZ",
    "role": "plan",
    "title": "Delta re-audit A1r3",
-   "key": null,
    "created": 1795482044860,
    "ended": 1795482175141,
    "tokens": {
@@ -969,7 +907,6 @@
    "parent": "ses_df4f25e65ffebiabgyeTRqT3yZ",
    "role": "plan",
    "title": "Delta re-audit B2r",
-   "key": null,
    "created": 1795482047362,
    "ended": 1795482101471,
    "tokens": {
@@ -985,7 +922,6 @@
    "parent": "ses_df512d7f0ffexMfqnde6RhwXoc",
    "role": "plan",
    "title": "Complete Z1 and close phase work",
-   "key": null,
    "created": 1795482280649,
    "ended": 1795482886540,
    "tokens": {
@@ -1001,7 +937,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "plan",
    "title": "Advance B2r settlement phase",
-   "key": null,
    "created": 1795482331993,
    "ended": 1795482610485,
    "tokens": {
@@ -1017,7 +952,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "phase-implementer",
    "title": "Implement phase A1r3",
-   "key": null,
    "created": 1795482360561,
    "ended": 1795483954445,
    "tokens": {
@@ -1033,7 +967,6 @@
    "parent": "ses_df4e9d4abffeTQce8S469X28mQ",
    "role": "plan",
    "title": "Delta audit B2 detail",
-   "key": null,
    "created": 1795482547023,
    "ended": 1795482587232,
    "tokens": {
@@ -1049,7 +982,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "phase-implementer",
    "title": "Implement phase B2",
-   "key": null,
    "created": 1795482686285,
    "ended": 1795482830329,
    "tokens": {
@@ -1065,7 +997,6 @@
    "parent": "ses_df4e46cb8ffej5sDHstBuv9woH",
    "role": "phase-implementation-reviewer",
    "title": "Review B2 implementation",
-   "key": null,
    "created": 1795482757844,
    "ended": 1795482800640,
    "tokens": {
@@ -1081,7 +1012,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "plan",
    "title": "Review and advance B2",
-   "key": null,
    "created": 1795482839126,
    "ended": 1795484126200,
    "tokens": {
@@ -1097,7 +1027,6 @@
    "parent": null,
    "role": "release",
    "title": "Release plan-c",
-   "key": null,
    "created": 1795482952797,
    "ended": 1795483908388,
    "tokens": {
@@ -1113,7 +1042,6 @@
    "parent": "ses_df4e05ba6ffe5JICh7kKG9xE66",
    "role": "release",
    "title": "Audit release docs items",
-   "key": null,
    "created": 1795483297037,
    "ended": 1795483411805,
    "tokens": {
@@ -1129,7 +1057,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Review and advance A1r3",
-   "key": null,
    "created": 1795483963915,
    "ended": 1795484227566,
    "tokens": {
@@ -1145,7 +1072,6 @@
    "parent": "ses_df4e217adffeDAsv12uA0XQVDy",
    "role": "plan",
    "title": "Audit B3 phase spec",
-   "key": null,
    "created": 1795484059739,
    "ended": 1795484100352,
    "tokens": {
@@ -1161,7 +1087,6 @@
    "parent": "ses_df4d0edf8ffeW3e1960puJN51P",
    "role": "plan",
    "title": "Audit A1 implementability",
-   "key": null,
    "created": 1795484065433,
    "ended": 1795484161525,
    "tokens": {
@@ -1177,7 +1102,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "phase-implementer",
    "title": "Implement phase B3",
-   "key": null,
    "created": 1795484164765,
    "ended": 1795484235697,
    "tokens": {
@@ -1193,7 +1117,6 @@
    "parent": "ses_df5122355ffeqmtDH0GXuWM6HT",
    "role": "conflict-investigator",
    "title": "plan-a A1 vs plan-b B3",
-   "key": null,
    "created": 1795484181193,
    "ended": 1795484223561,
    "tokens": {
@@ -1209,7 +1132,6 @@
    "parent": "ses_df4cddd78ffeN1dzoAgqsZkrWM",
    "role": "phase-implementation-reviewer",
    "title": "Review phase B3 implementation",
-   "key": null,
    "created": 1795484209313,
    "ended": 1795484227302,
    "tokens": {
@@ -1225,7 +1147,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "phase-implementer",
    "title": "Implement phase A1",
-   "key": null,
    "created": 1795484237024,
    "ended": 1795484458292,
    "tokens": {
@@ -1241,7 +1162,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "plan",
    "title": "Review and advance B3",
-   "key": null,
    "created": 1795484249276,
    "ended": 1795484582936,
    "tokens": {
@@ -1257,7 +1177,6 @@
    "parent": "ses_df4ccc322ffebiCgk6qa03QyhE",
    "role": "phase-implementation-reviewer",
    "title": "Review phase A1 implementation",
-   "key": null,
    "created": 1795484380216,
    "ended": 1795484444567,
    "tokens": {
@@ -1273,7 +1192,6 @@
    "parent": "ses_df4cc9346ffefG7IGirmkFNcDq",
    "role": "plan",
    "title": "Audit Z1 phase spec",
-   "key": null,
    "created": 1795484410150,
    "ended": 1795484571974,
    "tokens": {
@@ -1289,7 +1207,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Review and advance A1",
-   "key": null,
    "created": 1795484466223,
    "ended": 1795484928057,
    "tokens": {
@@ -1305,7 +1222,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "plan",
    "title": "Survey area 1 hit record",
-   "key": null,
    "created": 1795484607199,
    "ended": 1795484631973,
    "tokens": {
@@ -1321,7 +1237,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "plan",
    "title": "Survey area 2 texture coords",
-   "key": null,
    "created": 1795484609219,
    "ended": 1795484638757,
    "tokens": {
@@ -1337,7 +1252,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "plan",
    "title": "Survey area 3 plane triangle",
-   "key": null,
    "created": 1795484610930,
    "ended": 1795484688270,
    "tokens": {
@@ -1353,7 +1267,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "plan",
    "title": "Survey area 4 bounding boxes",
-   "key": null,
    "created": 1795484612650,
    "ended": 1795484678034,
    "tokens": {
@@ -1369,7 +1282,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "plan",
    "title": "Survey area 5 scene render",
-   "key": null,
    "created": 1795484614483,
    "ended": 1795484640575,
    "tokens": {
@@ -1385,7 +1297,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "plan",
    "title": "Survey area 6 tests docs",
-   "key": null,
    "created": 1795484616419,
    "ended": 1795484763434,
    "tokens": {
@@ -1401,7 +1312,6 @@
    "parent": "ses_df4c943d6ffeFzik2UGegNoH3u",
    "role": "plan",
    "title": "Review A1 diff invariants",
-   "key": null,
    "created": 1795484667530,
    "ended": 1795484702619,
    "tokens": {
@@ -1417,7 +1327,6 @@
    "parent": "ses_df4c943d6ffeFzik2UGegNoH3u",
    "role": "plan",
    "title": "Audit A2 phase spec",
-   "key": null,
    "created": 1795484675221,
    "ended": 1795484908077,
    "tokens": {
@@ -1433,7 +1342,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "plan",
    "title": "Cross-check survey findings",
-   "key": null,
    "created": 1795484802840,
    "ended": 1795485054660,
    "tokens": {
@@ -1449,7 +1357,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "phase-implementer",
    "title": "Implement phase A2",
-   "key": null,
    "created": 1795484952586,
    "ended": 1795485087769,
    "tokens": {
@@ -1465,7 +1372,6 @@
    "parent": "ses_df4c1d7ffffe2eHky35RsY20kK",
    "role": "phase-implementation-reviewer",
    "title": "Review A2 glass implementation",
-   "key": null,
    "created": 1795485046618,
    "ended": 1795485076159,
    "tokens": {
@@ -1481,7 +1387,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Review and advance A2",
-   "key": null,
    "created": 1795485094809,
    "ended": 1795485131031,
    "tokens": {
@@ -1497,7 +1402,6 @@
    "parent": "ses_df512dc75ffeFhjrR7wCWzXIbV",
    "role": "plan",
    "title": "Compress Z1 and close plan",
-   "key": null,
    "created": 1795485112905,
    "ended": 1795485155985,
    "tokens": {
@@ -1513,7 +1417,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Detail active phase A3",
-   "key": null,
    "created": 1795485145478,
    "ended": 1795485409017,
    "tokens": {
@@ -1529,7 +1432,6 @@
    "parent": null,
    "role": "release",
    "title": "Release plan-b",
-   "key": null,
    "created": 1795485184938,
    "ended": 1795485325494,
    "tokens": {
@@ -1545,7 +1447,6 @@
    "parent": "ses_df4bee67dffedXDWjUPRY4g7A4",
    "role": "plan",
    "title": "Audit A3 phase spec",
-   "key": null,
    "created": 1795485317318,
    "ended": 1795485385647,
    "tokens": {
@@ -1561,7 +1462,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "phase-implementer",
    "title": "Implement phase A3",
-   "key": null,
    "created": 1795485462834,
    "ended": 1795485546967,
    "tokens": {
@@ -1577,7 +1477,6 @@
    "parent": "ses_df4ba0eddffecJNdf0L6OCDPI8",
    "role": "phase-implementation-reviewer",
    "title": "Review plan-a phase A3",
-   "key": null,
    "created": 1795485503029,
    "ended": 1795485541958,
    "tokens": {
@@ -1593,7 +1492,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Review and advance A3",
-   "key": null,
    "created": 1795485555305,
    "ended": 1795485604123,
    "tokens": {
@@ -1609,7 +1507,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Detail closing survey Z1",
-   "key": null,
    "created": 1795485623384,
    "ended": 1795485888285,
    "tokens": {
@@ -1625,7 +1522,6 @@
    "parent": "ses_df4b79bacffeKjqrFjJ4Mv3tH4",
    "role": "plan",
    "title": "Audit Z1 phase spec",
-   "key": null,
    "created": 1795485755232,
    "ended": 1795485852104,
    "tokens": {
@@ -1641,7 +1537,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Survey materials area",
-   "key": null,
    "created": 1795485900786,
    "ended": 1795486004609,
    "tokens": {
@@ -1657,7 +1552,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Survey hit record area",
-   "key": null,
    "created": 1795485902701,
    "ended": 1795485993585,
    "tokens": {
@@ -1673,7 +1567,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Survey render loop area",
-   "key": null,
    "created": 1795485904911,
    "ended": 1795486012450,
    "tokens": {
@@ -1689,7 +1582,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Survey tests and docs",
-   "key": null,
    "created": 1795485907430,
    "ended": 1795486001725,
    "tokens": {
@@ -1705,7 +1597,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Cross-check survey findings",
-   "key": null,
    "created": 1795486062099,
    "ended": 1795486285356,
    "tokens": {
@@ -1721,7 +1612,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Detail survey remediation R1",
-   "key": null,
    "created": 1795486409312,
    "ended": 1795486904498,
    "tokens": {
@@ -1737,7 +1627,6 @@
    "parent": "ses_df4ab9da3ffesPGTr0S51NvEMn",
    "role": "plan",
    "title": "Audit R1 phase spec",
-   "key": null,
    "created": 1795486545429,
    "ended": 1795486728085,
    "tokens": {
@@ -1753,7 +1642,6 @@
    "parent": "ses_df4ab9da3ffesPGTr0S51NvEMn",
    "role": "plan",
    "title": "Delta re-audit R1 phase",
-   "key": null,
    "created": 1795486773835,
    "ended": 1795486825694,
    "tokens": {
@@ -1769,7 +1657,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "phase-implementer",
    "title": "Implement phase R1",
-   "key": null,
    "created": 1795486936870,
    "ended": 1795487050819,
    "tokens": {
@@ -1785,7 +1672,6 @@
    "parent": "ses_df4a390deffePShsf90QEfeD8M",
    "role": "phase-implementation-reviewer",
    "title": "Review R1 implementation",
-   "key": null,
    "created": 1795486982106,
    "ended": 1795487019398,
    "tokens": {
@@ -1801,7 +1687,6 @@
    "parent": "ses_df512e0fcffeP1fFXw2qn1zTQm",
    "role": "plan",
    "title": "Close survey phase Z1",
-   "key": null,
    "created": 1795487076399,
    "ended": 1795487454251,
    "tokens": {
@@ -1817,7 +1702,6 @@
    "parent": null,
    "role": "release",
    "title": "Release plan-a",
-   "key": null,
    "created": 1795487397956,
    "ended": 1795487738611,
    "tokens": {
@@ -1833,7 +1717,6 @@
    "parent": null,
    "role": "release",
    "title": "Release hotfix",
-   "key": null,
    "created": 1795505080749,
    "ended": 1795506077890,
    "tokens": {
@@ -1849,7 +1732,6 @@
    "parent": "ses_df38eb655ffeHEtyPHtixyab2k",
    "role": "release",
    "title": "Logo candidates",
-   "key": null,
    "created": 1795505167520,
    "ended": 1795505364832,
    "tokens": {
@@ -1865,7 +1747,6 @@
    "parent": "ses_df38eb655ffeHEtyPHtixyab2k",
    "role": "release",
    "title": "Write rendering page and diagram",
-   "key": null,
    "created": 1795505172653,
    "ended": 1795505448503,
    "tokens": {
@@ -1881,7 +1762,6 @@
    "parent": "ses_df38eb655ffeHEtyPHtixyab2k",
    "role": "release",
    "title": "Write geometry page",
-   "key": null,
    "created": 1795505175777,
    "ended": 1795505250878,
    "tokens": {
@@ -1897,7 +1777,6 @@
    "parent": "ses_df38eb655ffeHEtyPHtixyab2k",
    "role": "release",
    "title": "Write materials page",
-   "key": null,
    "created": 1795505178579,
    "ended": 1795505286764,
    "tokens": {
@@ -1913,7 +1792,6 @@
    "parent": "ses_df38eb655ffeHEtyPHtixyab2k",
    "role": "release",
    "title": "Write image output page",
-   "key": null,
    "created": 1795505181210,
    "ended": 1795505309447,
    "tokens": {
@@ -1929,7 +1807,6 @@
    "parent": "ses_df38eb655ffeHEtyPHtixyab2k",
    "role": "release",
    "title": "Write running page",
-   "key": null,
    "created": 1795505184113,
    "ended": 1795505244015,
    "tokens": {
@@ -1945,7 +1822,6 @@
    "parent": "ses_df38eb655ffeHEtyPHtixyab2k",
    "role": "release",
    "title": "Write architecture developer page",
-   "key": null,
    "created": 1795505187515,
    "ended": 1795505296925,
    "tokens": {
@@ -1961,7 +1837,6 @@
    "parent": "ses_df38eb655ffeHEtyPHtixyab2k",
    "role": "release",
    "title": "Write root README",
-   "key": null,
    "created": 1795505396587,
    "ended": 1795505591831,
    "tokens": {
