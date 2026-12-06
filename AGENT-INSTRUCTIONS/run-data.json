@@ -1,0 +1,412 @@
+{
+ "run": "run005/parallel",
+ "started": 1796519114000,
+ "ended": 1796520295000,
+ "stalled": true,
+ "sessions": [
+  {
+   "id": "ses_db71dc99dffeCpsR2YVMekkO8h",
+   "parent": null,
+   "role": "plan",
+   "title": "Plan plan-a",
+   "key": null,
+   "created": 1796519114343,
+   "ended": 1796520274130,
+   "tokens": {
+    "uncached_read": 98521,
+    "cached_read": 2889728,
+    "uncached_write": 37098,
+    "cached_write": 0
+   },
+   "cost": 0.045706
+  },
+  {
+   "id": "ses_db71dc739ffeKNlOFrcQje1VWd",
+   "parent": null,
+   "role": "plan",
+   "title": "Plan plan-b",
+   "key": null,
+   "created": 1796519114954,
+   "ended": 1796520302330,
+   "tokens": {
+    "uncached_read": 95328,
+    "cached_read": 1748352,
+    "uncached_write": 29286,
+    "cached_write": 0
+   },
+   "cost": 0.037116
+  },
+  {
+   "id": "ses_db71dc5aeffe2WNwkGbu2xxrGe",
+   "parent": null,
+   "role": "plan",
+   "title": "Plan plan-c",
+   "key": null,
+   "created": 1796519115348,
+   "ended": 1796520302067,
+   "tokens": {
+    "uncached_read": 65699,
+    "cached_read": 986624,
+    "uncached_write": 8506,
+    "cached_write": 0
+   },
+   "cost": 0.017918
+  },
+  {
+   "id": "ses_db71dc401ffeTOfi7itjZvUhT2",
+   "parent": null,
+   "role": "coordinator",
+   "title": "Coordinator",
+   "key": null,
+   "created": 1796519115777,
+   "ended": 1796520307627,
+   "tokens": {
+    "uncached_read": 46258,
+    "cached_read": 1197440,
+    "uncached_write": 11975,
+    "cached_write": 0
+   },
+   "cost": 0.017716
+  },
+  {
+   "id": "ses_db71d6eb2ffeQLWEi8xSTmsgdF",
+   "parent": "ses_db71dc401ffeTOfi7itjZvUhT2",
+   "role": "conflict-investigator",
+   "title": "Investigate plan-a vs plan-b",
+   "key": null,
+   "created": 1796519137616,
+   "ended": 1796519166314,
+   "tokens": {
+    "uncached_read": 32741,
+    "cached_read": 119680,
+    "uncached_write": 2550,
+    "cached_write": 0
+   },
+   "cost": 0.0068
+  },
+  {
+   "id": "ses_db71d284bffeaZdWjB8JzBLws9",
+   "parent": "ses_db71dc739ffeKNlOFrcQje1VWd",
+   "role": "phase-implementer",
+   "title": "Implement phase B1",
+   "key": null,
+   "created": 1796519155643,
+   "ended": 1796519347984,
+   "tokens": {
+    "uncached_read": 48846,
+    "cached_read": 567552,
+    "uncached_write": 6560,
+    "cached_write": 0
+   },
+   "cost": 0.012966
+  },
+  {
+   "id": "ses_db71d269fffeUNlY8fnBWgPE0E",
+   "parent": "ses_db71dc5aeffe2WNwkGbu2xxrGe",
+   "role": "phase-implementer",
+   "title": "Implement phase C1",
+   "key": null,
+   "created": 1796519156067,
+   "ended": 1796519455401,
+   "tokens": {
+    "uncached_read": 73389,
+    "cached_read": 1677312,
+    "uncached_write": 23464,
+    "cached_write": 0
+   },
+   "cost": 0.030119
+  },
+  {
+   "id": "ses_db71ce3b2ffe9Bx4y2SU56Ugh1",
+   "parent": "ses_db71dc99dffeCpsR2YVMekkO8h",
+   "role": "phase-implementer",
+   "title": "Implement phase A1",
+   "key": null,
+   "created": 1796519173203,
+   "ended": 1796519589174,
+   "tokens": {
+    "uncached_read": 67011,
+    "cached_read": 1575936,
+    "uncached_write": 15601,
+    "cached_write": 0
+   },
+   "cost": 0.02414
+  },
+  {
+   "id": "ses_db71bddbeffeasc4m8E1Oeioh6",
+   "parent": "ses_db71dc401ffeTOfi7itjZvUhT2",
+   "role": "conflict-investigator",
+   "title": "Re-investigate a/b after B1 start",
+   "key": null,
+   "created": 1796519240272,
+   "ended": 1796519288931,
+   "tokens": {
+    "uncached_read": 32668,
+    "cached_read": 151296,
+    "uncached_write": 4785,
+    "cached_write": 0
+   },
+   "cost": 0.008225
+  },
+  {
+   "id": "ses_db71baf54ffe7rEEGxuN56iZAl",
+   "parent": "ses_db71d284bffeaZdWjB8JzBLws9",
+   "role": "phase-implementation-reviewer",
+   "title": "Review phase B1 implementation",
+   "key": null,
+   "created": 1796519252156,
+   "ended": 1796519326796,
+   "tokens": {
+    "uncached_read": 39671,
+    "cached_read": 26368,
+    "uncached_write": 8984,
+    "cached_write": 0
+   },
+   "cost": 0.01142
+  },
+  {
+   "id": "ses_db71a0f1dffeonjPvgAGxXXRJx",
+   "parent": "ses_db71dc739ffeKNlOFrcQje1VWd",
+   "role": "plan",
+   "title": "Review and advance B1",
+   "key": null,
+   "created": 1796519358711,
+   "ended": 1796519901965,
+   "tokens": {
+    "uncached_read": 113423,
+    "cached_read": 1407104,
+    "uncached_write": 41390,
+    "cached_write": 0
+   },
+   "cost": 0.046069
+  },
+  {
+   "id": "ses_db719cf65ffeziBWN3M9AOwztH",
+   "parent": "ses_db71ce3b2ffe9Bx4y2SU56Ugh1",
+   "role": "phase-implementation-reviewer",
+   "title": "Review phase A1 implementation",
+   "key": null,
+   "created": 1796519375019,
+   "ended": 1796519475081,
+   "tokens": {
+    "uncached_read": 47183,
+    "cached_read": 26624,
+    "uncached_write": 12138,
+    "cached_write": 0
+   },
+   "cost": 0.01444
+  },
+  {
+   "id": "ses_db719c159ffeS05DDg0sTbyjGF",
+   "parent": "ses_db71d269fffeUNlY8fnBWgPE0E",
+   "role": "phase-implementation-reviewer",
+   "title": "Review plan-c phase C1",
+   "key": null,
+   "created": 1796519378613,
+   "ended": 1796519445241,
+   "tokens": {
+    "uncached_read": 57465,
+    "cached_read": 27264,
+    "uncached_write": 9543,
+    "cached_write": 0
+   },
+   "cost": 0.014427
+  },
+  {
+   "id": "ses_db7187db1ffeiC3k5eaKjVAMEF",
+   "parent": "ses_db71dc5aeffe2WNwkGbu2xxrGe",
+   "role": "plan",
+   "title": "Review and advance C1",
+   "key": null,
+   "created": 1796519461457,
+   "ended": 1796519909946,
+   "tokens": {
+    "uncached_read": 97095,
+    "cached_read": 1079296,
+    "uncached_write": 30131,
+    "cached_write": 0
+   },
+   "cost": 0.035881
+  },
+  {
+   "id": "ses_db717af48ffe2oUvy6t4dsv1hx",
+   "parent": "ses_db71ce3b2ffe9Bx4y2SU56Ugh1",
+   "role": "phase-implementation-reviewer",
+   "title": "Review final head A1",
+   "key": null,
+   "created": 1796519514323,
+   "ended": 1796519582493,
+   "tokens": {
+    "uncached_read": 21364,
+    "cached_read": 52224,
+    "uncached_write": 8326,
+    "cached_write": 0
+   },
+   "cost": 0.008357
+  },
+  {
+   "id": "ses_db7165fceffeEeOJgSaXmBWzVK",
+   "parent": "ses_db71dc99dffeCpsR2YVMekkO8h",
+   "role": "plan",
+   "title": "Review and advance A1",
+   "key": null,
+   "created": 1796519600185,
+   "ended": 1796519835067,
+   "tokens": {
+    "uncached_read": 69871,
+    "cached_read": 708352,
+    "uncached_write": 25495,
+    "cached_write": 0
+   },
+   "cost": 0.027903
+  },
+  {
+   "id": "ses_db7158f94ffeL1sRopjwgd8C7q",
+   "parent": "ses_db71a0f1dffeonjPvgAGxXXRJx",
+   "role": "plan",
+   "title": "Audit B2 phase detail",
+   "key": null,
+   "created": 1796519653486,
+   "ended": 1796519810095,
+   "tokens": {
+    "uncached_read": 65986,
+    "cached_read": 72704,
+    "uncached_write": 18522,
+    "cached_write": 0
+   },
+   "cost": 0.021229
+  },
+  {
+   "id": "ses_db7156472ffeXrkR93yaKwIaRf",
+   "parent": "ses_db7187db1ffeiC3k5eaKjVAMEF",
+   "role": "plan",
+   "title": "Audit C3 phase specification",
+   "key": null,
+   "created": 1796519664528,
+   "ended": 1796519896162,
+   "tokens": {
+    "uncached_read": 43223,
+    "cached_read": 20480,
+    "uncached_write": 28220,
+    "cached_write": 0
+   },
+   "cost": 0.023477
+  },
+  {
+   "id": "ses_db712dfbdffe5esLnVh6CxtiQD",
+   "parent": "ses_db71a0f1dffeonjPvgAGxXXRJx",
+   "role": "plan",
+   "title": "Delta re-audit B2 fixes",
+   "key": null,
+   "created": 1796519829573,
+   "ended": 1796519878141,
+   "tokens": {
+    "uncached_read": 38081,
+    "cached_read": 19968,
+    "uncached_write": 5458,
+    "cached_write": 0
+   },
+   "cost": 0.009047
+  },
+  {
+   "id": "ses_db7113b5bffe3pFxuOGeS2t0RU",
+   "parent": "ses_db71dc5aeffe2WNwkGbu2xxrGe",
+   "role": "phase-implementer",
+   "title": "Implement phase C3",
+   "key": null,
+   "created": 1796519937192,
+   "ended": 1796520049103,
+   "tokens": {
+    "uncached_read": 56008,
+    "cached_read": 1047936,
+    "uncached_write": 6566,
+    "cached_write": 0
+   },
+   "cost": 0.015485
+  },
+  {
+   "id": "ses_db7105895fferaJwVoiGhRNw7Y",
+   "parent": "ses_db7113b5bffe3pFxuOGeS2t0RU",
+   "role": "phase-implementation-reviewer",
+   "title": "Review phase C3",
+   "key": null,
+   "created": 1796519995259,
+   "ended": 1796520040193,
+   "tokens": {
+    "uncached_read": 41477,
+    "cached_read": 53248,
+    "uncached_write": 4700,
+    "cached_write": 0
+   },
+   "cost": 0.009201
+  },
+  {
+   "id": "ses_db70f6c96ffewVIxK34ISUjwxE",
+   "parent": "ses_db71dc5aeffe2WNwkGbu2xxrGe",
+   "role": "plan",
+   "title": "Review and advance C3",
+   "key": null,
+   "created": 1796520055661,
+   "ended": 1796520299545,
+   "tokens": {
+    "uncached_read": 90262,
+    "cached_read": 1136000,
+    "uncached_write": 20463,
+    "cached_write": 0
+   },
+   "cost": 0.029225
+  },
+  {
+   "id": "ses_db70d668dffesT1vDCZaXBJzWp",
+   "parent": "ses_db71dc739ffeKNlOFrcQje1VWd",
+   "role": "plan",
+   "title": "Detail resolution phases",
+   "key": null,
+   "created": 1796520188278,
+   "ended": 1796520299306,
+   "tokens": {
+    "uncached_read": 42931,
+    "cached_read": 114560,
+    "uncached_write": 11220,
+    "cached_write": 0
+   },
+   "cost": 0.013515
+  },
+  {
+   "id": "ses_db70c6b89ffe9zJkRBh0n9cmnF",
+   "parent": "ses_db70f6c96ffewVIxK34ISUjwxE",
+   "role": "plan",
+   "title": "Audit Z1 phase detail",
+   "key": null,
+   "created": 1796520252538,
+   "ended": 1796520299062,
+   "tokens": {
+    "uncached_read": 20408,
+    "cached_read": 0,
+    "uncached_write": 661,
+    "cached_write": 0
+   },
+   "cost": 0.003458
+  }
+ ],
+ "events": [
+  {
+   "at": 1796519295105,
+   "session": "ses_db71dc99dffeCpsR2YVMekkO8h",
+   "kind": "hold armed",
+   "pair": "plan-a-A2+plan-b-B2"
+  },
+  {
+   "at": 1796519295139,
+   "session": "ses_db71dc739ffeKNlOFrcQje1VWd",
+   "kind": "hold armed",
+   "pair": "plan-a-A2+plan-b-B2"
+  },
+  {
+   "at": 1796519950152,
+   "session": "ses_db71dc739ffeKNlOFrcQje1VWd",
+   "kind": "channel open",
+   "pair": "plan-a-A2+plan-b-B2"
+  }
+ ]
+}
