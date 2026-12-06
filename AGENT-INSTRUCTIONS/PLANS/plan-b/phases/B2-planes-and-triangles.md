@@ -13,7 +13,7 @@
 - `src/sphere.rs:20-46` - `impl Hittable for Sphere` is the pattern a shape module follows: `hit` returns an `Option<HitRecord>` built through `HitRecord::new`, and `#[cfg(test)] mod tests` sits below it.
 - `src/main.rs:3-10` - the module list; `mod rng;` carries `#[allow(dead_code)]` and the comment `// Seeded randomness for the scattering and sampling the plans add.` (reworded by this phase).
 - `src/main.rs:23-30` - `ray_colour` uses `hit.normal`, so a new shape takes part in normal colouring with no edit.
-- `src/main.rs:32-37` - `scene()` adds a sphere at `(0.0, 0.0, -1.0)` with radius `0.5` and a sphere at `(0.0, -100.5, -1.0)` with radius `100.5`.
+- `src/main.rs:32-37` - `scene()` adds a sphere at `(0.0, 0.0, -1.0)` with radius `0.5` and a sphere at `(0.0, -100.5, -1.0)` with radius `100.0`.
 - `src/main.rs:82-97` - `mod tests`; `WIDTH` is 200, `HEIGHT` is 100, and the render loop maps column `c` to `u = c / 199` and output row `r` to `v = (99 - r) / 99`, both from the lower left.
 - `src/vec3.rs:17-29` - `Vec3::dot`, and `Vec3::cross` currently carrying `#[allow(dead_code)]` and the comment `// For the triangle normals the geometry plan adds.` (both removed by this phase).
 - `src/vec3.rs:31-38,75-80` - `Vec3::length`, `Vec3::unit` and `Div<f64>`, which `Plane` and `Triangle` use.
@@ -190,7 +190,7 @@
 
 7. `src/plane.rs`, `src/triangle.rs` and `src/main.rs` - add the tests named in `Tests` below.
 
-8. `AGENT-INSTRUCTIONS/LOCAL/project.md` - the repository map line currently reads `src/` - `main.rs` ..., `sphere.rs`, `rng.rs` (seeded randomness). Add `plane.rs` (an infinite plane) and `triangle.rs` (a triangle) to that list, in the order the module list uses. Load the `agent-instructions` skill before this held edit. Change nothing else in the file.
+8. `AGENT-INSTRUCTIONS/LOCAL/project.md` - in the repository map line, replace the fragment `material.rs (the Material trait and the diffuse, metal and glass materials), sphere.rs` with `material.rs (the Material trait and the diffuse, metal and glass materials), plane.rs (an infinite plane), triangle.rs (a triangle), sphere.rs`. Load the `agent-instructions` skill before this held edit. Change nothing else in the file.
 
 9. `docs/` - no page changes. `docs/requirements.md` items 8 and 9 already state the plane and triangle behaviour, and neither the product overview nor the repository map's other entries becomes wrong.
 
