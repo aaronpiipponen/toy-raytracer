@@ -3,10 +3,14 @@
 mod camera;
 mod hittable;
 mod ray;
-// Seeded randomness for the scattering and sampling the plans add.
+// Seeded randomness for scattering and sampling.
 #[allow(dead_code)]
 mod rng;
+// The fixed scene has no plane.
+#[allow(dead_code)]
+mod plane;
 mod sphere;
+mod triangle;
 mod vec3;
 
 use std::io::{self, Write};
@@ -15,6 +19,7 @@ use camera::Camera;
 use hittable::{Hittable, HittableList};
 use ray::Ray;
 use sphere::Sphere;
+use triangle::Triangle;
 use vec3::{Colour, Vec3};
 
 const WIDTH: usize = 200;
@@ -33,6 +38,11 @@ fn scene() -> HittableList {
     let mut world = HittableList::default();
     world.add(Box::new(Sphere::new(Vec3::new(0.0, 0.0, -1.0), 0.5)));
     world.add(Box::new(Sphere::new(Vec3::new(0.0, -100.5, -1.0), 100.0)));
+    world.add(Box::new(Triangle::new(
+        Vec3::new(0.8, 0.0, -1.0),
+        Vec3::new(2.0, 0.0, -1.0),
+        Vec3::new(0.8, 1.4, -1.0),
+    )));
     world
 }
 
@@ -94,5 +104,15 @@ mod tests {
     fn the_top_row_is_sky() {
         let pixels = render(WIDTH, HEIGHT);
         assert!(pixels[0].z > pixels[0].x, "the sky is bluer than it is red");
+    }
+
+    #[test]
+    fn the_scene_renders_the_triangle_in_the_upper_right() {
+        let pixels = render(WIDTH, HEIGHT);
+        let pixel = pixels[30 * WIDTH + 180];
+        assert!(
+            (pixel - Vec3::new(0.5, 0.5, 1.0)).length() < 1e-9,
+            "column 180, row 30 lies on the triangle: {pixel:?}"
+        );
     }
 }
