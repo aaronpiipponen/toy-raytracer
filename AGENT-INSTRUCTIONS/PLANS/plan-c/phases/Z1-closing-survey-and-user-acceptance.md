@@ -17,7 +17,7 @@
 - `docs/requirements.md:34-45` - requirements 11 to 13 state the PNG, the command line, and the progress line on standard error; requirement 14 at line 45 names the four cargo checks.
 - `AGENT-INSTRUCTIONS/PLANS/plan-c/done/C1-png-writer-and-command-line.md` and `done/C3-progress-line.md` - the frozen contracts being surveyed. C1 records 3 added and 2 adapted test functions; C3 records 0 added, 2 changed, 0 deleted.
 - `AGENT-INSTRUCTIONS/PLANS/plan-c/docs-pass.md` - one open release item: deleting the rendered-image fallback sentence in `AGENT-INSTRUCTIONS/LOCAL/gates.md`. It is not fixed here.
-- No survey note exists in this workspace yet and there is no earlier plan survey in this run to reuse as a base; the method and finding classes below come from `PLAN-AUTHORING-SCOPING.md` §3b.
+- The closing survey note `AGENT-INSTRUCTIONS/PLANS/plan-c/findings/closing-survey-2026-12-06.md` exists with its header and the `Release merge resolution` section written by Z1r; its survey sections are not written yet. There is no earlier plan survey in this run to reuse as a base; the method and finding classes below come from `PLAN-AUTHORING-SCOPING.md` §3b.
 
 **Read first (do not invent):**
 - `AGENT-INSTRUCTIONS/PLANS/plan-c/full-plan.md` - top matter, the seven binding design rules, the carry-overs and the Z1 row; the survey judges against these plus the requirements.
@@ -56,7 +56,7 @@
 
 **Touched files:**
 <!-- touched-files:start -->
-- `AGENT-INSTRUCTIONS/PLANS/plan-c/findings/closing-survey-<YYYY-MM-DD>.md` - created by the orchestrator: the dated closing-survey note.
+- `AGENT-INSTRUCTIONS/PLANS/plan-c/findings/closing-survey-<YYYY-MM-DD>.md` - completed by the orchestrator: the dated closing-survey note, keeping the existing `Release merge resolution` section.
 - `AGENT-INSTRUCTIONS/PLANS/plan-c/full-plan.md` - changed after user acceptance: Z1 row flipped to `done` with its `Phase file` pointing at the stub.
 - `AGENT-INSTRUCTIONS/PLANS/plan-c/done/Z1-closing-survey-and-user-acceptance.md` - created after user acceptance: the frozen contract.
 - `AGENT-INSTRUCTIONS/PLANS/plan-c/phases/Z1-closing-survey-and-user-acceptance.md` - deleted after user acceptance: compressed into the `done/` stub.
@@ -93,6 +93,7 @@
 - [ ] Four area `ops-scout` sessions ran in parallel over the four survey areas, and their returns were saved.
 - [ ] One independent cross-checking `ops-scout` judged every finding claim by claim, and the note shows each verdict.
 - [ ] The note exists under `AGENT-INSTRUCTIONS/PLANS/plan-c/findings/` with the run date in its name, every finding carries `file:line` evidence, and it covers complexity, duplication, dead code, redundant records, test bloat, stale docs, requirement drift and the user-review list.
+- [ ] The note's `Release merge resolution` section is intact and the survey sections are written around it.
 - [ ] The evidence render ran through the real command line: standard output empty, progress on standard error, PNG opens at 400 by 200, and the observation is in the note.
 - [ ] No product, test or permanent-doc file changed; `git status --porcelain` in the plan-c worktree shows nothing, and `docs-pass.md` still holds its release item.
 - [ ] Test budget respected: 0 test functions added, 0 changed, 0 deleted; no cargo gate rerun on unchanged code.
