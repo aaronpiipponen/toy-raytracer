@@ -105,15 +105,21 @@ branch's code stays material-free until the release merge.
      Rc<dyn Material>` and `pub fn new(center, radius, material)`; `hit` keeps B1's latitude/longitude
      (u, v) and ends `Some(HitRecord::new(ray, t, point, outward_normal, u, v,
      Rc::clone(&self.material)))`.
-   - `src/plane.rs` and `src/triangle.rs` (B2's files) - add `pub material: Rc<dyn Material>` to each
-     type, take `material` as the last argument of `new`, and pass `u`, `v` and
-     `Rc::clone(&self.material)` to `HitRecord::new`. Their tests pass a
-     `Rc<dyn Material>` (a `Lambertian`) and keep their `front_face` and (u, v) assertions.
+   - `src/plane.rs` and `src/triangle.rs` - B2 creates these files after this phase, so they do not
+     exist here yet; the note names them as B2's future files. At merge, add `use std::rc::Rc;` and
+     `use crate::material::Material;` beside B2's existing `hittable`, `ray` and `vec3` imports, add
+     `pub material: Rc<dyn Material>` to each type, take `material` as the last argument of `new`, and
+     pass `u`, `v` and `Rc::clone(&self.material)` to `HitRecord::new`. Their tests import
+     `crate::material::Lambertian`, `crate::vec3::Colour` and `std::rc::Rc`, pass a
+     `Rc<dyn Material>` (a `Lambertian`) to `new`, and keep their `front_face` and (u, v) assertions.
    - `src/vec3.rs` - keep B2's removal of the plan comment and the `#[allow(dead_code)]` above
      `cross`.
-   - `src/main.rs` - keep plan-a's module list, `use std::rc::Rc;`, `use material::{Lambertian,
-     Metal};`, `ray_colour`, `render`, `to_byte`, `write_ppm` and three A1 spheres; add `mod plane;`
-     with its `#[allow(dead_code)]` when the scene still has no plane, `mod triangle;`, and
+   - `src/main.rs` - use plan-a's `src/main.rs` as the base: keep `use std::rc::Rc;`,
+     `use material::{Lambertian, Metal};`, `use rng::Rng;`, `SEED`, `MAX_BOUNCES`, `ray_colour`,
+     `sky_colour`, `render`, `to_byte`, `write_ppm` and the test module. Delete plan-b's
+     `the_center_pixel_shows_the_sphere_facing_the_camera`, which asserts the normal colouring that the
+     material loop replaces; keep only `the_top_row_is_sky`. Add `mod plane;` with its
+     `#[allow(dead_code)]` when the scene still has no plane, `mod triangle;`, and
      `use triangle::Triangle;`. Add B2's triangle to `scene()` with a `Lambertian`:
      ```rust
      world.add(Box::new(Triangle::new(
@@ -132,8 +138,10 @@ branch's code stays material-free until the release merge.
 6. The note's `## Must not` section states: no material module or material code from plan-b; no second
    hit record, constructor or face flag; no change to plan-b's branch code in this phase; B2 keeps the
    six-argument constructor until the merge; no plan-a file is copied into plan-b.
-7. Cross-check every path, signature and value in the note against `src/` in this worktree and
-   `../plan-a/src/` before finishing. Fix the note, not the code, on a mismatch.
+7. Cross-check every path and signature in the note that exists today against `src/` in this worktree
+   and `../plan-a/src/`. The `src/plane.rs` and `src/triangle.rs` edits are B2's future files: check
+   their types and constructors against the shared design and B2's contract, not against the current
+   tree, and keep them labelled as B2's files. Fix the note, not the code, on a mismatch.
 
 **Callers / wiring to update:**
 - `AGENT-INSTRUCTIONS/PLANS/plan-b/merge-resolution-plan-a-A2-plan-b-B2.md` - created; the only
@@ -183,7 +191,10 @@ branch's code stays material-free until the release merge.
 - [ ] Its target `HitRecord` and seven-argument `HitRecord::new` match the shared design exactly,
   including the no-`Copy` rule and the ray-facing normal.
 - [ ] Every per-file merge edit names a real current file and symbol from this worktree or
-  `../plan-a/src/`; the triangle scene literal uses the `Lambertian` and albedo stated above.
+  `../plan-a/src/`, except the `src/plane.rs` and `src/triangle.rs` edits, which are labelled as B2's
+  future files and match the shared design's target; the `src/main.rs` edit names the surviving test
+  and the kept plan-a imports, constants and helpers; the triangle scene literal uses the
+  `Lambertian` and albedo stated above.
 - [ ] The note's must-not list keeps the material dimension off plan-b's branch until the merge.
 - [ ] No product, test, configuration or documentation file changed; `git status` in the plan-b
   worktree shows no product edit from this phase.

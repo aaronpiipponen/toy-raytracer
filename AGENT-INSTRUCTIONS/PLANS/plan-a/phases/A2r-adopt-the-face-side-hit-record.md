@@ -19,8 +19,9 @@ plane and the triangle arrive through the geometry plan. It deletes the direct `
 literal in `Sphere::hit` and the direct literal in the material test helper.
 
 **Current state (verified):**
-- `src/hittable.rs:1-3` - header and imports `crate::ray::Ray`, `crate::vec3::Vec3`; no `Rc` and no
-  `Material` import.
+- `src/hittable.rs:1-7` - header and the existing imports `std::rc::Rc`, `crate::material::Material`,
+  `crate::ray::Ray` and `crate::vec3::Vec3`; the record already needs `Rc` and `Material`, so the
+  import block is unchanged by this phase.
 - `src/hittable.rs:9-16` - `pub struct HitRecord { pub t: f64, pub point: Vec3, pub normal: Vec3,
   pub material: Rc<dyn Material> }` with no derive, because it already holds an `Rc`.
 - `src/hittable.rs:18-20` - `pub trait Hittable { fn hit(&self, ray: &Ray, t_min: f64, t_max: f64) ->
@@ -74,18 +75,34 @@ literal in `Sphere::hit` and the direct literal in the material test helper.
   test names.
 
 **Build plan:**
-1. `src/hittable.rs`, imports and record - replace the file's header-to-record block with:
-   - `use std::rc::Rc;` above `use crate::material::Material;`, then `use crate::ray::Ray;` and
-     `use crate::vec3::Vec3;`.
+1. `src/hittable.rs`, imports and record - keep the four existing imports at lines 3-7
+   (`use std::rc::Rc;`, `use crate::material::Material;`, `use crate::ray::Ray;`,
+   `use crate::vec3::Vec3;`) exactly as they are; no import changes. Replace the doc comment and
+   struct with:
    - the doc comment `/// Where a ray hit a surface: the distance along the ray, the point, the normal
      /// that faces against the ray, the face side, the texture coordinates and the material of the
      /// surface.`
-   - `pub struct HitRecord` with fields in this order: `pub t: f64`, `pub point: Vec3`, `pub normal:
-     Vec3`, `#[allow(dead_code)] pub front_face: bool`, `#[allow(dead_code)] pub u: f64`,
-     `#[allow(dead_code)] pub v: f64`, `pub material: Rc<dyn Material>`. Keep no `derive`: the record
-     holds an `Rc`. The three `#[allow(dead_code)]` attributes are required because non-test code does
-     not read `front_face`, `u` or `v` until A2 and later phases; remove none of them here. `point`,
-     `normal`, `material` and `t` are read and carry no attribute.
+   - `pub struct HitRecord` with these fields in this order, and each `#[allow(dead_code)]` on the
+     line above its field:
+
+     ```rust
+     pub struct HitRecord {
+         pub t: f64,
+         pub point: Vec3,
+         pub normal: Vec3,
+         #[allow(dead_code)]
+         pub front_face: bool,
+         #[allow(dead_code)]
+         pub u: f64,
+         #[allow(dead_code)]
+         pub v: f64,
+         pub material: Rc<dyn Material>,
+     }
+     ```
+
+     Keep no `derive`: the record holds an `Rc`. The three `#[allow(dead_code)]` attributes are
+     required because non-test code does not read `front_face`, `u` or `v` until A2 and later phases;
+     remove none of them here. `point`, `normal`, `material` and `t` are read and carry no attribute.
 2. `src/hittable.rs`, add the constructor before `pub trait Hittable`:
 
    ```rust
