@@ -214,10 +214,11 @@ or duplicate scatter path is added.
      `python3 /tmp/opencode/ppm2png.py /tmp/opencode/a1.ppm /tmp/opencode/a1.png` and open
      `/tmp/opencode/a1.png` with the file-read image viewer.
   3. Expected picture: a horizontal gradient sky that is white at the horizon and light blue above; a
-     grey ground plane filling the lower half with a soft shadowless gradient; a matte red-brown
-     sphere in the centre with smooth shading; a small grey metal sphere on the right resting on the
-     ground, showing a sharp reflection of the sky above and the ground below. No normal-gradient
-     colours, no pure-white blowout, no visible black speckles.
+     grey ground plane filling the lower half; a matte red-brown sphere in the centre; a small grey
+     metal sphere on the right resting on the ground, showing a reflection of the sky above and the
+     ground below. Single-sample diffuse scattering makes the diffuse surfaces grainy, and metal edges
+     show black pixels where fuzz pushes the reflection into the surface, so the image is noisy until
+     A3 adds sampling. No normal-gradient colours and no pure-white blowout.
 - If step 2's viewer is unavailable, say so and report the failure instead of claiming the image
   looks right; do not substitute unit tests for the visual check.
 
