@@ -1,0 +1,25 @@
+{
+ "run": "baseline",
+ "started": 1796514400000,
+ "ended": 1796515808000,
+ "stalled": false,
+ "sessions": [
+  {
+   "id": "ses_db765b5beffe9PT4vreDmUJ3sG",
+   "parent": null,
+   "role": null,
+   "title": "Baseline",
+   "key": null,
+   "created": 1796514400854,
+   "ended": 1796515808856,
+   "tokens": {
+    "uncached_read": 164605,
+    "cached_read": 7902464,
+    "uncached_write": 79387,
+    "cached_write": 0
+   },
+   "cost": 0.09603
+  }
+ ],
+ "events": []
+}
