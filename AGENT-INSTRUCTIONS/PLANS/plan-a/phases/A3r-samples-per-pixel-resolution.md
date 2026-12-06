@@ -2,7 +2,7 @@
 
 **Status:** active.
 **Depends on:** A1 (`done/A1-diffuse-and-metal-materials.md`) for the seeded `Rng` and the bounce loop, A2 (`done/A2-glass.md`) for the material set already in the tree, and the shared design `AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A3+plan-c-Z1.md`.
-**Scope:** implement A3's contract on branch `plan-a` in its interim state: `render` takes a sample count and averages that many rays jittered inside each pixel from one seeded generator, and `main` passes the `SAMPLES = 16` default. No command line, no progress output, no `io::Result`, no PNG writer, no `pub(crate) to_byte`, and no plan-c symbol. The release merge owns the union `src/main.rs` described in the shared design.
+**Scope:** implement A3's contract on branch `plan-a` in its interim state: `render` takes a sample count and averages that many rays jittered inside each pixel from one seeded generator, and `main` passes the `SAMPLES = 16` default. `render` keeps its `Vec<Colour>` return and `main` keeps its existing `fn main() -> io::Result<()>` for the PPM write. No command line, no progress output, no `io::Result` render signature, no PNG writer, no `pub(crate) to_byte`, and no plan-c symbol. The release merge owns the union `src/main.rs` described in the shared design.
 **Gate level:** standard - the render loop changes runtime output for every pixel, with no durable state, configuration, schema or security seam. A determinism test, the fast gate and the rendered-image conditional gate are enough.
 **Simplicity statement:** the sampler is one inner loop inside `render`. It adds no new module, trait, weighting function, per-sample buffer, thread pool, seed juggling or progress reporting. The jitter uses the same `Rng` instance that `ray_colour` already consumes. `samples == 0` is not guarded: the caller passes a positive count, and command-line validation belongs to the output plan.
 
@@ -78,7 +78,7 @@
    }
    ```
    This proves the jittered multi-sample path uses only the seeded `Rng` and no other randomness. Use a small image and four samples so the test stays fast. Do not add a third test.
-6. Do not edit `src/vec3.rs`, `src/rng.rs`, `src/camera.rs`, `src/material.rs`, `src/hittable.rs`, `src/sphere.rs`, `src/ray.rs`, `src/png.rs`, `tests/cli.rs`, `docs/`, `README.md`, `Cargo.toml` or `Cargo.lock`.
+6. Do not edit `src/vec3.rs`, `src/rng.rs`, `src/camera.rs`, `src/material.rs`, `src/hittable.rs`, `src/sphere.rs`, `src/ray.rs`, `docs/`, `README.md`, `Cargo.toml` or `Cargo.lock`. Do not create `src/png.rs` or `tests/cli.rs`.
 
 **Callers / wiring to update:**
 - `src/main.rs:119` - `main` gains the `SAMPLES` argument.
@@ -99,7 +99,7 @@
 - No dependency in `Cargo.toml`, no `unsafe`, single-threaded; render on one thread (domain invariants 1 and 3).
 - Every random value, the jitter included, comes from the one `Rng::new(SEED)` created in `render`; no second generator and no other random source (domain invariant 2).
 - Do not change `Camera`, the scene, the materials, `HitRecord`, `Sphere`, `ray_colour`, `MAX_BOUNCES`, `to_byte`, gamma or the PPM output.
-- Do not add a command-line option, argument parsing, a progress line, `io::Result`, sample validation, a zero-sample guard, a new module, a trait, a per-sample buffer, threading, a PNG writer or a `pub(crate)` visibility change.
+- Do not add a command-line option, argument parsing, a progress line, an `io::Result` on `render`, sample validation, a zero-sample guard, a new module, a trait, a per-sample buffer, threading, a PNG writer or a `pub(crate)` visibility change.
 - Do not import, copy or re-implement any plan-c symbol or file. The release merge owns the union `src/main.rs`.
 - Do not rename or re-assert unrelated tests; adapt only the existing call site the new signature breaks.
 - Comments and the test name state present behaviour and never mention a plan or a phase.
@@ -122,7 +122,8 @@
 - [ ] Each sample takes `u` and `v` from `rng.next_f64()` inside the pixel cell, and one `Rng::new(SEED)` is shared across jitter and bounces.
 - [ ] `main` calls `render(WIDTH, HEIGHT, SAMPLES)` and `SAMPLES` is 16.
 - [ ] The scene, camera, materials, bounce loop, gamma, PPM output and `to_byte` visibility are unchanged.
-- [ ] The branch has no plan-c symbol, no `io::Result`, no progress line, no command line and no PNG writer.
+- [ ] `render` returns `Vec<Colour>` with no plan-c `io::Result`, and `main` keeps its existing `fn main() -> io::Result<()>`.
+- [ ] The branch has no plan-c symbol, no progress line, no command line and no PNG writer.
 - [ ] `the_top_row_is_sky` passes unchanged except for its `render` argument, and the new determinism test passes; no unrelated test changed.
 - [ ] The rendered image keeps all four spheres and the sky, shows smooth silhouettes, and has no black, striped or garbled pixels.
 - [ ] Named tests pass; the fast gate and the rendered-image conditional gate pass.
@@ -131,6 +132,6 @@
 - [ ] Safety commit on branch `plan-a`.
 - [ ] Revision-bound verification receipt exists (base revision, tested head SHA, command results, omitted conditional gates with reasons, test-budget line); separate user acceptance was not required.
 - [ ] On passing evidence: compress this file into `done/A3r-samples-per-pixel-resolution.md` (frozen contract only) and flip the `full-plan.md` A3r row to `done`.
-- [ ] The held A3 row is re-detailed or recorded as satisfied by this phase, and the release merge resolves `src/main.rs` to the shared design. This phase does not perform that merge.
+- [ ] The orchestrator records the held A3 row as satisfied by this phase and does not run A3 again, so the determinism test is added once. The release merge resolves `src/main.rs` to the shared design. This phase does not perform that merge.
 
 **Exit:** every pixel on branch `plan-a` averages 16 jittered rays from the one seeded generator by default, the scene renders with smooth silhouettes, and the fast gate and rendered-image gate pass.

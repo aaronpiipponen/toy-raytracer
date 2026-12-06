@@ -2,16 +2,15 @@
 
 ## Next action
 
-Spawn a fresh `phase-advancer` in `REVIEW AND ADVANCE` mode for B2 with the implementer receipt.
+Start B3's implementer with `phase_subagent` for phase `B3`. The phase document passed the
+orchestrator acceptance check.
 
 ## Current state
 
-B2 is implemented and committed at `db9e98f` (base `ada7172`): `Plane` and `Triangle` on the
-six-argument contract, one scene triangle, repository map updated, 3 tests. Receipt: all named
-tests, the full fast gate and the rendered-image gate pass; the image shows the periwinkle triangle.
-One deliberate deviation: clippy requires `!(0.0..=1.0).contains(&u)` instead of the phase's literal
-range test. The advancer still has to review, compress B2 to `done/`, flip its row, promote B3 and
-detail it.
+B1 done at `ada7172`; B2r and B2 done (B2 at `db9e98f`). B3 is active and detailed at
+`phases/B3-bounding-boxes.md`: add `Aabb`, a required `bounding_box` trait method, shape boxes, and
+a box test in `HittableList::hit`, with 3 tests and a byte-identical render. plan-a runs A2r/A2
+independently; the pair is resolved.
 
 ## Learned rules
 
