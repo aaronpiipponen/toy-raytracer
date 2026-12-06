@@ -2,20 +2,19 @@
 
 ## Next action
 
-Run `REVIEW AND ADVANCE` for A1 (implementer head `94bb285`, receipt in the advancer prompt). No
-user-specific test was required. After it advances, A2 becomes the next detailed phase.
+Start A2's implementer with `phase_subagent` (phase id `A2`). The A2 phase document
+`phases/A2-glass.md` passed the orchestrator acceptance check; one stray checklist item telling the
+implementer to promote A3 was removed.
 
 ## Current state
 
-A1 is implemented on branch `plan-a` (base `e180476`, head `94bb285`): `src/material.rs` with
-`Material`, `Lambertian`, `Metal`; `HitRecord` carries `Rc<dyn Material>`; `Sphere` holds a
-material; the render loop bounces up to 50 times with gamma 2 and one seeded `Rng`; the image shows
-a matte centre sphere, matte ground and a metal sphere. Fast gate and rendered-image gate passed;
-single-sample speckle is expected and A3 fixes it. `AGENT-INSTRUCTIONS/LOCAL/project.md` names the
-new module. `docs-pass.md` holds one release item (`src/vec3.rs:21` plan comment).
+A1 done (`done/A1-diffuse-and-metal-materials.md`, head `94bb285`). A2 (glass) is detailed and
+active at `phases/A2-glass.md`: `Dielectric` in `src/material.rs` (Snell, total internal
+reflection, Schlick, white attenuation) using today's outward normal, plus a glass sphere at
+(-0.9, -0.2, -1.0) radius 0.3 index 1.5; two new tests; no doc edit needed. The cross-plan shape is
+settled in `full-plan.md` (release adapts `Dielectric` to `front_face` later).
 
-Phase order: A1 -> A2 (glass) -> A3 (samples per pixel) -> Z1 (closing survey + user acceptance).
-A2 shares the hit-record normal shape with the geometry plan; no coordinator watches this run, so
-A2's face-side shape must be checked against current code when A2 is detailed.
+Phase order: A1 (done) -> A2 (active) -> A3 (samples per pixel) -> Z1 (closing survey + user
+acceptance). `docs-pass.md` holds one release item (`src/vec3.rs:21` plan comment).
 
 ## Learned rules

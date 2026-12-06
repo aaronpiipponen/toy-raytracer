@@ -15,7 +15,7 @@
 | Phase | Title | Status | Gate level | Depends on | Phase file | Exit state | Move-on gate |
 |---|---|---|---|---|---|---|---|
 | A1 | Diffuse and metal materials | done | standard | - | done/A1-diffuse-and-metal-materials.md | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
-| A2 | Glass | blocked | standard | A1 | - | a glass sphere refracts | gates green, rendered image shows a glass sphere |
+| A2 | Glass | active | standard | A1 | phases/A2-glass.md | a glass sphere refracts | gates green, rendered image shows a glass sphere |
 | A3 | Samples per pixel | planned | standard | A1 | - | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
 | Z1 | Closing survey and user acceptance | planned | minimal | A1 + A2 + A3 | - | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
 
@@ -33,8 +33,12 @@ Commit whenever useful. Run the fast gate in `AGENT-INSTRUCTIONS/LOCAL/gates.md`
   without knowing the object.
 - All randomness uses `src/rng.rs` with a fixed seed.
 - Glass tells entering from leaving from the outward normal already on the hit record and the ray's
-  direction; it adds no face flag of its own. The shared shape with the geometry plan's face-side
-  change is settled through the coordinator before A2 is detailed.
+  direction; it adds no face flag of its own. This is a serial run with no geometry plan running
+  beside it, so the shared shape is settled here: A2 is detailed against today's record (outward
+  normal and material) and implements that rule directly. The target shape for the release, taken
+  from the geometry plan, is a record whose normal faces against the ray and that carries a
+  `front_face` flag; when that lands, `Dielectric` is adapted at the release merge to read
+  `front_face` instead of recomputing it. No plan-a phase implements the face-side change.
 
 ## Starting state
 
@@ -53,8 +57,8 @@ radius. `src/rng.rs` exists and is unused.
 A `Dielectric` material with a refractive index: Snell's law, total internal reflection, Schlick's
 approximation. It tells entering from leaving from the outward normal on the hit record and the
 ray's direction, and works with the normal in the glass's frame. The scene gains a glass sphere.
-The face-side shape shared with the geometry plan is settled with that plan through the coordinator
-before this phase is detailed.
+The shared shape is settled in the binding design rules: this phase uses today's outward normal, and
+the release adapts `Dielectric` to `front_face` when the geometry plan's face-side change lands.
 
 ### A3 - Samples per pixel
 
@@ -112,6 +116,7 @@ the rendered image.
 
 ## Carry-overs
 
-- A2 reads the outward normal the hit record carries today. The geometry plan's face-side change
-  replaces that normal with one that always faces the ray; the shape both plans share is settled
-  through the coordinator before A2 is detailed, and A2 must keep working under it.
+- A2 reads the outward normal the hit record carries today and the ray's direction. The geometry
+  plan's face-side change (normal against the ray, plus `front_face`) is settled for the release in
+  the binding design rules; when it lands, the release adapts `Dielectric` to read `front_face` and
+  the glass logic itself is unchanged.
