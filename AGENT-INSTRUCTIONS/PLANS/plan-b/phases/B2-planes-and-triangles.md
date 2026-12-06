@@ -3,11 +3,14 @@
 **Status:** active.
 **Depends on:** B1 (`done/B1-face-side-and-texture-coordinates.md`): `HitRecord` already carries
 `front_face`, `u` and `v`, and `HitRecord::new` is the only constructor and sets the ray-facing normal.
+B2r (`done/B2r-release-merge-delta.md`) records that the release merge adds the material dimension;
+B2 builds against the six-argument record and does not act on that note.
 **Scope:** add `src/plane.rs` (an infinite plane from a point and a normal, with (u, v) from two
 in-plane axes modulo 1) and `src/triangle.rs` (three vertices, a Möller-Trumbore hit, barycentric
 (u, v)), wire both into the crate, and put one triangle into the fixed scene so the rendered image
 shows it. The plane is not added to the fixed scene. No material, no bounding box, no command line or
-output change.
+output change. The release merge's `material: Rc<dyn Material>` field and its seven-argument
+constructor stay out of this branch; `merge-resolution-plan-a-A2-plan-b-B2.md` holds that delta.
 **Gate level:** standard - bounded runtime behaviour in the renderer (two new shapes and one scene
 object) with no durable state, config or security seam; targeted module tests, the fast gate and the
 rendered-image conditional gate are enough.
@@ -49,7 +52,7 @@ carried-over plan-referencing comments and the now-unnecessary `dead_code` allow
 - `AGENT-INSTRUCTIONS/BUILDING/DOCUMENTATION-STYLE-GUIDE.md` - the prose rules for the module headers, doc comments, code comments and test names.
 
 **Build plan:**
-1. `src/plane.rs` (create) - header `//! Infinite planes.` and exactly:
+1. `src/plane.rs` (create) - header `//! Infinite planes.` and this production code exactly:
 
    ```rust
    use crate::hittable::{HitRecord, Hittable};
@@ -106,8 +109,9 @@ carried-over plan-referencing comments and the now-unnecessary `dead_code` allow
    `normal` is normalised once in `Plane::new`; every plane is built through `Plane::new`, never
    through a struct literal. `u_axis` is never degenerate for a unit normal: when `normal.y.abs() <
    0.9` the x/z components have length at least 0.435, and otherwise the world x axis is used.
+   Below the `Hittable` impl, add a `#[cfg(test)] mod tests` holding the plane test named in Tests.
 
-2. `src/triangle.rs` (create) - header `//! Triangles.` and exactly:
+2. `src/triangle.rs` (create) - header `//! Triangles.` and this production code exactly:
 
    ```rust
    use crate::hittable::{HitRecord, Hittable};
@@ -161,12 +165,12 @@ carried-over plan-referencing comments and the now-unnecessary `dead_code` allow
    This is the unculled Möller-Trumbore form: `u` and `v` are the barycentric coordinates of the hit
    inside the triangle, and the outward normal follows the vertex winding `a -> b -> c`; `HitRecord::new`
    records the face side and flips the normal against the ray. Do not test `determinant < 0.0` (that
-   would cull back faces).
+   would cull back faces). Below the `Hittable` impl, add a `#[cfg(test)] mod tests` holding the two
+   triangle tests named in Tests.
 
 3. `src/main.rs` - module list and imports:
-   - After `mod hittable;` add `// The fixed scene has no plane yet; the tests exercise it.` then
-     `#[allow(dead_code)]` then `mod plane;`. The allow is required because a binary crate warns about
-     the unreferenced `Plane` when not building tests.
+   - After `mod hittable;` add `#[allow(dead_code)]` then `mod plane;`. The allow silences the warning
+     about the unreferenced `Plane` when not building tests.
    - Remove the line `// Seeded randomness for the scattering and sampling the plans add.` and keep
      `#[allow(dead_code)] mod rng;` unchanged otherwise (carry-over from B1: code comments never
      mention plans).
@@ -233,6 +237,9 @@ carried-over plan-referencing comments and the now-unnecessary `dead_code` allow
   above and no plane.
 - Every shape builds its record through `HitRecord::new`; do not duplicate the face-side logic and do
   not add a second constructor.
+- Do not add a material field, a `material` module or a `Material` import, and do not change
+  `HitRecord`, `HitRecord::new` or `Sphere`; the six-argument contract holds until the release merge
+  described in `done/B2r-release-merge-delta.md`.
 - Do not add back-face culling, vertex winding correction, degenerate-triangle checks, zero-length
   normal checks or a second epsilon; the only threshold is the `1e-9` parallel test stated above.
 - Do not add a per-shape branch in `main.rs` or a second intersection path; both shapes are hit only
@@ -274,9 +281,9 @@ carried-over plan-referencing comments and the now-unnecessary `dead_code` allow
 
 **Completion checklist (gate):**
 - [ ] Gate level requirements from `PLAN-PHASE-DETAILING.md` §3a are satisfied.
-- [ ] `src/plane.rs` and `src/triangle.rs` exist, contain only the types, constructors, `hit`
-  implementations and the private `u_axis` helper described above, and both records come from
-  `HitRecord::new`.
+- [ ] `src/plane.rs` and `src/triangle.rs` exist, contain only the production types, constructors,
+  `hit` implementations and private `u_axis` helper described above plus their `#[cfg(test)] mod
+  tests` blocks, and both records come from `HitRecord::new`.
 - [ ] A plane hit with a unit normal computes `t`, the point, the face side and modulo-1 (u, v); a
   triangle hit returns barycentric (u, v) and a normal from the winding, and a miss outside it returns
   `None`.
@@ -284,6 +291,8 @@ carried-over plan-referencing comments and the now-unnecessary `dead_code` allow
   `ray_colour`, `render`, `write_ppm` and `main` unchanged.
 - [ ] The two plan-referencing comments are gone from `src/main.rs` and `src/vec3.rs`, and `Vec3::cross`
   has no `#[allow(dead_code)]`.
+- [ ] Both new shapes keep the six-argument `HitRecord::new` and hold no material, matching
+  `done/B2r-release-merge-delta.md`; `HitRecord` and `Sphere` are unchanged.
 - [ ] `the_center_pixel_shows_the_sphere_facing_the_camera` and `the_top_row_is_sky` still pass with no
   edit to `src/main.rs` tests.
 - [ ] Named tests pass; the fast gate and the rendered-image conditional gate pass.

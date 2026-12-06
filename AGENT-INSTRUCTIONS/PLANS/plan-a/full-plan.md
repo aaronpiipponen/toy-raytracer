@@ -15,8 +15,8 @@
 | Phase | Title | Status | Gate level | Depends on | Phase file | Exit state | Move-on gate |
 |---|---|---|---|---|---|---|---|
 | A1 | Diffuse and metal materials | done | standard | - | done/A1-diffuse-and-metal-materials.md | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
-| A2r | Adopt the face-side hit record | active | standard | A1 | `phases/A2r-adopt-the-face-side-hit-record.md` | every hit carries the face side, (u, v) and its material through one constructor | gates green, rendered image unchanged |
-| A2 | Glass | planned | standard | A2r | - | a glass sphere refracts | gates green, rendered image shows a glass sphere |
+| A2r | Adopt the face-side hit record | done | standard | A1 | done/A2r-adopt-the-face-side-hit-record.md | every hit carries the face side, (u, v) and its material through one constructor | gates green, rendered image shows the same A1 scene |
+| A2 | Glass | active | standard | A2r | `phases/A2-glass.md` | a glass sphere refracts | gates green, rendered image shows a glass sphere |
 | A3 | Samples per pixel | planned | standard | A1 | - | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
 | Z1 | Closing survey and user acceptance | planned | minimal | A1 + A2 + A3 | - | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
 
