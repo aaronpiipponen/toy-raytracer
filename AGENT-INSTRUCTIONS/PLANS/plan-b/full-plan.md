@@ -14,8 +14,8 @@
 
 | Phase | Title | Status | Gate level | Depends on | Phase file | Exit state | Move-on gate |
 |---|---|---|---|---|---|---|---|
-| B1 | Face side and texture coordinates | active | standard | - | `phases/B1-face-side-and-texture-coordinates.md` | every hit records its face side and (u, v) | gates green |
-| B2 | Planes and triangles | planned | standard | B1 | - | the scene can hold planes and triangles | gates green, rendered image shows a triangle |
+| B1 | Face side and texture coordinates | done | standard | - | `done/B1-face-side-and-texture-coordinates.md` | every hit records its face side and (u, v) | gates green |
+| B2 | Planes and triangles | active | standard | B1 | `phases/B2-planes-and-triangles.md` | the scene can hold planes and triangles | gates green, rendered image shows a triangle |
 | B3 | Bounding boxes | planned | standard | B2 | - | the scene list skips objects whose box the ray misses | gates green, same image as before |
 | Z1 | Closing survey and user acceptance | planned | minimal | B1 + B2 + B3 | - | the user accepts the result | the user accepts |
 
@@ -39,9 +39,7 @@ Commit whenever useful. Run the fast gate in `AGENT-INSTRUCTIONS/LOCAL/gates.md`
 
 ### B1 - Face side and texture coordinates
 
-`HitRecord` gains `front_face` and `u`, `v`. A helper sets the normal against the ray from the
-outward normal. `Sphere` fills (u, v) from latitude and longitude. The normal-colouring in
-`src/main.rs` keeps working.
+Done; the frozen contracts are in `done/B1-face-side-and-texture-coordinates.md`.
 
 ### B2 - Planes and triangles
 
