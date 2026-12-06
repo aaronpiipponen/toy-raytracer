@@ -14,3 +14,9 @@ B2 and B3 are scoped, Z1 is the closing survey. `full-plan.md` Z1 note path corr
 plan's `findings/`.
 
 ## Learned rules
+
+- Coordinator hold pair `plan-a-A2+plan-b-B2`: B2 of plan-b is held while plan-a's A2 is; plan-b
+  leads the settlement. Still make the B2 `phase_subagent` call when the loop reaches it even though
+  it is held: the refusal records the stop, the channel opens once both plans stop, and then the
+  shared design (`PLANS/shared/plan-a-A2+plan-b-B2.md`), the resolution phases `B2r`/`A2r`, and a
+  fresh detail of B2 follow. Never retry or start another phase after the refusal.
