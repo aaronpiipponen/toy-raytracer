@@ -2,7 +2,7 @@
 
 - **Product overview:** `README.md` - a small dependency-free Rust raytracer that renders one fixed scene.
 - **Requirements:** `docs/requirements.md` - what the finished program does; the section a change touches is required reading.
-- **Repository map:** `src/` - `main.rs` (scene, render loop, output, command line), `vec3.rs`, `ray.rs`, `camera.rs`, `aabb.rs` (an axis-aligned bounding box and its ray test), `hittable.rs` (hit record, the `Hittable` trait, the scene list), `plane.rs` (an infinite plane, its hit and its in-plane texture coordinates), `triangle.rs` (three vertices, the Möller-Trumbore hit and barycentric texture coordinates), `material.rs` (the `Material` trait and the diffuse and metal materials), `sphere.rs`, `rng.rs` (seeded randomness).
+- **Repository map:** `src/` - `main.rs` (scene, render loop, output, command line), `vec3.rs`, `ray.rs`, `camera.rs`, `aabb.rs` (an axis-aligned bounding box and its ray test), `hittable.rs` (hit record, the `Hittable` trait, the scene list), `plane.rs` (an infinite plane, its hit and its in-plane texture coordinates), `triangle.rs` (three vertices, the Möller-Trumbore hit and barycentric texture coordinates), `material.rs` (the `Material` trait and the diffuse, metal and glass materials), `png.rs` (the PNG writer), `sphere.rs`, `rng.rs` (seeded randomness).
 
 ## Workflow slots
 
