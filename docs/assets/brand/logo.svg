@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img"
+     aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="t">toy-raytracer</title>
+  <desc id="d">A bright trunk ray forks twice into lavender branches and ends in scattered dots.</desc>
+  <rect width="640" height="160" rx="20" fill="#232434"/>
+  <line x1="56" y1="126" x2="84" y2="92" stroke="#ececf2" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="84" cy="92" r="5" fill="#5a1e9c"/>
+  <line x1="84" y1="92" x2="60" y2="56" stroke="#a98ae0" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="84" y1="92" x2="118" y2="60" stroke="#a98ae0" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="60" y1="56" x2="48" y2="32" stroke="#a98ae0" stroke-width="3" stroke-linecap="round"/>
+  <line x1="60" y1="56" x2="78" y2="30" stroke="#a98ae0" stroke-width="3" stroke-linecap="round"/>
+  <line x1="118" y1="60" x2="104" y2="32" stroke="#a98ae0" stroke-width="3" stroke-linecap="round"/>
+  <line x1="118" y1="60" x2="136" y2="42" stroke="#a98ae0" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="48" cy="32" r="3.5" fill="#a3a4b8"/>
+  <circle cx="78" cy="30" r="3.5" fill="#a98ae0"/>
+  <circle cx="104" cy="32" r="3.5" fill="#a98ae0"/>
+  <circle cx="136" cy="42" r="3.5" fill="#a3a4b8"/>
+  <circle cx="56" cy="126" r="4" fill="#ececf2"/>
+  <text x="178" y="95" font-size="42" font-weight="600" fill="#ececf2"
+        letter-spacing="0.5">toy-raytracer</text>
+</svg>

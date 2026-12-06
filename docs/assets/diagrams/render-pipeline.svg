@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img"
+     aria-labelledby="t d" font-family="system-ui, sans-serif">
+  <title id="t">Render pipeline</title>
+  <desc id="d">A camera ray finds the nearest scene hit, scatters by a material, repeats up to 50 bounces, then the samples are averaged and written as a PNG or PPM file.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a3a4b8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="640" rx="12" fill="#232434"/>
+
+  <rect x="280" y="48" width="400" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="480" y="74" text-anchor="middle" font-size="16" fill="#ececf2">Camera ray</text>
+  <text x="480" y="96" text-anchor="middle" font-size="14" fill="#a3a4b8">jittered position in the pixel</text>
+
+  <rect x="280" y="144" width="400" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="480" y="170" text-anchor="middle" font-size="16" fill="#ececf2">Nearest hit</text>
+  <text x="480" y="192" text-anchor="middle" font-size="14" fill="#a3a4b8">nearest surface along the ray</text>
+
+  <rect x="280" y="240" width="400" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="480" y="266" text-anchor="middle" font-size="16" fill="#ececf2">Material scatter</text>
+  <text x="480" y="288" text-anchor="middle" font-size="14" fill="#a3a4b8">attenuate the color</text>
+
+  <rect x="280" y="336" width="400" height="64" rx="8"
+        fill="#5a1e9c" stroke="#a98ae0" stroke-width="1.5"/>
+  <text x="480" y="362" text-anchor="middle" font-size="16" fill="#ececf2">Bounce limit</text>
+  <text x="480" y="384" text-anchor="middle" font-size="14" fill="#ececf2">50 scatters, then black</text>
+
+  <rect x="280" y="432" width="400" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="480" y="458" text-anchor="middle" font-size="16" fill="#ececf2">Pixel color</text>
+  <text x="480" y="480" text-anchor="middle" font-size="14" fill="#a3a4b8">average the samples</text>
+
+  <rect x="280" y="528" width="400" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="480" y="554" text-anchor="middle" font-size="16" fill="#ececf2">Image file</text>
+  <text x="480" y="576" text-anchor="middle" font-size="14" fill="#a3a4b8">gamma 2, PNG or PPM</text>
+
+  <line x1="480" y1="112" x2="480" y2="144" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="480" y1="208" x2="480" y2="240" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="480" y1="304" x2="480" y2="336" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="480" y1="400" x2="480" y2="432" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="480" y1="496" x2="480" y2="528" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
