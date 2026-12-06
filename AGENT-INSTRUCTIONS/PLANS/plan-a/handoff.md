@@ -2,15 +2,15 @@
 
 ## Next action
 
-Wait for the A2r implementer (`phase_subagent`, phase `A2r`) to return its verification receipt, then
-run the `REVIEW AND ADVANCE` advancer for A2r.
+Run the `REVIEW AND ADVANCE` advancer for A2r (tested head `58c23a4`). It must reconcile A2r's false
+"image byte-identical" claim in the frozen contract, then detail A2 (glass) from current code against
+the shared design.
 
 ## Current state
 
-A1 is done at `146f97a`. The A2/B2 overlap is resolved by the shared design in
-`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-B2.md`; A2r is active, detailed in
-`phases/A2r-adopt-the-face-side-hit-record.md`, and has passed the orchestrator acceptance check. Its
-implementer is running. A2 is planned again and will be detailed after A2r. `docs-pass.md` holds one
-release-pass item.
+A1 is done at `146f97a`; A2r is implemented at `58c23a4` with a complete receipt and is awaiting
+review/advance. The A2/B2 overlap is resolved by `AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-B2.md`.
+A3 is held against plan-c (plan-c leads); at A3's implementer start, make the `phase_subagent` call,
+accept the refusal and stop. `docs-pass.md` holds one release-pass item.
 
 ## Learned rules

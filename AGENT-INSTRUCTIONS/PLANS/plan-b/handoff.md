@@ -2,15 +2,15 @@
 
 ## Next action
 
-Start B2r's implementer with `phase_subagent` for phase `B2r` (documentation-only release-merge
-note). The pair `plan-a-A2+plan-b-B2` is resolved and the channel is closed.
+Spawn a fresh `phase-advancer` in `REVIEW AND ADVANCE` mode for B2r with the implementer receipt.
 
 ## Current state
 
-B1 is done (commit `ada7172`). The pair's shared design is at `PLANS/shared/plan-a-A2+plan-b-B2.md`.
-B2r is active and detailed at `phases/B2r-release-merge-delta.md` and passed the acceptance check.
-B2 is planned (phase file cleared) and depends on B1; it is re-detailed after B2r lands. plan-a's
-A2r runs independently on its branch.
+B2r (release-merge note) is implemented: `PLANS/plan-b/merge-resolution-plan-a-A2-plan-b-B2.md`,
+workspace-root commit `6b86901`; product branch `plan-b` is unchanged at `ada7172`. The receipt is
+documentation-only: note reread, target block byte-identical to the shared design, path cross-check
+clean, `git diff --check` clean, 0 tests. The advancer still has to review, compress B2r to `done/`,
+flip its row, promote B2 and re-detail it.
 
 ## Learned rules
 
