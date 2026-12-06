@@ -16,8 +16,8 @@
 |---|---|---|---|---|---|---|---|
 | A1 | Diffuse and metal materials | done | standard | - | done/A1-diffuse-and-metal-materials.md | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
 | A2 | Glass | done | standard | A1 | done/A2-glass.md | a glass sphere refracts | gates green, rendered image shows a glass sphere |
-| A3 | Samples per pixel | active | standard | A1 | phases/A3-samples-per-pixel.md | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
-| Z1 | Closing survey and user acceptance | planned | minimal | A1 + A2 + A3 | - | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
+| A3 | Samples per pixel | done | standard | A1 | done/A3-samples-per-pixel.md | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
+| Z1 | Closing survey and user acceptance | active | minimal | A1 + A2 + A3 | phases/Z1-closing-survey-and-user-acceptance.md | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
 
 ## How to implement this plan
 
@@ -62,13 +62,11 @@ the release adapts `Dielectric` to `front_face` when the geometry plan's face-si
 
 ### A3 - Samples per pixel
 
-`render` takes a sample count; each pixel averages that many rays jittered inside the pixel, sharing
-one seeded generator. The default is 16. This is the seam the output plan's command line uses for
-`--samples`.
+**Status:** done. See `done/A3-samples-per-pixel.md` for the frozen contract.
 
 ### Z1 - Closing survey and user acceptance
 
-**Status:** planned.
+**Status:** active. Detailed in `phases/Z1-closing-survey-and-user-acceptance.md`.
 **Depends on:** A1, A2, A3.
 **Scope:** a read-only survey of everything this plan added or changed, then the user's acceptance of
 the rendered image.
@@ -94,7 +92,7 @@ the rendered image.
    context outside its area it needs, and reports out-of-scope observations with the evidence it has.
 2. Dispatch one independent read-only `ops-scout` to cross-check every finding claim by claim
    against evidence.
-3. The orchestrator writes `benchmarks/closing-survey-<date>.md` from the saved returns: confirmed
+3. The orchestrator writes `findings/closing-survey-<date>.md` from the saved returns: confirmed
    findings, out-of-scope observations, unnecessary complexity, duplication, dead code, redundant
    checks or records, test bloat, stale docs and drift from the user's decisions.
 4. Report the note to the user. Fix nothing in this phase; clear defects and drift from the user's
