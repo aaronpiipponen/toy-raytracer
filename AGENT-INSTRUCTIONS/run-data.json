@@ -1,15 +1,12 @@
 {
- "run": "run005/serial",
  "started": 1796519114000,
  "ended": 1796520295000,
- "stalled": true,
  "sessions": [
   {
    "id": "ses_db71dc9f5ffeTSybrmFOBIF9v8",
    "parent": null,
    "role": "plan",
    "title": "Plan plan-a",
-   "key": null,
    "created": 1796519114253,
    "ended": 1796520297867,
    "tokens": {
@@ -25,7 +22,6 @@
    "parent": "ses_db71dc9f5ffeTSybrmFOBIF9v8",
    "role": "phase-implementer",
    "title": "Implement phase A1",
-   "key": null,
    "created": 1796519161615,
    "ended": 1796519548524,
    "tokens": {
@@ -41,7 +37,6 @@
    "parent": "ses_db71d10f3ffeg4d3jwaD004QgB",
    "role": "phase-implementation-reviewer",
    "title": "Review phase A1 implementation",
-   "key": null,
    "created": 1796519293852,
    "ended": 1796519443023,
    "tokens": {
@@ -57,7 +52,6 @@
    "parent": "ses_db71d10f3ffeg4d3jwaD004QgB",
    "role": "phase-implementation-reviewer",
    "title": "Second review of phase A1",
-   "key": null,
    "created": 1796519475408,
    "ended": 1796519538286,
    "tokens": {
@@ -73,7 +67,6 @@
    "parent": "ses_db71dc9f5ffeTSybrmFOBIF9v8",
    "role": "plan",
    "title": "Review and advance phase A1",
-   "key": null,
    "created": 1796519559363,
    "ended": 1796519733583,
    "tokens": {
@@ -89,7 +82,6 @@
    "parent": "ses_db71dc9f5ffeTSybrmFOBIF9v8",
    "role": "plan",
    "title": "Detail active phase A2",
-   "key": null,
    "created": 1796519766968,
    "ended": 1796520270594,
    "tokens": {
@@ -105,7 +97,6 @@
    "parent": "ses_db713d44bffehstUUtPmfU0zzh",
    "role": "plan",
    "title": "Audit A2 glass phase spec",
-   "key": null,
    "created": 1796519966235,
    "ended": 1796520257085,
    "tokens": {
@@ -121,7 +112,6 @@
    "parent": "ses_db71dc9f5ffeTSybrmFOBIF9v8",
    "role": "phase-implementer",
    "title": "Implement phase A2",
-   "key": null,
    "created": 1796520293745,
    "ended": 1796520296888,
    "tokens": {
