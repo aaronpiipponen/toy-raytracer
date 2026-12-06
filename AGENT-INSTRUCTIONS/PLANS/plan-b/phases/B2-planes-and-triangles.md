@@ -66,7 +66,7 @@ carried-over plan-referencing comments and the now-unnecessary `dead_code` allow
    }
 
    impl Plane {
-       /// A plane through `point` with `normal` normalised.
+       /// Return a plane through `point` with `normal` normalised.
        pub fn new(point: Vec3, normal: Vec3) -> Self {
            Plane {
                point,
@@ -74,8 +74,8 @@ carried-over plan-referencing comments and the now-unnecessary `dead_code` allow
            }
        }
 
-       /// The axis `u` is measured along: the world y axis crossed with the normal, or the world x
-       /// axis when the normal is close to the y axis.
+       /// Return the axis that `u` is measured along: the world y axis crossed with the normal, or
+       /// the world x axis when the normal is close to the y axis.
        fn u_axis(&self) -> Vec3 {
            let helper = if self.normal.y.abs() < 0.9 {
                Vec3::new(0.0, 1.0, 0.0)
@@ -126,6 +126,7 @@ carried-over plan-referencing comments and the now-unnecessary `dead_code` allow
    }
 
    impl Triangle {
+       /// Build a triangle from its three vertices.
        pub fn new(a: Vec3, b: Vec3, c: Vec3) -> Self {
            Triangle { a, b, c }
        }
