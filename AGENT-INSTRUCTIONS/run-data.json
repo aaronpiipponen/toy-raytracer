@@ -1,15 +1,12 @@
 {
- "run": "run001",
  "started": 1795408864350,
  "ended": 1795427952194,
- "stalled": false,
  "sessions": [
   {
    "id": "ses_df94adba4ffeHyeBAdr1lW5FxW",
    "parent": null,
    "role": null,
    "title": "smoke plan-a",
-   "key": null,
    "created": 1795408864350,
    "ended": 1795427817183,
    "tokens": {
@@ -25,7 +22,6 @@
    "parent": null,
    "role": null,
    "title": "smoke plan-b",
-   "key": null,
    "created": 1795408864500,
    "ended": 1795427949664,
    "tokens": {
@@ -41,7 +37,6 @@
    "parent": null,
    "role": "coordinator",
    "title": "Coordinator",
-   "key": null,
    "created": 1795408864643,
    "ended": 1795427952194,
    "tokens": {
@@ -57,7 +52,6 @@
    "parent": "ses_df94ada7fffeFBEp1I96wYXN3b",
    "role": "conflict-investigator",
    "title": "Investigate plan-a/plan-b overlap",
-   "key": null,
    "created": 1795408871502,
    "ended": 1795408894901,
    "tokens": {
@@ -73,7 +67,6 @@
    "parent": "ses_df94adba4ffeHyeBAdr1lW5FxW",
    "role": "phase-advancer",
    "title": "Detail A1 resolution phase",
-   "key": null,
    "created": 1795409120584,
    "ended": 1795410067836,
    "tokens": {
@@ -89,7 +82,6 @@
    "parent": "ses_df946f2beffeBk8UHHJuuUvNVg",
    "role": "phase-spec-auditor",
    "title": "Audit A1r phase spec",
-   "key": null,
    "created": 1795409229334,
    "ended": 1795409993242,
    "tokens": {
@@ -105,7 +97,6 @@
    "parent": "ses_df946f2beffeBk8UHHJuuUvNVg",
    "role": "phase-spec-auditor",
    "title": "Audit B1r phase spec",
-   "key": null,
    "created": 1795409232037,
    "ended": 1795409985450,
    "tokens": {
@@ -121,7 +112,6 @@
    "parent": "ses_df94adb1cffetg24u3yPfoc6Br",
    "role": "phase-implementer",
    "title": "Implement B1r",
-   "key": null,
    "created": 1795410156441,
    "ended": 1795410297642,
    "tokens": {
@@ -137,7 +127,6 @@
    "parent": "ses_df937246dffeYtMzB1TBxOwkEk",
    "role": "phase-implementation-reviewer",
    "title": "Review B1r implementation",
-   "key": null,
    "created": 1795410215099,
    "ended": 1795410284353,
    "tokens": {
@@ -153,7 +142,6 @@
    "parent": "ses_df94adb1cffetg24u3yPfoc6Br",
    "role": "phase-advancer",
    "title": "Advance B1r",
-   "key": null,
    "created": 1795410302325,
    "ended": 1795411327599,
    "tokens": {
@@ -169,7 +157,6 @@
    "parent": "ses_df94ada7fffeFBEp1I96wYXN3b",
    "role": "conflict-investigator",
    "title": "Investigate plan-a A1r vs plan-b next",
-   "key": null,
    "created": 1795410318716,
    "ended": 1795410422602,
    "tokens": {
@@ -185,7 +172,6 @@
    "parent": "ses_df934ea8effeEJNIcHpD87QMnu",
    "role": "phase-spec-auditor",
    "title": "Audit re-detailed B1 phase",
-   "key": null,
    "created": 1795411252405,
    "ended": 1795411312562,
    "tokens": {
@@ -201,7 +187,6 @@
    "parent": "ses_df94adb1cffetg24u3yPfoc6Br",
    "role": "phase-implementer",
    "title": "Implement B1",
-   "key": null,
    "created": 1795411339004,
    "ended": 1795411466086,
    "tokens": {
@@ -217,7 +202,6 @@
    "parent": "ses_df9251908ffebHeRBWaY5yy292",
    "role": "phase-implementation-reviewer",
    "title": "Review phase B1 implementation",
-   "key": null,
    "created": 1795411370049,
    "ended": 1795411448536,
    "tokens": {
@@ -233,7 +217,6 @@
    "parent": "ses_df94adb1cffetg24u3yPfoc6Br",
    "role": "phase-advancer",
    "title": "Advance B1",
-   "key": null,
    "created": 1795411492445,
    "ended": 1795412927998,
    "tokens": {
@@ -249,7 +232,6 @@
    "parent": "ses_df922c1a7ffeiM4zdwk2CyxJI5",
    "role": "phase-spec-auditor",
    "title": "Audit B2 phase spec",
-   "key": null,
    "created": 1795412775101,
    "ended": 1795412871424,
    "tokens": {
@@ -265,7 +247,6 @@
    "parent": "ses_df94adb1cffetg24u3yPfoc6Br",
    "role": "phase-advancer",
    "title": "Re-detail B2 for settled overlap",
-   "key": null,
    "created": 1795427850262,
    "ended": 1795427949374,
    "tokens": {
@@ -281,7 +262,6 @@
    "parent": "ses_df82927edffeKGMtCwKk5sUVQp",
    "role": "phase-spec-auditor",
    "title": "Audit re-detailed B2 phase",
-   "key": null,
    "created": 1795427914433,
    "ended": 1795427949217,
    "tokens": {
