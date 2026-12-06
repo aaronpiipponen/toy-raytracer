@@ -56,9 +56,58 @@ impl Material for Metal {
     }
 }
 
+/// A glass material: refracts by its refractive index, reflects on total internal reflection,
+/// and otherwise reflects with Schlick's approximation of the Fresnel reflectance.
+pub struct Dielectric {
+    pub refractive_index: f64,
+}
+
+impl Dielectric {
+    /// A glass material with the given refractive index.
+    pub fn new(refractive_index: f64) -> Self {
+        Dielectric { refractive_index }
+    }
+}
+
+impl Material for Dielectric {
+    fn scatter(&self, ray_in: &Ray, hit: &HitRecord, rng: &mut Rng) -> Option<(Colour, Ray)> {
+        let unit_direction = ray_in.direction.unit();
+        let entering = unit_direction.dot(hit.normal) < 0.0;
+        let normal = if entering { hit.normal } else { -hit.normal };
+        let eta_ratio = if entering {
+            1.0 / self.refractive_index
+        } else {
+            self.refractive_index
+        };
+        let cos_theta = (-unit_direction).dot(normal).min(1.0);
+        let sin_theta = (1.0 - cos_theta * cos_theta).sqrt();
+        let direction =
+            if eta_ratio * sin_theta > 1.0 || schlick(cos_theta, eta_ratio) > rng.next_f64() {
+                reflect(unit_direction, normal)
+            } else {
+                refract(unit_direction, normal, eta_ratio)
+            };
+        Some((Colour::new(1.0, 1.0, 1.0), Ray::new(hit.point, direction)))
+    }
+}
+
 /// The direction an incoming direction reflects to about a normal.
 fn reflect(v: Vec3, n: Vec3) -> Vec3 {
     v - n * (2.0 * v.dot(n))
+}
+
+/// The direction a unit direction refracts to across a normal that faces against it.
+fn refract(direction: Vec3, normal: Vec3, eta_ratio: f64) -> Vec3 {
+    let cos_theta = (-direction).dot(normal).min(1.0);
+    let r_out_perp = (direction + normal * cos_theta) * eta_ratio;
+    let r_out_parallel = normal * -(1.0 - r_out_perp.dot(r_out_perp)).abs().sqrt();
+    r_out_perp + r_out_parallel
+}
+
+/// Schlick's approximation of the reflectance, from the incident cosine and the index ratio.
+fn schlick(cosine: f64, eta_ratio: f64) -> f64 {
+    let r0 = ((1.0 - eta_ratio) / (1.0 + eta_ratio)).powi(2);
+    r0 + (1.0 - r0) * (1.0 - cosine).powi(5)
 }
 
 /// A uniformly distributed unit vector, by rejection sampling in the unit ball.
@@ -137,5 +186,39 @@ mod tests {
         let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
         let mut rng = Rng::new(7);
         assert!(material.scatter(&ray, &hit, &mut rng).is_none());
+    }
+
+    #[test]
+    fn a_glass_ray_leaving_beyond_the_critical_angle_reflects() {
+        let material = Dielectric::new(1.5);
+        let normal = Vec3::new(0.0, 0.0, 1.0);
+        let hit = hit_with(normal, Rc::new(Dielectric::new(1.5)));
+        let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.8, 0.0, 0.6));
+        let mut rng = Rng::new(7);
+        let (attenuation, scattered) = material
+            .scatter(&ray, &hit, &mut rng)
+            .expect("glass scatters");
+        assert_eq!(attenuation, Colour::new(1.0, 1.0, 1.0));
+        let expected = Vec3::new(0.8, 0.0, -0.6);
+        assert!((scattered.direction.x - expected.x).abs() < 1e-9);
+        assert!((scattered.direction.y - expected.y).abs() < 1e-9);
+        assert!((scattered.direction.z - expected.z).abs() < 1e-9);
+    }
+
+    #[test]
+    fn a_glass_ray_entering_refracts_toward_the_normal() {
+        let material = Dielectric::new(1.5);
+        let normal = Vec3::new(0.0, 0.0, 1.0);
+        let hit = hit_with(normal, Rc::new(Dielectric::new(1.5)));
+        let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.6, 0.0, -0.8));
+        let mut rng = Rng::new(7);
+        let (attenuation, scattered) = material
+            .scatter(&ray, &hit, &mut rng)
+            .expect("glass scatters");
+        assert_eq!(attenuation, Colour::new(1.0, 1.0, 1.0));
+        let expected = Vec3::new(0.4, 0.0, -(0.84_f64).sqrt());
+        assert!((scattered.direction.x - expected.x).abs() < 1e-9);
+        assert!((scattered.direction.y - expected.y).abs() < 1e-9);
+        assert!((scattered.direction.z - expected.z).abs() < 1e-9);
     }
 }
