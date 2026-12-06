@@ -106,8 +106,9 @@ output side of the product match requirements 11 and 12.
 - `src/png.rs` - new module with the writer.
 - `src/main.rs` - option parsing, the resolved settings, the render signature, `main`.
 - `README.md` - the run example.
-- `AGENT-INSTRUCTIONS/LOCAL/gates.md` - the stale rendered-image fallback line.
 - `docs/requirements.md` - only if the change contradicts a stated behaviour; otherwise leave it.
+- `AGENT-INSTRUCTIONS/LOCAL/gates.md` is not edited; its stale fallback sentence is a release item
+  in `docs-pass.md`.
 
 **TODOs:**
 1. Add `src/png.rs`: a writer taking the width, the height, the pixels and a `Write`, producing the
@@ -120,8 +121,8 @@ output side of the product match requirements 11 and 12.
 3. Make `main` render at the chosen size with the chosen sample count and write the chosen format to
    the chosen path, reporting an unwritable path instead of panicking.
 4. Give `render` the sample count and average that many rays per pixel; no jitter.
-5. Update the README run example and the `gates.md` rendered-image command so both show the real
-   command line.
+5. Update the README run example to the real command line. Leave `gates.md` to the release
+   (`docs-pass.md`).
 6. Adapt the two existing render tests to the new signature and add at most three new test
    functions covering the public behaviour: the binary writes a file that is a valid PNG whose
    pixels match the PPM rendering of the same scene; a bad option or bad value prints usage and
@@ -136,7 +137,7 @@ output side of the product match requirements 11 and 12.
 - Change the scene contents or the camera.
 - Test the exact usage wording or private parse helpers; test the public behaviour through the
   binary.
-- Leave the README or the `gates.md` command stale.
+- Leave the README stale.
 
 **Verification shape:**
 - Fast gate: `cargo build`, `cargo test`, `cargo clippy -- -D warnings`, `cargo fmt --check`,
@@ -197,14 +198,14 @@ acceptance of the result.
 - The plan's last phase is a read-only survey of the whole plan's work, not a fix round.
 
 **Likely areas to touch:**
-- `AGENT-INSTRUCTIONS/PLANS/plan-c/benchmarks/` - the dated survey note.
+- `AGENT-INSTRUCTIONS/PLANS/plan-c/findings/` - the dated survey note.
 - Nothing else; findings are reported, not fixed.
 
 **TODOs:**
 1. One read-only `ops-scout` per area the plan added or changed, in parallel: the PNG writer, the
    command line and settings, the render loop and the progress line, and the docs this plan touched.
 2. One independent read-only `ops-scout` cross-checking every finding, claim by claim, with evidence.
-3. The orchestrator writes the dated note in `benchmarks/` from those returns.
+3. The orchestrator writes the dated note in `findings/` from those returns.
 4. Render the scene, compare it with requirements 11 to 13, and put the result to the user.
 
 **Must not:**

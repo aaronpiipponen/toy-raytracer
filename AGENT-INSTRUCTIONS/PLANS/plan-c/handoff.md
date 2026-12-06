@@ -2,14 +2,18 @@
 
 ## Next action
 
-Run the orchestrator acceptance check on `phases/C1-png-writer-and-command-line.md`, then start
-C1's implementer with `phase_subagent`.
+Spawn a fresh `phase-advancer` for `REVIEW AND ADVANCE` on phase C1 (commit `32938e6`).
 
 ## Current state
 
-The plan is scoped, and the initial active phase C1 is detailed and audited in
-`phases/C1-png-writer-and-command-line.md`. C1 carries the PNG writer and the command line
-together, so C2 is `not applicable`. No code is implemented yet. `docs-pass.md` holds one item for
-the release, and `autonomous-decisions.md` records one decision C1's detail relies on.
+C1 is implemented and committed on branch `plan-c` at `32938e6` (base `e180476`); receipt is all
+green, user test not required, review loop finished. Awaiting the advancer's review, C1 compression to
+`done/` and status advancement, and its C3 detail handoff. C2 is `not applicable`; C3 and Z1 are
+`planned`. `docs-pass.md` holds the `gates.md` release item; `autonomous-decisions.md` holds the
+`--format`-wins decision.
 
 ## Learned rules
+
+- This run is autonomous: settle only small, easily undoable, behavior-neutral choices myself and
+  record each in `autonomous-decisions.md`; product decisions, user tests and plan closure go to the
+  user in one line with a recommendation.
