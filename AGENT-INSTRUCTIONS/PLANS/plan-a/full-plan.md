@@ -17,9 +17,9 @@
 | A1 | Diffuse and metal materials | done | standard | - | done/A1-diffuse-and-metal-materials.md | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
 | A2r | Adopt the face-side hit record | done | standard | A1 | done/A2r-adopt-the-face-side-hit-record.md | every hit carries the face side, (u, v) and its material through one constructor | gates green, rendered image shows the same A1 scene |
 | A2 | Glass | done | standard | A2r | done/A2-glass.md | a glass sphere refracts | gates green, rendered image shows a glass sphere |
-| A3r | Samples per pixel resolution | active | standard | A1 + A2 + `PLANS/shared/plan-a-A3+plan-c-Z1.md` | `phases/A3r-samples-per-pixel-resolution.md` | each pixel averages jittered samples on plan-a's interim branch | fast gate green, edges are smooth in the rendered image |
-| A3 | Samples per pixel | planned | standard | A1 | - | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
-| Z1 | Closing survey and user acceptance | planned | minimal | A1 + A2 + A3 | - | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
+| A3r | Samples per pixel resolution | done | standard | A1 + A2 + `PLANS/shared/plan-a-A3+plan-c-Z1.md` | done/A3r-samples-per-pixel-resolution.md | each pixel averages jittered samples on plan-a's interim branch | fast gate green, edges are smooth in the rendered image |
+| A3 | Samples per pixel | done | standard | A1 | done/A3r-samples-per-pixel-resolution.md | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
+| Z1 | Closing survey and user acceptance | active | minimal | A1 + A2 + A3 | `phases/Z1-closing-survey-and-user-acceptance.md` | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
 
 ## How to implement this plan
 
@@ -63,6 +63,9 @@ ray-facing `normal` for its cosine, adding no second face flag. The scene gains 
 
 ### A3 - Samples per pixel
 
+**Status:** done through A3r, which implements this contract on branch `plan-a`; no separate
+implementation or test runs.
+
 `render` takes a sample count; each pixel averages that many rays jittered inside the pixel, sharing
 one seeded generator. The default is 16. This is the seam the output plan's command line uses for
 `--samples`.
@@ -95,7 +98,7 @@ the rendered image.
    context outside its area it needs, and reports out-of-scope observations with the evidence it has.
 2. Dispatch one independent read-only `ops-scout` to cross-check every finding claim by claim
    against evidence.
-3. The orchestrator writes `benchmarks/closing-survey-<date>.md` from the saved returns: confirmed
+3. The orchestrator writes `findings/closing-survey-<date>.md` from the saved returns: confirmed
    findings, out-of-scope observations, unnecessary complexity, duplication, dead code, redundant
    checks or records, test bloat, stale docs and drift from the user's decisions.
 4. Report the note to the user. Fix nothing in this phase; clear defects and drift from the user's

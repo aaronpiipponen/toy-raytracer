@@ -17,8 +17,8 @@
 | B1 | Face side and texture coordinates | done | standard | - | `done/B1-face-side-and-texture-coordinates.md` | every hit records its face side and (u, v) | gates green |
 | B2r | Release merge delta | done | minimal | B1 | `done/B2r-release-merge-delta.md` | the plan records how the release merge adds the material dimension to the hit record and the shapes | the note matches the shared design and both worktrees |
 | B2 | Planes and triangles | done | standard | B1 | `done/B2-planes-and-triangles.md` | the scene can hold planes and triangles | gates green, rendered image shows a triangle |
-| B3 | Bounding boxes | active | standard | B2 | `phases/B3-bounding-boxes.md` | the scene list skips objects whose box the ray misses | gates green, same image as before |
-| Z1 | Closing survey and user acceptance | planned | minimal | B1 + B2 + B3 | - | the user accepts the result | the user accepts |
+| B3 | Bounding boxes | done | standard | B2 | `done/B3-bounding-boxes.md` | the scene list skips objects whose box the ray misses | gates green, same image as before |
+| Z1 | Closing survey and user acceptance | active | minimal | B1 + B2 + B3 | `phases/Z1-closing-survey-and-user-acceptance.md` | the closing survey note is written and the user accepts the result | the user accepts |
 
 ## How to implement this plan
 
@@ -59,8 +59,9 @@ and `HittableList` testing a box before its object.
 
 The binding closing survey of everything the plan added or changed: one read-only `ops-scout` per
 area in parallel, then one independent `ops-scout` cross-checking every finding against the code, and
-the orchestrator writes the dated note in `benchmarks/`. Findings go to the user; none are fixed in
-this phase. Also render the scene, compare it with the requirements, and ask the user to accept.
+the orchestrator writes the dated note in the plan's `findings/`. Findings go to the user; none are
+fixed in this phase. Also render the scene, compare it with the requirements, and ask the user to
+accept.
 
 ## Carry-overs
 
