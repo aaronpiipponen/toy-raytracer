@@ -2,16 +2,14 @@
 
 ## Next action
 
-Wait for the A3r implementer (`phase_subagent`, phase `A3r`) to return its verification receipt, then
-run the `REVIEW AND ADVANCE` advancer for A3r. That advancer must record A3 as satisfied by A3r
-(never run A3 again, so the determinism test is added once) and detail Z1.
+Run the `REVIEW AND ADVANCE` advancer for A3r (tested head `c48ec90`). It must record the held A3 row
+as satisfied by A3r, then detail Z1 (the closing survey) from current code.
 
 ## Current state
 
-A1 (`146f97a`), A2r (`58c23a4`) and A2 (`01abb33`) are done. The A3/Z1 overlap is resolved by
-`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A3+plan-c-Z1.md`; A3r is active, detailed in
-`phases/A3r-samples-per-pixel-resolution.md` and has passed the orchestrator acceptance check. Its
-implementer is running. A3 stays `planned` only until A3r is advanced. The release merge (not this
-plan) resolves `src/main.rs` to the shared design. `docs-pass.md` holds one release-pass item.
+A1 (`146f97a`), A2r (`58c23a4`), A2 (`01abb33`) and A3r (`c48ec90`) are implemented; A3r awaits
+review/advance. A3 is still `planned` only until the advancer records it satisfied by A3r. The A3/Z1
+overlap shared design is `AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A3+plan-c-Z1.md`; the release merge,
+not this plan, resolves `src/main.rs` to that design. `docs-pass.md` holds one release-pass item.
 
 ## Learned rules
