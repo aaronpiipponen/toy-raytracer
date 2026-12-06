@@ -1,5 +1,6 @@
 //! Anything a ray can hit, and the record of where it hit.
 
+use crate::aabb::Aabb;
 use crate::ray::Ray;
 use crate::vec3::Vec3;
 
@@ -43,6 +44,10 @@ impl HitRecord {
 pub trait Hittable {
     /// The nearest hit with `t` in `t_min..t_max`, if any.
     fn hit(&self, ray: &Ray, t_min: f64, t_max: f64) -> Option<HitRecord>;
+
+    /// The axis-aligned box that contains the whole object, or `None` when the object has no
+    /// finite box.
+    fn bounding_box(&self) -> Option<Aabb>;
 }
 
 /// A scene: every object, hit in order of distance.
@@ -62,10 +67,56 @@ impl Hittable for HittableList {
         let mut nearest: Option<HitRecord> = None;
         for object in &self.objects {
             let limit = nearest.map_or(t_max, |hit| hit.t);
+            if object
+                .bounding_box()
+                .is_some_and(|bounds| !bounds.intersects(ray, t_min, limit))
+            {
+                continue;
+            }
             if let Some(hit) = object.hit(ray, t_min, limit) {
                 nearest = Some(hit);
             }
         }
         nearest
+    }
+
+    fn bounding_box(&self) -> Option<Aabb> {
+        None
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    // Always reports a hit, so a list that returns `None` must have skipped it by its box.
+    struct ObjectWithMissedBox;
+
+    impl Hittable for ObjectWithMissedBox {
+        fn hit(&self, ray: &Ray, _t_min: f64, _t_max: f64) -> Option<HitRecord> {
+            Some(HitRecord::new(
+                ray,
+                0.5,
+                ray.at(0.5),
+                Vec3::new(0.0, 0.0, 1.0),
+                0.0,
+                0.0,
+            ))
+        }
+
+        fn bounding_box(&self) -> Option<Aabb> {
+            Some(Aabb::new(
+                Vec3::new(0.0, 0.0, 0.0),
+                Vec3::new(1.0, 1.0, 1.0),
+            ))
+        }
+    }
+
+    #[test]
+    fn the_list_skips_an_object_whose_box_the_ray_misses() {
+        let mut world = HittableList::default();
+        world.add(Box::new(ObjectWithMissedBox));
+        let ray = Ray::new(Vec3::new(5.0, 5.0, 5.0), Vec3::new(0.0, 0.0, -1.0));
+        assert!(world.hit(&ray, 0.001, f64::INFINITY).is_none());
     }
 }

@@ -1,5 +1,6 @@
 //! Infinite planes.
 
+use crate::aabb::Aabb;
 use crate::hittable::{HitRecord, Hittable};
 use crate::ray::Ray;
 use crate::vec3::Vec3;
@@ -43,6 +44,10 @@ impl Hittable for Plane {
         let u = offset.dot(u_axis).rem_euclid(1.0);
         let v = offset.dot(v_axis).rem_euclid(1.0);
         Some(HitRecord::new(ray, t, point, self.normal, u, v))
+    }
+
+    fn bounding_box(&self) -> Option<Aabb> {
+        None
     }
 }
 
