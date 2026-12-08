@@ -2,22 +2,22 @@
 
 ## Next action
 
-Give the A3 receipt to a fresh `phase-advancer` in `REVIEW AND ADVANCE` mode. When it returns, run
-the closing survey Z1 myself: one read-only `ops-scout` per area in parallel, then one cross-check
-scout, then write the dated note in `findings/` and report it to the user.
+Wait for the `user-story-writer` to finish the plan-a suite, then tell the user the suite is ready
+and that `/user-test` is theirs to run. Do not mark `UT` done until the user approves the merged
+report and its remediation.
 
 ## Current state
 
-A1 done at `10dca72`, A2 done at `ec4c5d1`, A3 implemented and verified at `d4648c7` on branch
-`plan-a` (receipt in the advancer handoff). A3 gives `render` a sample count, averages 16 jittered
-rays per pixel from the single seeded `Rng`, and keeps gamma in `to_byte`; 2 tests added, 1 adapted.
-Remaining: Z1 closing survey with the user's acceptance of the survey and the image, then UT.
-`docs-pass.md` holds one item for the release.
+All implementation phases are done on branch `plan-a`: A1 `10dca72`, A2 `ec4c5d1`, A3 `d4648c7`;
+Z1 closed after the user accepted the closing survey and the rendered image, with the accepted
+recommendation to leave the survey findings unfixed. The survey note is
+`findings/materials-survey-2026-12-08.md`. `UT` is `ready` and its suite is being written under
+`user-stories/`. The seed's `AGENT-INSTRUCTIONS/LOCAL/user-test.json` allows `cargo test`,
+`cargo build` and `cargo run --release`, no locks. `docs-pass.md` holds the `src/vec3.rs:21` item.
 
-Cross-plan conflict for the release, reported to the user: plan-c's detailed C1 also adds a sample
-count to `render` but averages identical, non-jittered rays and says not to add jitter or a
-scattering call. The merged code must keep this plan's jittered loop and have C1 only pass samples
-through; plan-c's text needs adjusting before its release.
+Cross-plan conflict for the release: plan-c's detailed C1 also adds a sample count to `render` but
+averages identical, non-jittered rays and says not to add jitter or a scattering call. The merged
+code must keep this plan's jittered loop and have C1 only pass samples through.
 
 ## Learned rules
 
