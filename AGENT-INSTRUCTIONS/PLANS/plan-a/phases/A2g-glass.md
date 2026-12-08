@@ -57,7 +57,8 @@ no handling here.
 - `docs/requirements.md:6-19` - items 1 to 6. Item 4 states the glass behavior and that glass does
   not attenuate. Items 7 and 8 state the face side, ray-facing normal and texture coordinates.
 - `README.md` shows `cargo run > image.ppm` and `cargo test`. The repository map in
-  `AGENT-INSTRUCTIONS/LOCAL/project.md:5` names `material.rs` and the two materials.
+  `AGENT-INSTRUCTIONS/LOCAL/project.md:5` names `material.rs` and the diffuse and metal materials. It
+  does not name glass yet, so the map line changes with this phase.
 
 **Read first (do not invent):**
 - `AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-Z1.md` - the target merged `HitRecord`, target
@@ -242,10 +243,12 @@ no handling here.
     101.06 from the ground sphere's centre (radii sum 100.3). Its lowest point is `y = 0.25`, above
     the ground surface at `y = -0.5`. Its nearest point to the triangle plane `z = -1` is 0.6 away,
     beyond its 0.3 radius.
-12. No documentation edit. `docs/requirements.md` item 4 already states the glass behavior, items 7
-    and 8 state the record, and item 14 states the quality bar. `README.md` and the repository map
-    stay accurate. Do not edit them.
-13. Do not create `src/plane.rs` or `src/triangle.rs`, do not add `mod plane` or `mod triangle`, and
+12. `AGENT-INSTRUCTIONS/LOCAL/project.md:5` - change the `material.rs` entry in the repository map
+    from `(the Material trait and the diffuse and metal materials)` to `(the Material trait and the
+    diffuse, metal and glass materials)`. Keep the rest of the line unchanged.
+13. `docs/requirements.md` item 4 already states the glass behavior, items 7 and 8 state the record,
+    and item 14 states the quality bar. `README.md` stays accurate. Do not edit either file.
+14. Do not create `src/plane.rs` or `src/triangle.rs`, do not add `mod plane` or `mod triangle`, and
     do not add either shape to `scene()`. The release resolution owns them.
 
 **Callers / wiring to update:**
@@ -271,6 +274,7 @@ no handling here.
 - `src/sphere.rs` - changed: unit outward normal, latitude/longitude `(u, v)` and construction through `HitRecord::new`; `PI` import.
 - `src/material.rs` - changed: `Dielectric`, `refract`, `reflectance`, the constructor-based test helper, the adapted metal-absorption test and three glass tests.
 - `src/main.rs` - changed: `Dielectric` import and the glass sphere in `scene()`.
+- `AGENT-INSTRUCTIONS/LOCAL/project.md` - changed: the `material.rs` repository-map entry also names glass.
 - Adds: nothing (no dependency, config key, migration or generated file).
 <!-- touched-files:end -->
 
@@ -292,7 +296,8 @@ no handling here.
   The release resolution owns them.
 - Do not change `render`, `ray_colour`, `sky_colour`, `to_byte`, `write_ppm`, `main`, the camera, the
   constants or the command line.
-- Do not edit `docs/`, `README.md` or `AGENT-INSTRUCTIONS/LOCAL/`.
+- Do not edit `docs/` or `README.md`. Do not edit `AGENT-INSTRUCTIONS/LOCAL/` except the one
+  repository-map line in `project.md` named in step 12.
 - Do not add more than the three glass test functions. Do not delete a test. Adapt existing tests
   first.
 - Permanent code comments and docs never name a plan or a phase.
@@ -386,8 +391,8 @@ no handling here.
   the other scene objects or the released triangle position.
 - [ ] Named tests pass. Test budget: 3 added, 0 deleted, 1 adapted.
 - [ ] Fast phase gate passes, and the rendered image shows the four spheres with no intersection.
-- [ ] `docs/requirements.md`, `README.md` and `AGENT-INSTRUCTIONS/LOCAL/project.md` carry no edit and
-  remain accurate.
+- [ ] `docs/requirements.md` and `README.md` carry no edit and remain accurate. The
+  `AGENT-INSTRUCTIONS/LOCAL/project.md` repository map names the glass material.
 - [ ] No plane or triangle module, scene entry or `mod` declaration is added.
 - [ ] No dependency, `unsafe`, thread, second generator or second record constructor is added.
 - [ ] Safety commit on branch `plan-a`.

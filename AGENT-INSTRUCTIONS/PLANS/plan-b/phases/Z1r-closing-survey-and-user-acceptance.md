@@ -22,8 +22,9 @@ second note and no machinery.
 - `src/aabb.rs` - `Aabb { min, max }` with `new` and the slab-test `hit`; one test in its module
   (`src/aabb.rs:56-68`). Created by B3.
 - `src/hittable.rs:7-22` - `HitRecord` with `t`, `point`, `normal`, `front_face`, `u`, `v` and no
-  `material` field on this branch; `src/hittable.rs:24-42` - `HitRecord::new(ray, t, point,
-  outward_normal, u, v)` derives the face side and flips the normal. `src/hittable.rs:44-52` - the
+  `material` field on this branch, and `#[derive(Clone, Copy, Debug)]` at line 9;
+  `src/hittable.rs:24-42` - `HitRecord::new(ray, t, point, outward_normal, u, v)` derives the face
+  side and flips the normal. `src/hittable.rs:44-52` - the
   `Hittable` trait with `hit` and the `bounding_box` default `None`. `src/hittable.rs:66-82` -
   `HittableList::hit`, which tests an object's box before the object.
 - `src/sphere.rs:10-19` - `Sphere { center, radius }` and `new`; `src/sphere.rs:21-52` - `hit` with
@@ -41,8 +42,9 @@ second note and no machinery.
 - Tests in `src/` total 13 functions: aabb 1, `main.rs` 3, plane 1, rng 1, sphere 5, triangle 2.
 - `AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-Z1.md` - the settled shared design. Its target
   merged record adds `pub material: Rc<dyn Material>` as the seventh field and seventh constructor
-  argument. Plan-b keeps B1's six-field record, and the survey reports the absent material field as
-  release work, not as a defect.
+  argument, and it is not `Copy` because that field carries an `Rc`. Plan-b keeps B1's six-field
+  `Copy` record, and the survey reports the absent material field and the `Copy` derive together as
+  release work, not as defects.
 - Four area `ops-scout`s were dispatched before this phase was detailed, but their reports were not
   saved. No saved return exists, so step 2 re-dispatches the four areas and saves each return. No
   finding enters the note without a saved return and the cross-check.
@@ -89,9 +91,11 @@ second note and no machinery.
      `src/sphere.rs`; the "Target merged HitRecord" and "Target shapes" sections of the shared
      design; requirements 7 and 8 for spheres and reproducibility; the constructor, the ray-facing
      normal, the face-side derivation, the unit outward normal, the latitude/longitude coordinates,
-     the absence of `Copy`, and whether only `u` and `v` carry `#[allow(dead_code)]`. Confirm that
-     the six fields and the six-argument constructor match the shared design for plan-b. Report the
-     missing `material` field as release work, not as a defect.
+     the `Clone, Copy, Debug` derive on the six-field record, and whether only `u` and `v` carry
+     `#[allow(dead_code)]`. Confirm that the six fields, the six-argument constructor and their
+     behavior match the plan-b half of the shared design. Report the missing `material` field and
+     the `Copy` derive as release work, not as defects, because the release takes plan-a's non-`Copy`
+     record that carries the material.
    - Area 2 - planes and triangles (B2): `src/plane.rs`, `src/triangle.rs` and the `scene`/module
      list in `src/main.rs`; requirements 8 and 9; the in-plane axes and `rem_euclid`,
      Möller-Trumbore and two-sidedness, and the triangle wired into the scene.
@@ -107,14 +111,16 @@ second note and no machinery.
      done contracts or the shared design.
 3. Then the orchestrator dispatches exactly ONE independent read-only `ops-scout` that cross-checks
    all saved findings together, claim by claim with evidence. There is no per-area checker.
-4. The orchestrator itself writes the dated note
+4. The orchestrator creates the `AGENT-INSTRUCTIONS/PLANS/plan-b/findings/` directory if it is
+   absent, then writes the dated note
    `AGENT-INSTRUCTIONS/PLANS/plan-b/findings/closing-survey-2026-12-08.md` from the saved returns.
    The note states the date, the survey round (the whole branch from its start), the four areas and
    their files, the one cross-check pass, and each finding under its class with `file:line` evidence:
    unnecessary complexity, duplication, dead code, redundant checks or records, test bloat, stale
    docs, and drift from the user's decisions, the done contracts or the shared design. It states that
-   the six-field record and constructor match the plan-b half of the shared design and that the
-   `material` field is release work. It lists out-of-scope observations separately, names a
+   the six-field record, constructor and their behavior match the plan-b half of the shared design
+   and that the `material` field and the `Copy` derive are release work. It lists out-of-scope
+   observations separately, names a
    user-review list for any big change or user-owned decision, and states plainly that nothing was
    fixed here.
 5. The orchestrator renders the fixed scene and compares it with the requirements, once:
@@ -170,7 +176,7 @@ second note and no machinery.
 
 **Touched files:**
 <!-- touched-files:start -->
-- `AGENT-INSTRUCTIONS/PLANS/plan-b/findings/closing-survey-2026-12-08.md` - created: the dated survey note, findings, out-of-scope observations and user-review list.
+- `AGENT-INSTRUCTIONS/PLANS/plan-b/findings/closing-survey-2026-12-08.md` - created: the dated survey note, findings, out-of-scope observations and user-review list. The `findings/` directory is created first when absent.
 - Adds: nothing (no dependency, config key, migration or generated file).
 <!-- touched-files:end -->
 
@@ -179,7 +185,8 @@ second note and no machinery.
   `AGENT-INSTRUCTIONS/LOCAL/`; the survey reports findings and fixes none of them.
 - Do not edit `AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-Z1.md`; it is the authority for the
   survey's target comparison.
-- Do not treat the absent `material` field as a defect. The shared design reports it as release work.
+- Do not treat the absent `material` field or the `Copy` derive as a defect. The shared design
+  reports both as release work, and the release takes plan-a's non-`Copy` record.
 - Do not fix a defect found here, however small or clear; every finding goes into the note and to
   the user. Do not open remediation work in this phase.
 - Do not add a test, a checker script, a second note or any survey machinery; the note is the only
@@ -216,9 +223,9 @@ second note and no machinery.
   files.
 - 2. The orchestrator presents the note path
   `AGENT-INSTRUCTIONS/PLANS/plan-b/findings/closing-survey-2026-12-08.md`, its findings grouped by
-  class with `file:line` evidence, its confirmation that the six-field record matches the shared
-  design and that `material` is release work, its out-of-scope observations, its user-review list,
-  and the image result. Nothing is fixed.
+  class with `file:line` evidence, its confirmation that the six-field record matches the plan-b half
+  of the shared design and that `material` and `Copy` are release work, its out-of-scope
+  observations, its user-review list, and the image result. Nothing is fixed.
 - 3. The user accepts the survey results and the rendered image, or names what should be changed.
   On acceptance the phase is done; on a requested change, the orchestrator records it and routes it
   as remediation outside this phase.
@@ -230,8 +237,9 @@ second note and no machinery.
 - [ ] The dated note exists in `AGENT-INSTRUCTIONS/PLANS/plan-b/findings/` and lists every finding by
   class with `file:line` evidence, its out-of-scope observations, its user-review list, the survey
   round, and the statement that nothing was fixed.
-- [ ] The note confirms that the six-field `HitRecord` and the six-argument constructor match the
-  shared design for plan-b, and reports the `material` field as release work rather than a defect.
+- [ ] The note confirms that the six-field `HitRecord`, the six-argument constructor and their
+  behavior match the plan-b half of the shared design, and reports the `material` field and the
+  `Copy` derive as release work rather than defects.
 - [ ] No file under `src/`, `Cargo.toml`, `docs/`, `README.md` or `AGENT-INSTRUCTIONS/LOCAL/`
   changed in this phase, and no finding was fixed.
 - [ ] The fixed scene was rendered and the image compared with the visible scene it actually contains
