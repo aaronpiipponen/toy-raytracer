@@ -35,6 +35,11 @@ FILE_MAP: tuple[tuple[str, str], ...] = (
 # assets that live in the public checkout but are authored here.
 PROTECTED_COPIES: tuple[tuple[str, str], ...] = ()
 
+# The roots whose tracked files the public tree carries, and the parts of them that stay private.
+# The toy release applies no export, so no product root is selected here.
+PUBLIC_ROOTS: tuple[str, ...] = ()
+PRIVATE_EXCLUSIONS: tuple[str, ...] = ()
+
 # Paths that exist only in the public checkout and must never be copied into or removed from it.
 PUBLIC_ONLY: tuple[str, ...] = (".git", ".github", "config", ".env")
 
