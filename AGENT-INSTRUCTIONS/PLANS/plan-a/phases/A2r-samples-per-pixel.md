@@ -47,7 +47,11 @@
    }
    ```
    Each sample draws the `u` offset first and the `v` offset second from the one stream, then traces that ray. The offsets place the sample inside the pixel and keep the existing mapping of columns `0..width - 1` across the viewport. Every sample of a pixel draws fresh values, so it traces a different ray. Rows still run from the top and columns from left to right.
-4. `src/main.rs:73` - replace the doc comment above `render` with `/// Return every pixel's colour, row by row from the top, each averaging `samples` rays jittered inside the pixel.` and a second line `/// The sample count is at least one.`
+4. `src/main.rs:73` - replace the doc comment above `render` with:
+   ```rust
+   /// Return every pixel's colour, row by row from the top, each averaging `samples` rays jittered inside the pixel.
+   /// The sample count is at least one.
+   ```
 5. `src/main.rs:113` - change `render(WIDTH, HEIGHT)` in `main` to `render(WIDTH, HEIGHT, SAMPLES)`.
 6. `src/main.rs:121-125` - adapt `the_top_row_is_sky` to call `render(WIDTH, HEIGHT, SAMPLES)`.
 7. `src/main.rs`, tests - add the one test named in `Tests` below.
@@ -82,7 +86,19 @@
 - Permanent code comments and docs never name a plan or a phase.
 
 **Tests:**
-- New: `src/main.rs`, `the_sample_count_changes_the_averaged_pixel`: render `render(8, 4, 1)` and `render(8, 4, 16)` and assert that at least one pixel differs with `one.iter().zip(&many).any(|(single, averaged)| single != averaged)`. The test proves the sample count reaches the pixel loop and that the samples are jittered, since a reused ray produces identical pixels at both counts. One new test function, within the REPO-RULES §3a cap.
+- New: `src/main.rs`, `the_sample_count_changes_the_averaged_pixel`:
+  ```rust
+  #[test]
+  fn the_sample_count_changes_the_averaged_pixel() {
+      let one = render(8, 4, 1);
+      let many = render(8, 4, 16);
+      assert!(
+          one.iter().zip(&many).any(|(single, averaged)| single != averaged),
+          "jittered samples change the averaged pixel"
+      );
+  }
+  ```
+  The test proves the sample count reaches the pixel loop and that the samples are jittered, since a reused ray produces identical pixels at both counts. One new test function, within the REPO-RULES §3a cap.
 - Changed: `src/main.rs`, `the_top_row_is_sky`: the new third argument `SAMPLES`. Its assertions do not change. No test is deleted.
 - Fast gate, run from the worktree with `~/.cargo/bin/cargo` because `cargo` is not on `PATH`:
   `~/.cargo/bin/cargo build`, `~/.cargo/bin/cargo test`, `~/.cargo/bin/cargo clippy -- -D warnings`, `~/.cargo/bin/cargo fmt --check`, `git diff --check`.

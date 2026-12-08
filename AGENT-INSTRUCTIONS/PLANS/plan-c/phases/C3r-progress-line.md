@@ -51,7 +51,10 @@
    The test function count does not change: this adapts an existing test instead of adding one.
 5. `src/png.rs:39`, `scanline_data` doc comment - replace the noun-phrase opening with an imperative sentence: `/// Build the filtered scanlines: a filter byte of 0 then three colour bytes per pixel, row by row.` Keep the rest of the sentence.
 6. `src/png.rs:79`, `crc32` doc comment - replace the noun-phrase opening with `/// Return the standard reflected CRC-32 of the type bytes followed by the data.`
-7. `src/png.rs:92`, `adler32` doc comment - replace the noun-phrase opening with `/// Return the Adler-32 checksum of `data` with modulus 65521.`
+7. `src/png.rs:92`, `adler32` doc comment - replace the noun-phrase opening with:
+   ```rust
+   /// Return the Adler-32 checksum of `data` with modulus 65521.
+   ```
 8. `src/main.rs:165`, `to_byte` - add one doc comment above it, since the function has none: `/// Scale a channel in the range 0 to 1 to an 8-bit value, clamping values outside that range.` The function on this branch applies no gamma and no square root, so the comment states clamping and scaling only. Do not mention gamma correction.
 9. No further edit. `run`, `main`, `parse_args`, `write_png`, `write_ppm` bodies, the other doc comments and the other tests stay as they are.
 

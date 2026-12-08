@@ -157,7 +157,7 @@ work committed.
 
 ### C3 - Progress line
 
-**Status:** active.
+**Status:** planned.
 **Depends on:** C1 (it consumes the render loop and the resolved settings C1 leaves).
 **Scope:** while rendering, the program reports the share of rows done on standard error, updating
 one line instead of printing a new one per row.
@@ -193,7 +193,7 @@ one line instead of printing a new one per row.
 ### Z1 - Closing survey and user acceptance
 
 **Status:** planned.
-**Depends on:** C1 + C3.
+**Depends on:** C1 + C3r.
 **Scope:** the binding closing survey of everything this plan added or changed, then the user's
 acceptance of the result.
 **Expected gate level:** minimal.

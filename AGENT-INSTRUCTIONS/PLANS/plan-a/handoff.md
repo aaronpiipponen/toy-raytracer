@@ -2,20 +2,18 @@
 
 ## Next action
 
-Spawn one fresh `phase-advancer` in `DETAIL RESOLUTION` mode for pair `plan-a-A2+plan-c-C3`, to
-write `phases/A3r-samples-per-pixel.md` (plan-a) and plan-c's `C3r-progress-line.md`. Then run the
-orchestrator acceptance check on both and call `channel_close`.
+Spawn the A3r implementer with `phase_subagent` (`phase: A3r`). The orchestrator acceptance check on
+`phases/A3r-samples-per-pixel.md` passed.
 
 ## Current state
 
-A1 is `done` (tested head `0fb7868`). The main.rs overlap with plan-c's C3 is settled:
-`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-c-C3.md` holds the agreed merged render seam (plan-c's
-`render(width,height,samples)` + plan-a's bounce loop/gamma/seeded `Rng`, one stream per sample,
-`pub(crate) to_byte`, bare `mod rng;`, centre-pixel test deleted at release). plan-a's seam work in
-this pair is its samples phase, written as A3r. A2 (glass) touches none of that seam and is separately
-blocked on the plan-b hit-record shape (plan-b B1 is landed: `normal` faces the ray, `front_face`
-added), which must be settled with plan-b before A2 is detailed. `docs-pass.md` holds one release
-item. The plan's user-test phase is part of this run; no shadow session starts.
+A1 is `done` (tested head `0fb7868`). The pair `plan-a-A2+plan-c-C3` is settled and closed:
+`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-c-C3.md` holds the merged render seam. A3r (samples
+per pixel, the plan-a side of that seam) is `active` and detailed; A3 is `planned` and becomes `not
+applicable` once A3r passes. A2 (glass) stays `planned` and cannot be detailed until the plan-b
+hit-record shape (ray-facing `normal`, `front_face`) is settled with plan-b through the coordinator;
+plan-b's B1 and B2 are already landed. `docs-pass.md` holds one release item. The plan's user-test
+phase is part of this run; no shadow session starts.
 
 ## Learned rules
 
@@ -25,8 +23,8 @@ item. The plan's user-test phase is part of this run; no shadow session starts.
 - Never start a shadow session.
 - The user-test phase is part of the run: start the user-story writer when reached and wait for its
   completion message; the user runs `/user-test`.
-- Parallel pair `plan-a-A2+plan-c-C3`: plan-a leads. Settled. plan-c implements C3 unchanged; release
+- Parallel pair `plan-a-A2+plan-c-C3`: settled and closed; plan-c implements C3r unchanged; release
   deletes the centre-pixel test and adds gamma 2 to `to_byte`'s doc comment.
-- A2 cannot be detailed until the hit-record shape is settled with plan-b; run the samples phase
-  first rather than stall. Do not add `front_face` or any face-side field to plan-a's branch without
-  that settlement.
+- A2 is blocked on the plan-b hit-record shape. Do not add `front_face` or any face-side field to
+  plan-a's branch without that settlement. Run independent phases (A3r, Z1 only after A2) meanwhile.
+- The plan-a resolution phase id is A3r because A2 touches none of the settled seam.

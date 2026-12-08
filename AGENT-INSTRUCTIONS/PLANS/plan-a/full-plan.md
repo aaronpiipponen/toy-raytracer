@@ -73,7 +73,7 @@ one seeded generator. The default is 16. This is the seam the output plan's comm
 ### Z1 - Closing survey and user acceptance
 
 **Status:** planned.
-**Depends on:** A1, A2, A3.
+**Depends on:** A1, A2, A3r.
 **Scope:** a read-only survey of everything this plan added or changed, then the user's acceptance of
 the rendered image.
 **Expected gate level:** minimal.

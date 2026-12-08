@@ -43,7 +43,8 @@ second note and no machinery.
   agent-generation gate; the rendered-image fallback still reads `cargo run --release > ...ppm`
   because the command-line plan has not landed on this branch.
 - No earlier survey note exists in this workspace, so the finding classes below are the binding ones
-  in `../PLANNING/PLAN-AUTHORING-SCOPING.md` §3b, and the survey has one round: the whole branch.
+  in `AGENT-INSTRUCTIONS/PLANNING/PLAN-AUTHORING-SCOPING.md` §3b, and the survey has one round: the
+  whole branch.
 
 **Read first (do not invent):**
 - `AGENT-INSTRUCTIONS/PLANNING/PLAN-AUTHORING-SCOPING.md` §3b - the binding "Closing survey phase"
@@ -102,11 +103,41 @@ second note and no machinery.
    `cargo run --release > /tmp/opencode/render-z1.ppm`. It exits 0; the file starts with `P3`
    followed by `200 100`; `write_ppm` emits three header lines and one pixel per line, so pixel row
    `r`, column `c` is file line `4 + r * 200 + c`; line 10044 (row 50, column 40) reads
-   `127 127 255`, line 10024 (row 50, column 20) reads `192 217 255`. To view it, convert the PPM to
-   PNG with the temporary stdlib script in the B3 phase's acceptance step, open the PNG, confirm the
-   sphere, the ground and the triangle left of the sphere, and delete the PPM, PNG and script
+   `127 127 255`, line 10024 (row 50, column 20) reads `192 217 255`. To view it, write this script
+   outside the repository as `/tmp/opencode/ppm2png.py`, run it on the render, open the PNG, confirm
+   the sphere, the ground and the triangle left of the sphere, and delete the PPM, PNG and script
    afterwards. A render failure or a different image is a finding in the note, not something fixed
    in this phase.
+
+   ```python
+   import struct, sys, zlib
+
+   src, dst = sys.argv[1], sys.argv[2]
+   data = open(src).read().split()
+   assert data[0] == "P3"
+   width, height = int(data[1]), int(data[2])
+   values = list(map(int, data[4:]))
+   raw = b"".join(
+       b"\x00" + bytes(values[(y * width) * 3 : (y * width + width) * 3])
+       for y in range(height)
+   )
+
+   def chunk(kind, payload):
+       return (
+           struct.pack(">I", len(payload))
+           + kind
+           + payload
+           + struct.pack(">I", zlib.crc32(kind + payload) & 0xFFFFFFFF)
+       )
+
+   png = (
+       b"\x89PNG\r\n\x1a\n"
+       + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+       + chunk(b"IDAT", zlib.compress(raw))
+       + chunk(b"IEND", b"")
+   )
+   open(dst, "wb").write(png)
+   ```
 6. The orchestrator presents the note path, a short summary of the findings and out-of-scope
    observations, the image result and the user-review list to the user, and asks the user to accept
    or name what should change. This is the phase's acceptance; nothing is fixed inside it.
@@ -177,13 +208,18 @@ second note and no machinery.
   round, and the statement that nothing was fixed.
 - [ ] No file under `src/`, `Cargo.toml`, `docs/`, `README.md` or `AGENT-INSTRUCTIONS/LOCAL/`
   changed in this phase, and no finding was fixed.
-- [ ] The fixed scene was rendered and compared with requirements 7 to 10, with the named pixel
-  evidence, and the result is recorded in the note.
+- [ ] The fixed scene was rendered and the image compared with the visible scene the requirements
+  describe (requirement 9), with the named pixel evidence, and the result is recorded in the note;
+  requirements 7, 8 and 10 are verified by the area scouts against the source, since the
+  normal-coloured image cannot show a face side, texture coordinates or box culling.
 - [ ] The user accepted the survey results and the rendered image.
-- [ ] No test was added, changed or deleted; the receipt reports 0 added, 0 changed, 0 deleted.
-- [ ] On acceptance: flip the `full-plan.md` Z1 row to `done`; leave the `UT` row `ready` and report
-  it, because the user-test phase has no phase document, advancer or implementer. Do not close or
-  archive the plan.
+- [ ] No test was added, changed or deleted; the verification evidence reports 0 added, 0 changed,
+  0 deleted.
+- [ ] On acceptance: compress this file into
+  `phases/done/Z1-closing-survey-and-user-acceptance.md` (frozen contract only: the note path, the
+  accepted result and the user-test handoff), flip the `full-plan.md` Z1 row to `done` and repoint
+  its Phase file to the done path; leave the `UT` row `ready` and report it, because the user-test
+  phase has no phase document, advancer or implementer. Do not close or archive the plan.
 - [ ] Revision-bound evidence exists for the note and the image check; separate acceptance is the
   user's decision above.
 
