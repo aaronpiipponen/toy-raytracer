@@ -2,19 +2,17 @@
 
 ## Next action
 
-Start the U1 implementer with `phase_subagent` for phase `U1`. When it returns, run its receipt
-through a fresh `phase-advancer` in `REVIEW AND ADVANCE` mode, then mark `UT` done and report the
-plan complete; the release closes it.
+Give the U1 receipt to a fresh `phase-advancer` in `REVIEW AND ADVANCE` mode, with `UT` left for the
+orchestrator. When it returns, mark `UT` done, then report the plan complete; the release closes it.
 
 ## Current state
 
-A1 `10dca72`, A2 `ec4c5d1`, A3 `d4648c7`, Z1 accepted and done. The user ran `/user-test`; its merged
-report `user-stories/report.md` has one problem (P1): the tester shell has no `cargo` on PATH, so all
-six story runs exited 127 before any observation. The user approved P1 as real and non-interactive and
-asked for one remediation phase. `U1` is the sole active phase, detailed in
-`phases/U1-user-test-command-path.md` and accepted by my check: it changes the seed's three `cli`
-entries and the seven command lines in the story steps to `~/.cargo/bin/cargo ...`, nothing else.
-`UT` stays `ready` until U1 is done. `docs-pass.md` holds the `src/vec3.rs:21` item.
+A1 `10dca72`, A2 `ec4c5d1`, A3 `d4648c7`, Z1 accepted and done. U1 is implemented and verified:
+the seed's three `cli` entries and the seven story command lines now use `~/.cargo/bin/cargo ...`,
+and all three commands exit 0 under `/bin/sh`, with a 20003-line render. The product worktree stays
+at `d4648c7`; the edits live in the workspace root the plugin commits. P1 is the user test's only
+problem and it is remediated. `docs-pass.md` holds the `src/vec3.rs:21` item. The implementer notes
+the `my-workflow` skill advises asking about `/workflow-reload`; report it, do not block on it.
 
 Cross-plan conflict for the release: plan-c's detailed C1 also adds a sample count to `render` but
 averages identical, non-jittered rays and says not to add jitter or a scattering call. The merged
