@@ -4,6 +4,6 @@
   "min_free_gib": 4,
   "settle_ms": 1000,
   "locks": [],
-  "cli": ["cargo test", "cargo build", "cargo run --release"],
+  "cli": ["~/.cargo/bin/cargo test", "~/.cargo/bin/cargo build", "~/.cargo/bin/cargo run --release"],
   "cli_timeout_ms": 600000
 }

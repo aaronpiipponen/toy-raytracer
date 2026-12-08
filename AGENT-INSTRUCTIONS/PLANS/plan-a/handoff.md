@@ -2,16 +2,18 @@
 
 ## Next action
 
-Start a fresh `phase-advancer` in `DETAIL ACTIVE` mode to write the U1 phase document (user-test
-command path) from the scoped section in `full-plan.md`. Run the acceptance check on it, then the
-U1 implementer. When U1 is done, mark `UT` done and report the plan complete; the release closes it.
+Start the U1 implementer with `phase_subagent` for phase `U1`. When it returns, run its receipt
+through a fresh `phase-advancer` in `REVIEW AND ADVANCE` mode, then mark `UT` done and report the
+plan complete; the release closes it.
 
 ## Current state
 
 A1 `10dca72`, A2 `ec4c5d1`, A3 `d4648c7`, Z1 accepted and done. The user ran `/user-test`; its merged
 report `user-stories/report.md` has one problem (P1): the tester shell has no `cargo` on PATH, so all
 six story runs exited 127 before any observation. The user approved P1 as real and non-interactive and
-asked for one remediation phase; `U1` is now the sole active phase (scoped in `full-plan.md`), and
+asked for one remediation phase. `U1` is the sole active phase, detailed in
+`phases/U1-user-test-command-path.md` and accepted by my check: it changes the seed's three `cli`
+entries and the seven command lines in the story steps to `~/.cargo/bin/cargo ...`, nothing else.
 `UT` stays `ready` until U1 is done. `docs-pass.md` holds the `src/vec3.rs:21` item.
 
 Cross-plan conflict for the release: plan-c's detailed C1 also adds a sample count to `render` but

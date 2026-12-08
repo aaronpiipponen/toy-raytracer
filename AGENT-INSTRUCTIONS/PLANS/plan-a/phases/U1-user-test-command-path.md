@@ -9,7 +9,7 @@
 **Current state (verified):**
 - `AGENT-INSTRUCTIONS/LOCAL/user-test.json:7` - `"cli": ["cargo test", "cargo build", "cargo run --release"],` with `cli_timeout_ms` 600000, `max_pairs` 2, `min_free_gib` 4, `settle_ms` 1000 and `locks` empty. The `_comment` on line 2 says `cli` names the exact commands a tester may run with `tester_cli`.
 - `AGENT-INSTRUCTIONS/LOCAL/gates.md:3-4` - states that Cargo and its tools live in `~/.cargo/bin`, and to call `~/.cargo/bin/cargo` when `cargo` is not on `PATH`.
-- `AGENT-INSTRUCTIONS/PLANS/plan-a/user-stories/report.md:11-17` - P1: every story command exits 127 with `/bin/sh: cargo: command not found`; the report labels it a test-environment gap, non-interactive, approved.
+- `AGENT-INSTRUCTIONS/PLANS/plan-a/user-stories/report.md:11-17` - P1: every story command exits 127 with `/bin/sh: cargo: command not found`; the report labels it a test-environment gap and records its status as candidate. `full-plan.md:88-90` records the user's approval of P1 as real and non-interactive.
 - `.../rendering/render-reproducibly/B.md:7,11,17` - `cargo test` once and `cargo run --release` twice.
 - `.../rendering/see-the-fixed-scene/B.md:8,12` - `cargo build` and `cargo run --release`.
 - `.../rendering/see-the-three-materials/B.md:8,10` - `cargo build` and `cargo run --release`.
@@ -19,10 +19,10 @@
 **Read first (do not invent):**
 - `AGENT-INSTRUCTIONS/LOCAL/user-test.json` - the exact `cli` array and every other key, so only the three command strings change.
 - `AGENT-INSTRUCTIONS/LOCAL/gates.md:1-4` - the toolchain path this phase follows.
-- `AGENT-INSTRUCTIONS/PLANS/plan-a/user-stories/report.md` - P1 and its approved status.
+- `AGENT-INSTRUCTIONS/PLANS/plan-a/user-stories/report.md` - P1 and its candidate status; the approval is in `full-plan.md:88-90`.
 - The three `.../rendering/*/B.md` files - the exact command lines listed above.
 - The three `.../rendering/*/A.md` files - the story goals, which stay unchanged.
-- `AGENT-INSTRUCTIONS/PLANS/plan-a/full-plan.md:92-138` - the settled U1 scope, the exact three command strings and the MUST NOT list.
+- `AGENT-INSTRUCTIONS/PLANS/plan-a/full-plan.md:88-138` - the approval record and the settled U1 scope, the exact three command strings and the MUST NOT list.
 
 **Build plan:**
 1. Load the `my-workflow` skill before touching the seed. `AGENT-INSTRUCTIONS/LOCAL/user-test.json` is a workspace `LOCAL/` slot and is workflow material, so the plugin holds the edit until that skill is loaded. This is a content change inside the existing structure, so edit only this workspace's copy and leave the workflow repository's `setup/local.example/user-test.json` template unchanged. Use the `edit` tool, never a shell command that writes into the instruction tree.
@@ -30,7 +30,7 @@
 3. `AGENT-INSTRUCTIONS/PLANS/plan-a/user-stories/rendering/render-reproducibly/B.md` - line 7 `cargo test` -> `~/.cargo/bin/cargo test`; lines 11 and 17 `cargo run --release` -> `~/.cargo/bin/cargo run --release`. Keep the step text, step order and expected results identical.
 4. `AGENT-INSTRUCTIONS/PLANS/plan-a/user-stories/rendering/see-the-fixed-scene/B.md` - line 8 `cargo build` -> `~/.cargo/bin/cargo build`; line 12 `cargo run --release` -> `~/.cargo/bin/cargo run --release`.
 5. `AGENT-INSTRUCTIONS/PLANS/plan-a/user-stories/rendering/see-the-three-materials/B.md` - line 8 `cargo build` -> `~/.cargo/bin/cargo build`; line 10 `cargo run --release` -> `~/.cargo/bin/cargo run --release`.
-6. Reread all four changed files and confirm the seed array and every story command use the same three strings with no bare `cargo` left in the `cli` array or the three `B.md` files.
+6. Reread all four changed files and confirm the seed array and all seven command lines in the three `B.md` files use the same three strings with no bare `cargo` left in them.
 
 **Callers / wiring to update:**
 - The `/user-test` command and its `tester_cli` tool read the seed's `cli` array literally and only allow a command that matches an entry, so each story command must equal its allowlist entry character for character.
@@ -58,13 +58,13 @@
 - Do not edit `report.md` or any `report-A.md`/`report-B.md`; they are the run's evidence.
 - Do not edit `AGENT-INSTRUCTIONS/LOCAL/gates.md`; it already states the toolchain path.
 - Do not edit the `full-plan.md` status row; the plan orchestrator flips `UT` after the evidence.
-- Keep the seed `cli` array and the six story commands identical.
+- Keep the seed `cli` array and all seven command lines in the three `B.md` files identical.
 - Do not start another user test, and do not infer the user's acceptance from this phase.
 - Do not use the `question` tool; return `BLOCKED` with the specific issue instead.
 
 **Tests:**
 - New/changed/deleted: none. The phase changes no product code or behavior, and the minimal gate proves the edited commands by running them. REPO-RULES §3a: zero new test functions.
-- Fast gate: reread the four changed files; `python -m json.tool AGENT-INSTRUCTIONS/LOCAL/user-test.json`; `git -C /home/opc/projects/toy-raytracer-runs/run007/serial diff --check` (the `AGENT-INSTRUCTIONS/` files belong to the workspace root repository, not the plan worktree).
+- Fast gate: reread the four changed files; `python -m json.tool AGENT-INSTRUCTIONS/LOCAL/user-test.json`; `git -C .. diff --check`, run from the plan worktree, whose `..` is the workspace root repository at `/home/opc/projects/toy-raytracer-runs/run007/serial` that owns `AGENT-INSTRUCTIONS/` (the product worktree does not track those files).
 - Conditional gates: none. The rendered-image gate applies only when the render loop, a material, the camera or the output format changes, and none does.
 - Slow gate (>2 minutes): none.
 
@@ -74,15 +74,15 @@
 - 1. `/bin/sh -c '~/.cargo/bin/cargo test'` - expect exit 0 with the project's tests passing.
 - 2. `/bin/sh -c '~/.cargo/bin/cargo build'` - expect exit 0 and no error text.
 - 3. `/bin/sh -c '~/.cargo/bin/cargo run --release > /tmp/opencode/u1-render.ppm'` - expect exit 0; `head -3` shows `P3`, `200 100`, `255`, and `wc -l` reports 20003.
-- 4. Confirm the seed's `cli` array holds exactly `~/.cargo/bin/cargo test`, `~/.cargo/bin/cargo build` and `~/.cargo/bin/cargo run --release`, and that the six story commands match those three strings.
+- 4. Confirm the seed's `cli` array holds exactly `~/.cargo/bin/cargo test`, `~/.cargo/bin/cargo build` and `~/.cargo/bin/cargo run --release`, and that all seven command lines across the three `B.md` files match those three strings.
 - No separate user test is required; the plan orchestrator marks `UT` done after this evidence.
 
 **Completion checklist (gate):**
 - [ ] Gate level requirements from `PLAN-PHASE-DETAILING.md` §3a are satisfied.
 - [ ] `my-workflow` was loaded before the seed edit, and only the workspace copy of `user-test.json` changed.
-- [ ] The seed `cli` array and the six story commands are the same three `~/.cargo/bin/cargo` strings, and no bare `cargo` command remains in them.
-- [ ] Only the six command strings and the three `cli` entries changed; story outcomes, reports, `gates.md`, product code and `full-plan.md` are untouched.
-- [ ] `python -m json.tool AGENT-INSTRUCTIONS/LOCAL/user-test.json` and `git -C /home/opc/projects/toy-raytracer-runs/run007/serial diff --check` pass.
+- [ ] The seed `cli` array and all seven command lines in the three `B.md` files are the same three `~/.cargo/bin/cargo` strings, and no bare `cargo` command remains in them.
+- [ ] Only the seven command lines and the three `cli` entries changed; story outcomes, reports, `gates.md`, product code and `full-plan.md` are untouched.
+- [ ] `python -m json.tool AGENT-INSTRUCTIONS/LOCAL/user-test.json` and `git -C .. diff --check` pass.
 - [ ] Named tests pass: not applicable, no test functions added or changed (REPO-RULES §3a); the receipt states functions added/deleted as 0/0.
 - [ ] Fast phase gate and justified affected conditional gates from `AGENT-INSTRUCTIONS/BUILDING/VERIFICATION-COMMITS-DEPLOY.md` §1 pass; no slow gate applies.
 - [ ] The acceptance commands each exit 0 under `/bin/sh`, and the render shows the `P3` / `200 100` / `255` header and 20003 lines.

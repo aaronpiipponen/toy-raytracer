@@ -5,11 +5,11 @@ line per pixel holding three whole numbers (red, green, blue), each from 0 to 25
 running from the top of the image to the bottom.
 
 1. Build the program.
-   - Command: `cargo build`
+   - Command: `~/.cargo/bin/cargo build`
    - Expected: exit code 0, and no error text.
 
 2. Render the fixed scene.
-   - Command: `cargo run --release`
+   - Command: `~/.cargo/bin/cargo run --release`
    - Expected: exit code 0. The first three lines of standard output are exactly
      ```
      P3

@@ -5,9 +5,9 @@ numbers (red, green, blue), each from 0 to 255, with the rows running from the t
 the bottom. The ball positions below are approximate, enough to find each region while scrolling.
 
 1. Build and render the scene.
-   - Command: `cargo build`
+   - Command: `~/.cargo/bin/cargo build`
    - Expected: exit code 0, and no error text.
-   - Command: `cargo run --release`
+   - Command: `~/.cargo/bin/cargo run --release`
    - Expected: exit code 0, and a PPM image whose header is `P3`, then `200 100`, then `255`.
 
 2. Look at the matte red ball in the middle.
