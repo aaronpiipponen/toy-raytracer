@@ -18,7 +18,7 @@
 | A2 | Glass | done | standard | A1 | phases/done/A2-glass.md | a glass sphere refracts | gates green, rendered image shows a glass sphere |
 | A3 | Samples per pixel | done | standard | A1 | phases/done/A3-samples-per-pixel.md | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
 | Z1 | Closing survey and user acceptance | done | minimal | A1 + A2 + A3 | phases/done/Z1-closing-survey-and-user-acceptance.md | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
-| UT | User test | ready | - | - | - | the user ran /user-test; its one approved non-interactive problem (P1) has remediation phase U1 | U1 is done, then this row is marked done |
+| UT | User test | done | - | - | - | the user ran /user-test; its one approved non-interactive problem (P1) is remediated by U1 | done: U1 is done |
 | U1 | User-test command path | done | minimal | - | phases/done/U1-user-test-command-path.md | the seed and the stories use a command the tester shell can run | each quoted command exits 0 under `/bin/sh`, then UT is marked done |
 
 ## How to implement this plan
