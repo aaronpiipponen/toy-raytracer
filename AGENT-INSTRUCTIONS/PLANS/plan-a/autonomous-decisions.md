@@ -17,8 +17,8 @@ belong to the user.
 
 ## 2026-12-08 - run the samples phase before glass
 
-- **Decision.** After the pair settlement, implement the samples phase (A3r) before A2 (glass).
+- **Decision.** After the pair settlement, implement the samples phase (A2r) before A2 (glass).
 - **Why.** A2 is blocked on the plan-b hit-record shape, which must be settled before A2 is detailed;
-  A3r is independent of that shape and its prerequisites (A1 and the settled render seam) are done.
+  A2r is independent of that shape and its prerequisites (A1 and the settled render seam) are done.
 - **Reversible.** Phase order only; A2 stays planned and follows unchanged. This is workflow
   sequencing, not a product behavior change.

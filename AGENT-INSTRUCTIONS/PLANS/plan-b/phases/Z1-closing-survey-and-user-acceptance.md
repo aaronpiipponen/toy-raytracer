@@ -208,10 +208,11 @@ second note and no machinery.
   round, and the statement that nothing was fixed.
 - [ ] No file under `src/`, `Cargo.toml`, `docs/`, `README.md` or `AGENT-INSTRUCTIONS/LOCAL/`
   changed in this phase, and no finding was fixed.
-- [ ] The fixed scene was rendered and the image compared with the visible scene the requirements
-  describe (requirement 9), with the named pixel evidence, and the result is recorded in the note;
-  requirements 7, 8 and 10 are verified by the area scouts against the source, since the
-  normal-coloured image cannot show a face side, texture coordinates or box culling.
+- [ ] The fixed scene was rendered and the image compared with the visible scene it actually contains
+  (two spheres and the triangle), with the named pixel evidence, and the result is recorded in the
+  note; requirements 7, 8, 9 and 10 are verified by the area scouts against the source, since the
+  normal-coloured image cannot show a face side, texture coordinates, box culling or the plane the
+  fixed scene does not place.
 - [ ] The user accepted the survey results and the rendered image.
 - [ ] No test was added, changed or deleted; the verification evidence reports 0 added, 0 changed,
   0 deleted.

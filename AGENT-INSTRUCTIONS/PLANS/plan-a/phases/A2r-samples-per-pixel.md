@@ -1,8 +1,8 @@
-## Phase A3r - Samples per pixel
+## Phase A2r - Samples per pixel (pair resolution)
 
 **Status:** active.
 **Depends on:** A1 (`phases/done/A1-diffuse-and-metal-materials.md`), which landed `render(width, height)` with one `Rng::new(SEED)`, the `ray_colour(ray, world, rng)` bounce loop and gamma 2 in `to_byte`.
-**Scope:** Give `render` a sample count, trace one jittered ray per sample inside the pixel, average the samples and keep one seeded generator for the whole render. The branch reaches `render(width, height, samples)`, the shared render seam's target signature, without a second render path or a second generator. This phase delivers the scoped A3 work. The command-line options, the `DEFAULT_*` constants and the PNG output belong to the output plan and are not added on this branch.
+**Scope:** Give `render` a sample count, trace one jittered ray per sample inside the pixel, average the samples and keep one seeded generator for the whole render. The branch reaches `render(width, height, samples)`, the shared render seam's target signature, without a second render path or a second generator. This is plan-a's resolution phase for the pair `plan-a-A2+plan-c-C3`: it delivers the scoped A3 work against the shared render seam, so the `A2r` id is the pair's, not the glass phase's. The command-line options, the `DEFAULT_*` constants and the PNG output belong to the output plan and are not added on this branch.
 **Gate level:** standard. The phase changes the render loop and the pixels of every image, with no durable state, external boundary or trust decision. The rendered-image conditional gate covers the touched seam.
 **Simplicity statement:** There is no adaptive sampling, no sample-count guard inside `render`, no per-pixel or per-sample reseed, no new generator, no weighted average, no change to the ray origin and no progress output. The caller passes a sample count of at least one. A count below one is outside the contract and receives no handling here, and the command line on the merged seam rejects it.
 
@@ -150,7 +150,7 @@
 - [ ] No dependency, `unsafe`, thread, second generator, second render path or new command-line, PNG or progress output.
 - [ ] Safety commit on branch `plan-a`.
 - [ ] Revision-bound verification receipt exists. The agent-run `Acceptance test` steps have passing evidence.
-- [ ] On passing evidence: compress this file into `phases/done/A3r-samples-per-pixel.md` (frozen contract only) and flip the `A3r` status row to `done`.
+- [ ] On passing evidence: compress this file into `phases/done/A2r-samples-per-pixel.md` (frozen contract only) and flip the `A2r` status row to `done`.
 - [ ] The `A3` row is set to `not applicable` because this phase delivers its scope. `A2` stays `planned`: it is detailed only after the plan-b hit-record shape is settled, and it is not detailed in this advance.
 
 **Exit:** `render(width, height, samples)` averages jittered rays from one seeded generator, the default count is 16, two runs with the same arguments write identical bytes, and the rendered image shows smooth edges on the material scene.
