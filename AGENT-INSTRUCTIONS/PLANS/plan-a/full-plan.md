@@ -18,7 +18,8 @@
 | A2 | Glass | done | standard | A1 | phases/done/A2-glass.md | a glass sphere refracts | gates green, rendered image shows a glass sphere |
 | A3 | Samples per pixel | done | standard | A1 | phases/done/A3-samples-per-pixel.md | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
 | Z1 | Closing survey and user acceptance | done | minimal | A1 + A2 + A3 | phases/done/Z1-closing-survey-and-user-acceptance.md | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
-| UT | User test | ready | - | - | - | the user ran /user-test and each approved non-interactive problem has a remediation phase | the user approves the merged report and its remediation is done |
+| UT | User test | ready | - | - | - | the user ran /user-test; its one approved non-interactive problem (P1) has remediation phase U1 | U1 is done, then this row is marked done |
+| U1 | User-test command path | active | minimal | - | phases/U1-user-test-command-path.md | the seed and the stories use a command the tester shell can run | each quoted command exits 0 under `/bin/sh`, then UT is marked done |
 
 ## How to implement this plan
 
@@ -83,6 +84,58 @@ A couple of CLI checks of the program on this branch, run after the closing surv
 `AGENT-INSTRUCTIONS/LOCAL/user-test.json` holds the exact commands and no locks. The phase has no
 phase document, advancer or implementer. Each approved non-interactive problem gets a remediation
 phase. No shadow session starts.
+
+The first run's merged report is `user-stories/report.md`. Every story command failed at its first
+step because the tester shell has no `cargo` on its PATH; the user approved that one problem (P1) as
+real and non-interactive, and U1 remediates it. The user test is marked done when U1 is done.
+
+### U1 - User-test command path
+
+**Status:** active.
+**Depends on:** none.
+**Scope:** make the commands the user test tells the tester to run actually work in the tester's
+shell. The repository's gate note already says Cargo lives in `~/.cargo/bin`, and the program itself
+builds and renders there; only the test seed's allowlist and the commands quoted in the story steps
+use the bare `cargo`, which the shell cannot resolve. Change the seed's `cli` entries and the matching
+story commands to `~/.cargo/bin/cargo test`, `~/.cargo/bin/cargo build` and
+`~/.cargo/bin/cargo run --release`, keeping the allowlist and the stories identical. No product code,
+test, dependency or behaviour changes.
+**Expected gate level:** minimal.
+
+**Starting state / reason:**
+- `AGENT-INSTRUCTIONS/LOCAL/user-test.json` lists `cargo test`, `cargo build` and
+  `cargo run --release`; every one exits 127 with "cargo: command not found" in the tester shell.
+- `AGENT-INSTRUCTIONS/LOCAL/gates.md` already states the toolchain path, so the fix follows an
+  existing repository convention rather than adding one.
+
+**Likely areas to touch:**
+- `AGENT-INSTRUCTIONS/LOCAL/user-test.json` - the `cli` allowlist.
+- `AGENT-INSTRUCTIONS/PLANS/plan-a/user-stories/**/B.md` - the commands the tester is told to run.
+
+**TODOs:**
+1. Load the `my-workflow` skill first, because the seed file is workflow material, then point the
+   seed's allowlist at the same three commands through the toolchain path already named in the gate
+   note.
+2. Update the story steps so every quoted command matches the allowlist exactly.
+3. Prove each command runs from this worktree under `/bin/sh` and exits 0, including a render whose
+   header and pixel count are checked.
+
+**Must not:**
+- Change product code, tests, `Cargo.toml`, the requirements or the README.
+- Add a second command family, a wrapper script, a PATH export or a new dependency.
+- Change the story outcomes; only the command strings move.
+- Start another user test or infer the user's acceptance from this phase.
+- Use the `question` tool; return `BLOCKED` with the specific issue instead.
+
+**Verification shape:**
+- Documentation/configuration gate: reread the changed files, `git diff --check`, and confirm the
+  seed still parses as JSON.
+- Acceptance: run each allowlisted command once from the worktree under `/bin/sh` and confirm exit 0
+  and the rendered header and 20,000 pixel lines. No separate user test is required.
+
+**Exit:** the seed and the stories name the same three runnable commands, and each is proven to work
+in the shell the tester uses.
+**Move-on gate:** the three commands pass, then the plan orchestrator marks `UT` done.
 
 ## Carry-overs
 
