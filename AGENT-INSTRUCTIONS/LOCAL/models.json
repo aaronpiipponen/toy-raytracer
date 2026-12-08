@@ -66,6 +66,18 @@
     "conflict-investigator": {
       "model": "opencode-go/deepseek-v4.1-flash",
       "variant": "low"
+    },
+    "user-tester": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "user-story-writer": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "user-report-merger": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
     }
   }
 }
