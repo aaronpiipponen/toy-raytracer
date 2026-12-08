@@ -62,9 +62,9 @@ The binding closing survey of everything the plan added or changed: one read-onl
 area in parallel, then one independent `ops-scout` cross-checking every finding against the code, and
 the orchestrator writes the dated note in `findings/`. Findings go to the user; none are fixed in
 this phase. Under `AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-Z1.md`, the survey confirms that
-the six-field record, the ray-facing normal and the `(u, v)` shape match the shared design, and it
-reports the `material` field as release work. Also render the scene, compare it with the
-requirements, and ask the user to accept.
+the six-field record, the ray-facing normal and the `(u, v)` shape match the plan-b half of the
+shared design, and it reports the `material` field and the `Copy` derive as release work. Also
+render the scene, compare it with the requirements, and ask the user to accept.
 
 ### UT - User test
 

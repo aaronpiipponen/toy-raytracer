@@ -8,8 +8,9 @@ head `345084d`, and the shared record design `AGENT-INSTRUCTIONS/PLANS/shared/pl
 survey of every area B1, B2 and B3 added or changed, a dated note in
 `AGENT-INSTRUCTIONS/PLANS/plan-b/findings/`, the fixed scene rendered and compared with the
 requirements, and the user's acceptance of the result. The survey confirms that the six-field record,
-the ray-facing normal and the `(u, v)` shape match the shared design, and reports the `material`
-field as release work. Findings go to the user and are not fixed here. No source, test, `docs/`,
+the ray-facing normal and the `(u, v)` shape match the plan-b half of the shared design, and reports
+the `material` field and the `Copy` derive as release work. Findings go to the user and are not fixed
+here. No source, test, `docs/`,
 `README.md` or `Cargo.toml` change; no new test, no refactor, no remediation.
 **Gate level:** minimal - the phase writes only one plan-folder note and changes no product behavior,
 config, schema or test, so the minimal gate (changed-file reread, accurate paths) is the honest bar;

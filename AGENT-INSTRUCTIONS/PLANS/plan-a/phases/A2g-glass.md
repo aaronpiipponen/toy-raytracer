@@ -57,8 +57,8 @@ no handling here.
 - `docs/requirements.md:6-19` - items 1 to 6. Item 4 states the glass behavior and that glass does
   not attenuate. Items 7 and 8 state the face side, ray-facing normal and texture coordinates.
 - `README.md` shows `cargo run > image.ppm` and `cargo test`. The repository map in
-  `AGENT-INSTRUCTIONS/LOCAL/project.md:5` names `material.rs` and the diffuse and metal materials. It
-  does not name glass yet, so the map line changes with this phase.
+  `AGENT-INSTRUCTIONS/LOCAL/project.md:5` names `material.rs` and the diffuse and metal materials.
+  The map entry does not name glass, so the map line changes with this phase.
 
 **Read first (do not invent):**
 - `AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-Z1.md` - the target merged `HitRecord`, target
@@ -72,7 +72,7 @@ no handling here.
 - `src/vec3.rs`, `src/ray.rs`, `src/rng.rs`, `src/camera.rs` - the vector operations, ray shape,
   seeded generator and camera the phase uses without changing them.
 - `docs/requirements.md` items 1 to 8 - the behavior the glass and the record implement.
-- `README.md` and `AGENT-INSTRUCTIONS/LOCAL/project.md` - the run commands and the repository map.
+- `README.md` - the run commands. `AGENT-INSTRUCTIONS/LOCAL/project.md` - the repository map.
 - `AGENT-INSTRUCTIONS/LOCAL/gates.md` - the fast gate and the rendered-image gate.
 
 **Build plan:**
@@ -244,8 +244,8 @@ no handling here.
     the ground surface at `y = -0.5`. Its nearest point to the triangle plane `z = -1` is 0.6 away,
     beyond its 0.3 radius.
 12. `AGENT-INSTRUCTIONS/LOCAL/project.md:5` - change the `material.rs` entry in the repository map
-    from `(the Material trait and the diffuse and metal materials)` to `(the Material trait and the
-    diffuse, metal and glass materials)`. Keep the rest of the line unchanged.
+    from "(the `Material` trait and the diffuse and metal materials)" to "(the `Material` trait and
+    the diffuse, metal and glass materials)". Keep the rest of the line unchanged.
 13. `docs/requirements.md` item 4 already states the glass behavior, items 7 and 8 state the record,
     and item 14 states the quality bar. `README.md` stays accurate. Do not edit either file.
 14. Do not create `src/plane.rs` or `src/triangle.rs`, do not add `mod plane` or `mod triangle`, and
