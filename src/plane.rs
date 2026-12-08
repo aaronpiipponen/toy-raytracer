@@ -11,7 +11,7 @@ pub struct Plane {
 }
 
 impl Plane {
-    /// A plane through `point`; `normal` is scaled to unit length.
+    /// Create a plane through `point` with `normal` scaled to unit length.
     pub fn new(point: Vec3, normal: Vec3) -> Self {
         Plane {
             point,

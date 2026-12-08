@@ -2,6 +2,7 @@
 
 use std::f64::consts::PI;
 
+use crate::aabb::Aabb;
 use crate::hittable::{HitRecord, Hittable};
 use crate::ray::Ray;
 use crate::vec3::Vec3;
@@ -42,6 +43,11 @@ impl Hittable for Sphere {
         let u = phi / (2.0 * PI);
         let v = theta / PI;
         Some(HitRecord::new(ray, t, point, outward_normal, u, v))
+    }
+
+    fn bounding_box(&self) -> Option<Aabb> {
+        let extent = Vec3::new(self.radius, self.radius, self.radius);
+        Some(Aabb::new(self.center - extent, self.center + extent))
     }
 }
 
@@ -89,5 +95,13 @@ mod tests {
         let sphere = Sphere::new(Vec3::new(0.0, 0.0, -2.0), 0.5);
         let ray = Ray::new(Vec3::new(1.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
         assert!(sphere.hit(&ray, 0.001, f64::INFINITY).is_none());
+    }
+
+    #[test]
+    fn the_sphere_reports_a_box_around_its_center() {
+        let sphere = Sphere::new(Vec3::new(0.0, 0.0, -2.0), 0.5);
+        let bounds = sphere.bounding_box().expect("the sphere has a box");
+        assert_eq!(bounds.min, Vec3::new(-0.5, -0.5, -2.5));
+        assert_eq!(bounds.max, Vec3::new(0.5, 0.5, -1.5));
     }
 }
