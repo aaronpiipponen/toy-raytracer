@@ -6,13 +6,14 @@ use crate::material::Material;
 use crate::ray::Ray;
 use crate::vec3::Vec3;
 
-/// Where a ray hit a surface: the distance along the ray, the point, the outward normal and the
-/// material of the object.
+/// Where a ray hit a surface: the distance along the ray, the point, the normal that faces the ray,
+/// the object's material, and whether the ray hit the front face.
 pub struct HitRecord {
     pub t: f64,
     pub point: Vec3,
     pub normal: Vec3,
     pub material: Rc<dyn Material>,
+    pub front_face: bool,
 }
 
 pub trait Hittable {

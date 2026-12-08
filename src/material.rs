@@ -53,8 +53,56 @@ impl Material for Metal {
     }
 }
 
+/// A glass surface with a refractive index: it refracts by Snell's law and reflects by Schlick's
+/// approximation.
+pub struct Dielectric {
+    /// The refractive index of the glass.
+    pub refraction_index: f64,
+}
+
+impl Dielectric {
+    pub fn new(refraction_index: f64) -> Self {
+        Dielectric { refraction_index }
+    }
+}
+
+impl Material for Dielectric {
+    fn scatter(&self, ray_in: &Ray, hit: &HitRecord, rng: &mut Rng) -> Option<(Colour, Ray)> {
+        let attenuation = Colour::new(1.0, 1.0, 1.0);
+        let ratio = if hit.front_face {
+            1.0 / self.refraction_index
+        } else {
+            self.refraction_index
+        };
+        let unit_direction = ray_in.direction.unit();
+        let cos_theta = (-unit_direction).dot(hit.normal).min(1.0);
+        let sin_theta = (1.0 - cos_theta * cos_theta).sqrt();
+        let cannot_refract = ratio * sin_theta > 1.0;
+        let direction = if cannot_refract || reflectance(cos_theta, ratio) > rng.next_f64() {
+            reflect(unit_direction, hit.normal)
+        } else {
+            refract(unit_direction, hit.normal, ratio)
+        };
+        Some((attenuation, Ray::new(hit.point, direction)))
+    }
+}
+
 fn reflect(v: Vec3, n: Vec3) -> Vec3 {
     v - n * (2.0 * v.dot(n))
+}
+
+/// The direction a ray bends to when it crosses a surface with the given index ratio.
+fn refract(uv: Vec3, n: Vec3, ratio: f64) -> Vec3 {
+    let cos_theta = (-uv).dot(n).min(1.0);
+    let r_out_perp = (uv + n * cos_theta) * ratio;
+    let r_out_parallel = n * -(1.0 - r_out_perp.dot(r_out_perp)).abs().sqrt();
+    r_out_perp + r_out_parallel
+}
+
+/// Schlick's approximation of the fraction of light reflected at the given cosine.
+fn reflectance(cosine: f64, ratio: f64) -> f64 {
+    let r0 = ((1.0 - ratio) / (1.0 + ratio)).powi(2);
+    r0 + (1.0 - r0) * (1.0 - cosine).powi(5)
 }
 
 /// A uniformly random direction on the unit sphere, by rejection sampling.
@@ -83,6 +131,14 @@ mod tests {
             point: Vec3::new(0.0, 0.0, -1.0),
             normal,
             material,
+            front_face: true,
+        }
+    }
+
+    fn an_inside_hit(normal: Vec3, material: Rc<dyn Material>) -> HitRecord {
+        HitRecord {
+            front_face: false,
+            ..a_hit(normal, material)
         }
     }
 
@@ -126,5 +182,43 @@ mod tests {
         let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
         let mut rng = Rng::new(7);
         assert!(material.scatter(&ray_in, &hit, &mut rng).is_none());
+    }
+
+    #[test]
+    fn a_glass_ray_beyond_the_critical_angle_is_reflected() {
+        let material = Dielectric::new(1.5);
+        let hit = an_inside_hit(Vec3::new(0.0, 0.0, 1.0), Rc::new(Dielectric::new(1.5)));
+        let ray_in = Ray::new(
+            Vec3::new(0.0, 0.0, 0.0),
+            Vec3::new(3.0_f64.sqrt() / 2.0, 0.0, -0.5),
+        );
+        let mut rng = Rng::new(7);
+        let (attenuation, scattered) = material
+            .scatter(&ray_in, &hit, &mut rng)
+            .expect("glass never absorbs");
+        assert_eq!(attenuation, Colour::new(1.0, 1.0, 1.0));
+        let expected = Vec3::new(3.0_f64.sqrt() / 2.0, 0.0, 0.5);
+        assert!((scattered.direction.x - expected.x).abs() < 1e-9);
+        assert!((scattered.direction.y - expected.y).abs() < 1e-9);
+        assert!((scattered.direction.z - expected.z).abs() < 1e-9);
+    }
+
+    #[test]
+    fn a_glass_ray_entering_at_an_angle_bends_towards_the_normal() {
+        let material = Dielectric::new(1.5);
+        let hit = a_hit(Vec3::new(0.0, 0.0, 1.0), Rc::new(Dielectric::new(1.5)));
+        let ray_in = Ray::new(
+            Vec3::new(0.0, 0.0, 0.0),
+            Vec3::new(2.0_f64.sqrt() / 2.0, 0.0, -2.0_f64.sqrt() / 2.0),
+        );
+        let mut rng = Rng::new(7);
+        let (attenuation, scattered) = material
+            .scatter(&ray_in, &hit, &mut rng)
+            .expect("glass never absorbs");
+        assert_eq!(attenuation, Colour::new(1.0, 1.0, 1.0));
+        let expected = Vec3::new(0.4714045207910317, 0.0, -0.8819171036881969);
+        assert!((scattered.direction.x - expected.x).abs() < 1e-9);
+        assert!((scattered.direction.y - expected.y).abs() < 1e-9);
+        assert!((scattered.direction.z - expected.z).abs() < 1e-9);
     }
 }

@@ -42,11 +42,19 @@ impl Hittable for Sphere {
             }
         }
         let point = ray.at(t);
+        let outward_normal = (point - self.center) / self.radius;
+        let front_face = ray.direction.dot(outward_normal) < 0.0;
+        let normal = if front_face {
+            outward_normal
+        } else {
+            -outward_normal
+        };
         Some(HitRecord {
             t,
             point,
-            normal: (point - self.center) / self.radius,
+            normal,
             material: Rc::clone(&self.material),
+            front_face,
         })
     }
 }
@@ -70,6 +78,19 @@ mod tests {
             .expect("the ray hits");
         assert!((hit.t - 1.5).abs() < 1e-9);
         assert_eq!(hit.normal, Vec3::new(0.0, 0.0, 1.0));
+        assert!(hit.front_face);
+    }
+
+    #[test]
+    fn a_ray_from_inside_hits_the_inner_face_with_a_ray_facing_normal() {
+        let sphere = Sphere::new(Vec3::new(0.0, 0.0, -2.0), 0.5, a_material());
+        let ray = Ray::new(Vec3::new(0.0, 0.0, -2.0), Vec3::new(0.0, 0.0, 1.0));
+        let hit = sphere
+            .hit(&ray, 0.001, f64::INFINITY)
+            .expect("the ray hits");
+        assert!((hit.t - 0.5).abs() < 1e-9);
+        assert!(!hit.front_face);
+        assert_eq!(hit.normal, Vec3::new(0.0, 0.0, -1.0));
     }
 
     #[test]
