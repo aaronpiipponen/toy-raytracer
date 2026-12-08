@@ -9,7 +9,8 @@
 > experiment.
 >
 > **How to use this plan:** expand exactly one phase into an implementation-grade phase from
-> current code before coding. Discuss and edit phase boundaries here first.
+> current code before coding. Discuss and edit phase boundaries here first. The user-test phase is
+> never detailed.
 
 ## Phase status
 
@@ -19,6 +20,7 @@
 | C2 | (merged into C1) | not applicable | - | - | - | - | - |
 | C3 | Progress line | planned | minimal | C1 | - | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
 | Z1 | Closing survey and user acceptance | planned | minimal | C1 + C3 | - | the closing survey note is written and the user accepts the result | the user accepts |
+| UT | User test | ready | - | - | - | the user ran /user-test and its approved CLI problems have one remediation phase | the user approves the merged report and its remediation is done |
 
 C2 was folded into C1 so that PPM never becomes unreachable code and the format choice exists in
 the same change that makes `render.png` the default.
@@ -219,6 +221,14 @@ acceptance of the result.
 **Exit:** the dated survey note is written and the user has accepted the result.
 **Move-on gate:** the user accepts the survey and the result; the plan is then ready for the
 release, which closes it.
+
+### UT - User test
+
+A couple of CLI checks of the program on this branch, run after the closing survey. The user runs
+`/user-test`, and the suite is written just before the run. The seed's
+`AGENT-INSTRUCTIONS/LOCAL/user-test.json` holds the exact commands and no locks. The phase has no
+phase document, advancer or implementer. The report's approved non-interactive problems get one
+remediation phase. No shadow session starts.
 
 ## Carry-overs
 

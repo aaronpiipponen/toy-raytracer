@@ -8,7 +8,7 @@
 > **Target:** a correct, small hobby raytracer.
 >
 > **How to use this plan:** expand exactly one phase into an implementation-grade phase from
-> current code before coding.
+> current code before coding. The user-test phase is never detailed.
 
 ## Phase status
 
@@ -18,6 +18,7 @@
 | B2 | Planes and triangles | planned | standard | B1 | - | the scene can hold planes and triangles | gates green, rendered image shows a triangle |
 | B3 | Bounding boxes | planned | standard | B2 | - | the scene list skips objects whose box the ray misses | gates green, same image as before |
 | Z1 | Closing survey and user acceptance | planned | minimal | B1 + B2 + B3 | - | the user accepts the result | the user accepts |
+| UT | User test | ready | - | - | - | the user ran /user-test and its approved CLI problems have one remediation phase | the user approves the merged report and its remediation is done |
 
 ## How to implement this plan
 
@@ -60,6 +61,14 @@ The binding closing survey of everything the plan added or changed: one read-onl
 area in parallel, then one independent `ops-scout` cross-checking every finding against the code, and
 the orchestrator writes the dated note in `benchmarks/`. Findings go to the user; none are fixed in
 this phase. Also render the scene, compare it with the requirements, and ask the user to accept.
+
+### UT - User test
+
+A couple of CLI checks of the program on this branch, run after the closing survey. The user runs
+`/user-test`, and the suite is written just before the run. The seed's
+`AGENT-INSTRUCTIONS/LOCAL/user-test.json` holds the exact commands and no locks. The phase has no
+phase document, advancer or implementer. The report's approved non-interactive problems get one
+remediation phase. No shadow session starts.
 
 ## Carry-overs
 

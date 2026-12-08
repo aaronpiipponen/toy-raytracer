@@ -8,7 +8,7 @@
 > **Target:** a correct, small hobby raytracer.
 >
 > **How to use this plan:** expand exactly one phase into an implementation-grade phase from
-> current code before coding.
+> current code before coding. The user-test phase is never detailed.
 
 ## Phase status
 
@@ -18,6 +18,7 @@
 | A2 | Glass | planned | standard | A1 | - | a glass sphere refracts | gates green, rendered image shows a glass sphere |
 | A3 | Samples per pixel | planned | standard | A1 | - | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
 | Z1 | Closing survey and user acceptance | planned | minimal | A1 + A2 + A3 | - | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
+| UT | User test | ready | - | - | - | the user ran /user-test and its approved CLI problems have one remediation phase | the user approves the merged report and its remediation is done |
 
 ## How to implement this plan
 
@@ -113,6 +114,14 @@ the rendered image.
 
 **Exit:** the survey note exists and the user has accepted the rendered result.
 **Move-on gate:** the user accepts the survey findings and the rendered image.
+
+### UT - User test
+
+A couple of CLI checks of the program on this branch, run after the closing survey. The user runs
+`/user-test`, and the suite is written just before the run. The seed's
+`AGENT-INSTRUCTIONS/LOCAL/user-test.json` holds the exact commands and no locks. The phase has no
+phase document, advancer or implementer. The report's approved non-interactive problems get one
+remediation phase. No shadow session starts.
 
 ## Carry-overs
 
