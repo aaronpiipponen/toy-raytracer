@@ -243,7 +243,8 @@ no handling here.
     101.06 from the ground sphere's centre (radii sum 100.3). Its lowest point is `y = 0.25`, above
     the ground surface at `y = -0.5`. Its nearest point to the triangle plane `z = -1` is 0.6 away,
     beyond its 0.3 radius.
-12. `AGENT-INSTRUCTIONS/LOCAL/project.md:5` - change the `material.rs` entry in the repository map
+12. `AGENT-INSTRUCTIONS/LOCAL/project.md:5` - load the `my-workflow` skill first, because an edit
+    under `AGENT-INSTRUCTIONS/` outside `PLANS/` is held otherwise. Then change the `material.rs` entry in the repository map
     from "(the `Material` trait and the diffuse and metal materials)" to "(the `Material` trait and
     the diffuse, metal and glass materials)". Keep the rest of the line unchanged.
 13. `docs/requirements.md` item 4 already states the glass behavior, items 7 and 8 state the record,

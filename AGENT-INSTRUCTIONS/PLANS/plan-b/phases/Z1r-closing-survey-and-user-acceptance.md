@@ -92,7 +92,7 @@ second note and no machinery.
      `src/sphere.rs`; the "Target merged HitRecord" and "Target shapes" sections of the shared
      design; requirements 7 and 8 for spheres and reproducibility; the constructor, the ray-facing
      normal, the face-side derivation, the unit outward normal, the latitude/longitude coordinates,
-     the `Clone, Copy, Debug` derive on the six-field record, and whether only `u` and `v` carry
+     the `Clone, Copy, Debug` derive on the six-field record, that `u` and `v` carry `#[allow(dead_code)]`, and that `front_face` also keeps the attribute on this branch because its reader (`Dielectric`) arrives with the release. Then
      `#[allow(dead_code)]`. Confirm that the six fields, the six-argument constructor and their
      behavior match the plan-b half of the shared design. Report the missing `material` field and
      the `Copy` derive as release work, not as defects, because the release takes plan-a's non-`Copy`

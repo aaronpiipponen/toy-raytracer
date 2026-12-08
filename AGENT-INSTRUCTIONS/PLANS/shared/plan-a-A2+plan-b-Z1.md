@@ -13,9 +13,11 @@ textual conflicts by this design. No commits move between plan branches.
   `HitRecord::new(ray: &Ray, t: f64, point: Vec3, outward_normal: Vec3, u: f64, v: f64, material: Rc<dyn Material>) -> Self`.
   It sets `front_face = ray.direction.dot(outward_normal) < 0.0`, uses `outward_normal` on the front
   face and `-outward_normal` otherwise, and stores every field. No shape builds a struct literal.
-- Only `u` and `v` carry `#[allow(dead_code)]`, because no product reader consumes them. `front_face`
-  is read by `Dielectric`, `point` by the bounce loop and `material` by `ray_colour`, so none of
-  those carries the attribute.
+- In the merged record only `u` and `v` carry `#[allow(dead_code)]`, because no product reader
+  consumes them. `front_face` is read by `Dielectric`, `point` by the bounce loop and `material` by
+  `ray_colour`, so none of those carries the attribute in the merged code. On plan-b's branch alone
+  `front_face` has no reader yet and keeps the attribute; the release takes plan-a's record, where
+  `Dielectric` reads it and the attribute is absent.
 - `HittableList::hit` reads the nearest `t` through a borrow (`nearest.as_ref().map_or(...)`), as
   plan-a A1 landed.
 
