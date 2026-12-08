@@ -58,6 +58,7 @@ fn scene() -> HittableList {
 }
 
 /// Return every pixel's colour, row by row from the top, each averaging `samples` rays.
+/// Reports the share of rows done on standard error as each row finishes.
 fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
     let world = scene();
     let camera = Camera::new(width as f64 / height as f64);
@@ -73,7 +74,11 @@ fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
             }
             pixels.push(colour / samples as f64);
         }
+        let done = height - row;
+        let percent = done * 100 / height;
+        eprint!("\r{percent}%");
     }
+    eprintln!();
     pixels
 }
 
@@ -162,6 +167,7 @@ fn resolve_format(explicit: Option<Format>, output: &Path) -> Result<Format, Str
     }
 }
 
+/// Scale a channel in the range 0 to 1 to an 8-bit value, clamping values outside that range.
 pub(crate) fn to_byte(channel: f64) -> u8 {
     (255.999 * channel.clamp(0.0, 1.0)) as u8
 }

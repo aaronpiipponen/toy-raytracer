@@ -39,6 +39,22 @@ fn writes_a_png_whose_pixels_match_the_ppm_render() {
         png_run.status.success(),
         "the PNG render succeeds: {png_run:?}"
     );
+    assert!(
+        png_run.stdout.is_empty(),
+        "standard output carries no image bytes"
+    );
+    assert!(
+        !png_run.stderr.is_empty(),
+        "the progress line reaches standard error"
+    );
+    assert!(
+        png_run.stderr.contains(&b'\r'),
+        "each row overwrites the one line"
+    );
+    assert!(
+        png_run.stderr.ends_with(b"\n"),
+        "the progress line is terminated"
+    );
 
     let png_bytes = std::fs::read(png_path).expect("the PNG file exists");
     let (png_width, png_height, png_pixels) = decode_png(&png_bytes);

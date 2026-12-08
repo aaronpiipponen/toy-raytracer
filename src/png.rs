@@ -36,7 +36,7 @@ pub fn write_png(
     Ok(())
 }
 
-/// The filtered scanlines: a filter byte of 0 then three colour bytes per pixel, row by row.
+/// Build the filtered scanlines: a filter byte of 0 then three colour bytes per pixel, row by row.
 fn scanline_data(width: usize, height: usize, pixels: &[Colour]) -> Vec<u8> {
     let mut raw = Vec::with_capacity(height * (1 + 3 * width));
     for row in 0..height {
@@ -76,7 +76,7 @@ fn write_chunk(out: &mut impl Write, kind: &[u8; 4], data: &[u8]) -> io::Result<
     Ok(())
 }
 
-/// The standard reflected CRC-32 of the type bytes followed by the data.
+/// Return the standard reflected CRC-32 of the type bytes followed by the data.
 fn crc32(kind: &[u8], data: &[u8]) -> u32 {
     let mut crc: u32 = 0xFFFF_FFFF;
     for &byte in kind.iter().chain(data.iter()) {
@@ -89,7 +89,7 @@ fn crc32(kind: &[u8], data: &[u8]) -> u32 {
     !crc
 }
 
-/// The Adler-32 checksum of `data` with modulus 65521.
+/// Return the Adler-32 checksum of `data` with modulus 65521.
 fn adler32(data: &[u8]) -> u32 {
     let mut a: u32 = 1;
     let mut b: u32 = 0;
