@@ -2,23 +2,18 @@
 
 ## Next action
 
-Start B3's implementer with `phase_subagent B3`. B3 passed the orchestrator acceptance check. After
-starting, send the child one note: the `AGENT-INSTRUCTIONS/LOCAL/project.md` repository-map edit is
-a held edit, so it must load the `my-workflow` skill first. After B3's advancer returns, the next
-unit is Z1 (closing survey), which the orchestrator runs itself with `ops-scout`s; no implementer.
-If a coordinator hold refuses a start, stop and end the turn.
+Send `REVIEW AND ADVANCE` for B3 to a fresh `phase-advancer` with the implementer receipt (tested
+head `345084d`). Expect it to freeze B3 and hand off Z1. Check Z1's detail before acting: Z1 is the
+closing survey, run by the orchestrator with `ops-scout`s and the note in `findings/`; it has no
+implementer. If a coordinator hold refuses a start, stop and end the turn.
 
 ## Current state
 
-B1 and B2 done. B3 detailed at `phases/B3-bounding-boxes.md` and active: `src/aabb.rs`, a
-`bounding_box` trait method defaulting to no box, `Sphere`/`Triangle` override, `HittableList` box
-pre-test, two carried-over doc comments. Test budget: 3 new functions. No user decision open. The
-session is linked to the coordinator; plan-c and plan-a overlap on `src/main.rs`, plan-a on
-`src/hittable.rs` and `src/sphere.rs`. `AGENT-INSTRUCTIONS/LOCAL/project.md` is shared live with
-plan-a, which already added `material.rs` to the same map line.
-
-I fixed a stale statement in `full-plan.md`: the Z1 survey note belongs in `findings/`, not
-`benchmarks/`.
+B1 and B2 done. B3 implemented and verified on branch `plan-b` at `345084d` from `798c0cf`:
+`src/aabb.rs` exists, `Hittable::bounding_box` defaults to no box, `Sphere`/`Triangle` report boxes,
+`HittableList` pre-tests boxes, doc comments fixed, repository map names `aabb.rs`. 13 tests pass,
+fast gate clean, rendered image byte-identical to the B2 image. B3's status row and compression are
+the advancer's remaining step.
 
 ## Learned rules
 
@@ -28,3 +23,6 @@ I fixed a stale statement in `full-plan.md`: the Z1 survey note belongs in `find
 - Never start a shadow session.
 - An edit under `AGENT-INSTRUCTIONS/` outside `PLANS/` is held until the editing child loads the
   `my-workflow` skill; tell the child explicitly when its phase includes one.
+- The closing survey runs as: one independent read-only `ops-scout` per area in parallel, then one
+  independent read-only `ops-scout` cross-checking every finding, then the orchestrator writes the
+  dated note in `findings/`. Findings go to the user; none are fixed in Z1.
