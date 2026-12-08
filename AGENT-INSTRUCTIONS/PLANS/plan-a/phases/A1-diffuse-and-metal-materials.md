@@ -130,7 +130,7 @@ or duplicate scatter path is added.
      Keep the add order above.
 5. Tests - see the Tests section; update the two `Sphere::new` calls in `src/sphere.rs` and delete the
    obsolete centre-pixel test in `src/main.rs`.
-6. `AGENT-INSTRUCTIONS/LOCAL/project.md` - repository map: load the `agent-instructions` skill first
+6. `AGENT-INSTRUCTIONS/LOCAL/project.md` - repository map: load the `my-workflow` skill first
    (edits under `AGENT-INSTRUCTIONS/` outside `PLANS/` are held otherwise), then add the new module to
    the `src/` line: `material.rs` (the `Material` trait and the diffuse and metal materials), keeping
    the rest of the line and file unchanged.
@@ -216,7 +216,7 @@ or duplicate scatter path is added.
   3. Expected picture: a horizontal gradient sky that is white at the horizon and light blue above; a
      grey ground plane filling the lower half with a soft shadowless gradient; a matte red-brown
      sphere in the centre with smooth shading; a small grey metal sphere on the right resting on the
-     ground, showing a sharp reflection of the sky above and the ground below. No normal-gradient
+     ground, showing a clear reflection of the sky above and the ground below. No normal-gradient
      colours, no pure-white blowout, no visible black speckles.
 - If step 2's viewer is unavailable, say so and report the failure instead of claiming the image
   looks right; do not substitute unit tests for the visual check.
