@@ -4,8 +4,9 @@
 **Depends on:** C1, its `render(width, height, samples)` signature and the resolved settings
 (`phases/done/C1-png-writer-and-command-line.md`).
 **Scope:** report the share of rows done on standard error while `render` runs, as one line that each
-finished row overwrites and that is terminated when the render ends. The phase also rewrites the four
-doc comments named in steps 5 to 8. Nothing else changes.
+finished row overwrites and that is terminated when the render ends. The phase adds one sentence to
+`render`'s doc comment and brings the four carry-over doc comments named in steps 5 to 8 into the
+style guide's form. Nothing else changes.
 **Gate level:** standard. The phase changes runtime output a user watches, so it cannot be `minimal`;
 it adds no durable state, contract or trust boundary, so it is not `full`. The rendered-image
 conditional gate covers the touched render loop.
@@ -85,7 +86,7 @@ reference element and carries no styling.
    `/// Return the standard reflected CRC-32 of the type bytes followed by the data.`
 7. `src/png.rs:93`, `adler32` doc comment - replace the noun-phrase opening with
    `/// Return the Adler-32 checksum of `data` with modulus 65521.`
-8. `src/main.rs:165`, `to_byte` - add one doc comment above it:
+8. `src/main.rs:165`, `to_byte` - add one doc comment above it, since the function has none:
    `/// Scale a channel in the range 0 to 1 to an 8-bit value, clamping values outside that range.`
 9. No further edit. `run`, `main`, `parse_args`, `write_png`, `write_ppm` bodies, the other doc
    comments and the other tests stay as they are.
@@ -180,7 +181,8 @@ reference element and carries no styling.
 - [ ] Standard output stays empty and the image bytes match revision `398b7a3` for the same options.
 - [ ] Named tests pass. Test budget: 0 added, 1 changed, 0 deleted.
 - [ ] The three `src/png.rs` doc comments and the `to_byte` doc comment read in imperative form and
-      follow `AGENT-INSTRUCTIONS/BUILDING/DOCUMENTATION-STYLE-GUIDE.md`.
+      follow `AGENT-INSTRUCTIONS/BUILDING/DOCUMENTATION-STYLE-GUIDE.md`, and `render`'s doc comment
+      states the progress side effect.
 - [ ] Fast phase gate and the rendered-image conditional gate from
       `AGENT-INSTRUCTIONS/BUILDING/VERIFICATION-COMMITS-DEPLOY.md` §1 pass; no slow gate applies.
 - [ ] `docs/requirements.md` item 13 describes the behaviour and carries no edit; `README.md` and
@@ -195,5 +197,6 @@ reference element and carries no styling.
 - [ ] `REVIEW AND ADVANCE` continues in the same session: promote `Z1` and detail it.
 
 **Exit:** while rendering, the program updates one standard-error line with the share of rows done,
-finishes it at `100%`, and leaves the image bytes and standard output as they were. The three
-`src/png.rs` doc comments and the `to_byte` doc comment open in the style guide's form.
+finishes it at `100%`, and leaves the image bytes and standard output as they were. `render`'s doc
+comment states that side effect, and the three `src/png.rs` doc comments and the `to_byte` doc
+comment open in the style guide's form.
