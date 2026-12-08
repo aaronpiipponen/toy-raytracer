@@ -29,3 +29,8 @@ plan's user-test phase is part of this run; no shadow session starts.
   the samples seam. Never invent a different id for a resolution phase.
 - A2 is blocked on the plan-b hit-record shape. Do not add `front_face` or any face-side field to
   plan-a's branch without that settlement. Run independent phases (A2r; Z1 only after A2) meanwhile.
+- Second pair `plan-a-A2+plan-b-Z1` is armed; **plan-b leads** and plan-a is the partner. The shared
+  design starts from plan-b's landed `HitRecord`/`Sphere::hit`; A2 adapts. As partner: answer CHANNEL
+  messages from this plan's knowledge, never write the resolution phase, start nothing new until
+  RESOLVED arrives, and reply `USER DECISION PENDING` for anything only the user can settle. A2r is
+  not held and keeps running.
