@@ -14,8 +14,8 @@
 
 | Phase | Title | Status | Gate level | Depends on | Phase file | Exit state | Move-on gate |
 |---|---|---|---|---|---|---|---|
-| A1 | Diffuse and metal materials | active | standard | - | phases/A1-diffuse-and-metal-materials.md | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
-| A2 | Glass | planned | standard | A1 | - | a glass sphere refracts | gates green, rendered image shows a glass sphere |
+| A1 | Diffuse and metal materials | done | standard | - | phases/done/A1-diffuse-and-metal-materials.md | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
+| A2 | Glass | active | standard | A1 | phases/A2-glass.md | a glass sphere refracts | gates green, rendered image shows a glass sphere |
 | A3 | Samples per pixel | planned | standard | A1 | - | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
 | Z1 | Closing survey and user acceptance | planned | minimal | A1 + A2 + A3 | - | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
 | UT | User test | ready | - | - | - | the user ran /user-test and its approved CLI problems have one remediation phase | the user approves the merged report and its remediation is done |
@@ -33,9 +33,12 @@ Commit whenever useful. Run the fast gate in `AGENT-INSTRUCTIONS/LOCAL/gates.md`
 - The hit record carries the material of the object that was hit, so the render loop can scatter
   without knowing the object.
 - All randomness uses `src/rng.rs` with a fixed seed.
-- Glass tells entering from leaving from the outward normal already on the hit record and the ray's
-  direction; it adds no face flag of its own. The shared shape with the geometry plan's face-side
-  change is settled through the coordinator before A2 is detailed.
+- The hit record's shape is shared with the geometry plan and settled in
+  `AGENT-INSTRUCTIONS/PLANS/shared/plan-a-plan-b.md`: `normal` always faces the ray, `front_face`
+  records the face side, and `HitRecord::new` is the only constructor. A2 carries this branch's half
+  (`front_face` and the ray-facing normal; no `u`, `v`, no constructor) so glass works unchanged
+  after the release merge. Glass tells entering from leaving from `front_face`, and adds no face flag
+  of its own.
 
 ## Starting state
 
@@ -56,10 +59,12 @@ diffuse material, the ground a diffuse material, and adds a metal sphere.
 ### A2 - Glass
 
 A `Dielectric` material with a refractive index: Snell's law, total internal reflection, Schlick's
-approximation. It tells entering from leaving from the outward normal on the hit record and the
-ray's direction, and works with the normal in the glass's frame. The scene gains a glass sphere.
-The face-side shape shared with the geometry plan is settled with that plan through the coordinator
-before this phase is detailed.
+approximation. This branch first carries its half of the shared face-side shape settled in
+`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-plan-b.md`: `HitRecord` gains `front_face`, `Sphere::hit`
+makes `normal` face the ray and records the face side from its outward normal, and `Sphere` keeps
+its material. Glass reads `front_face` and the ray-facing normal; it adds no field of its own.
+Texture coordinates and `HitRecord::new` stay with the geometry plan. The scene gains a glass
+sphere.
 
 ### A3 - Samples per pixel
 
@@ -125,6 +130,6 @@ remediation phase. No shadow session starts.
 
 ## Carry-overs
 
-- A2 reads the outward normal the hit record carries today. The geometry plan's face-side change
-  replaces that normal with one that always faces the ray; the shape both plans share is settled
-  through the coordinator before A2 is detailed, and A2 must keep working under it.
+- A2 carries the `front_face` half of the shape both plans share, settled in
+  `AGENT-INSTRUCTIONS/PLANS/shared/plan-a-plan-b.md`, so glass keeps working after the release merges
+  the geometry plan's ray-facing normal.
