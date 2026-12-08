@@ -91,8 +91,8 @@ What later phases inherit:
 
 ### C1 - PNG writer and command line
 
-**Status:** active.
-**Depends on:** none (the first phase).
+**Status:** done.
+**Depends on:** none (the first phase of this plan).
 **Scope:** the program stops writing PPM to standard output and instead resolves a small set of
 command-line options and writes the image to a file as PNG or PPM. This is the phase that makes the
 output side of the product match requirements 11 and 12.

@@ -2,19 +2,16 @@
 
 ## Next action
 
-Start B2's implementer with `phase_subagent B2`. B2 passed the orchestrator acceptance check. After
-starting, send the child one note: the `AGENT-INSTRUCTIONS/LOCAL/project.md` repository-map edit is
-a held edit, so it must load the `my-workflow` skill before making it. If a coordinator hold refuses
-the start, stop and end the turn.
+Send `REVIEW AND ADVANCE` for B2 to a fresh `phase-advancer` with the implementer receipt (tested
+head `798c0cf`). On its next-phase handoff, run the orchestrator acceptance check on B3 before any
+implementer. If a coordinator hold refuses a start, stop and end the turn.
 
 ## Current state
 
-B1 is done (`phases/done/B1-face-side-and-texture-coordinates.md`, verified at `3b89eda`). B2 is
-detailed at `phases/B2-planes-and-triangles.md` and active: `src/plane.rs` and `src/triangle.rs`,
-the triangle added to the scene, `Vec3::cross` loses its dead-code attribute, repository map updated.
-Test budget: the full 3 new functions (plane hit, triangle hit, rendered-triangle pixel). No user
-decision open. The session is linked to the coordinator; plan-a and plan-c overlap on
-`src/main.rs`, and plan-a also on `src/hittable.rs` and `src/sphere.rs`.
+B1 done. B2 implemented and verified on branch `plan-b` at `798c0cf` from `3b89eda`:
+`src/plane.rs` and `src/triangle.rs` exist, the triangle is in the scene, `Vec3::cross` is used, the
+repository map names the two modules. Fast gate green, 10 tests pass, rendered image shows the
+triangle. B2's status row and compression into `phases/done/` are the advancer's remaining step.
 
 ## Learned rules
 

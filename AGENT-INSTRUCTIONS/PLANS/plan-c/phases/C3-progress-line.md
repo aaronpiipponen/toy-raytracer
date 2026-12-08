@@ -7,8 +7,7 @@
 finished row overwrites and that is terminated when the render ends. The phase adds one sentence to
 `render`'s doc comment and brings the four carry-over doc comments named in steps 5 to 8 into the
 style guide's form. Nothing else changes.
-**Gate level:** standard. The phase changes runtime output a user watches, so it cannot be `minimal`;
-it adds no durable state, contract or trust boundary, so it is not `full`. The rendered-image
+**Gate level:** standard. The phase changes runtime output a user watches, so it cannot be `minimal`. It adds no durable state, contract or trust boundary, so it is not `full`. The rendered-image
 conditional gate covers the touched render loop.
 **Simplicity statement:** no timer, throttle, redraw interval, verbosity option, environment
 variable or configuration key. Every finished row writes an update and the loop performs no other
@@ -184,13 +183,13 @@ reference element and carries no styling.
       follow `AGENT-INSTRUCTIONS/BUILDING/DOCUMENTATION-STYLE-GUIDE.md`, and `render`'s doc comment
       states the progress side effect.
 - [ ] Fast phase gate and the rendered-image conditional gate from
-      `AGENT-INSTRUCTIONS/BUILDING/VERIFICATION-COMMITS-DEPLOY.md` §1 pass; no slow gate applies.
-- [ ] `docs/requirements.md` item 13 describes the behaviour and carries no edit; `README.md` and
+      `AGENT-INSTRUCTIONS/BUILDING/VERIFICATION-COMMITS-DEPLOY.md` §1 pass. No slow gate applies.
+- [ ] `docs/requirements.md` item 13 describes the behaviour and carries no edit. `README.md` and
       `AGENT-INSTRUCTIONS/LOCAL/gates.md` carry no edit.
 - [ ] No new option, configuration key, record, dependency, `unsafe` or thread, and the same options
-      still produce the same bytes.
+      produce the same bytes.
 - [ ] Safety commit on branch `plan-c`.
-- [ ] Revision-bound verification receipt exists; the agent-run `Acceptance test` steps have passing
+- [ ] Revision-bound verification receipt exists. The agent-run `Acceptance test` steps have passing
       evidence.
 - [ ] On passing evidence: compress this file into `phases/done/C3-progress-line.md` (frozen contract
       only) and flip the `full-plan.md` status row to `done`.
