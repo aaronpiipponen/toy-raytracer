@@ -2,28 +2,30 @@
 
 ## Next action
 
-Spawn a fresh `phase-advancer` in `REVIEW AND ADVANCE` for C3r with the implementer receipt (base
-`398b7a3`, head `8b6c0267ceb441bb3a09129544664290dd11a737`, all fast-gate and rendered-image checks
-pass, review clean). On COMPLETE it should set C3 `not applicable` and promote and detail Z1.
+Wait for the `user-story-writer` to finish the UT suite under
+`AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/`, then tell the user the suite is ready and that
+`/user-test` is theirs to run.
 
 ## Current state
 
-C1 is done at commit `398b7a3`. The pair `plan-a-A2+plan-c-C3` is resolved; the shared design at
-`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-c-C3.md` is final. C3r is implemented at
-`8b6c0267ceb441bb3a09129544664290dd11a737` and awaits review/advance; on completion its row flips to
-`done`, C3 becomes `not applicable`, and Z1 (closing survey) is promoted and detailed. UT remains
-`ready`. Release-side plan-c resolutions stay the centre-pixel test deletion and gamma-2 wording on
-`to_byte`'s doc comment. `docs-pass.md` holds the `gates.md` fallback deferral;
-`autonomous-decisions.md` records the `--format` precedence.
+C1 and C3r are done; C2 and C3 are `not applicable`; Z1 (closing survey) is done and its note
+`findings/closing-survey-2026-12-08.md` was accepted by the user on 2026-12-08. The survey's accepted
+doc housekeeping is applied: `AGENT-INSTRUCTIONS/LOCAL/project.md` names `png.rs`, and `docs-pass.md`
+states the release deletes only the `gates.md` fallback sentence. Test coverage gaps and the test-side
+checksum duplication are accepted as they stand. `UT` is the remaining row and is `ready`; the
+user-story-writer is running. Release-side plan-c resolutions stay the centre-pixel test deletion and
+the gamma-2 wording on `to_byte`'s doc comment.
 
 ## Learned rules
 
 - The user enabled autonomous mode for this run: settle small, easily undoable, behavior-neutral
   choices and record each in `autonomous-decisions.md`; ask only for product decisions, acceptance
   and plan closure. Work through the whole plan without routine confirmation.
-- The user-test phase is part of this run: at UT, start the `user-story-writer` and wait for its
-  completion; the user runs `/user-test`. Never start a shadow session.
-- `AGENT-INSTRUCTIONS/LOCAL/gates.md` is shared by every worktree; its stale fallback sentence is a
-  release item in `docs-pass.md`, not a phase edit.
-- Coordinator hold: C3 was held against plan-a A2; resolved by the shared design. C3r implemented the
-  scoped C3 work unchanged. After C3r passes, C3 is `not applicable`.
+- The user-test phase is part of this run: start the `user-story-writer`, wait for its completion,
+  then tell the user to run `/user-test`. Never start a shadow session. The user's approved
+  non-interactive problems get remediation phases; an approved UI-interactive problem is the user's
+  shadow-session work.
+- `AGENT-INSTRUCTIONS/LOCAL/gates.md` and `AGENT-INSTRUCTIONS/LOCAL/project.md` are shared by every
+  worktree; doc edits there are user-owned.
+- Coordinator hold: the C3 overlap with plan-a A2 was settled by
+  `PLANS/shared/plan-a-A2+plan-c-C3.md`; C3r delivered C3's scope.

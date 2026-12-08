@@ -20,7 +20,7 @@
 | C2 | (merged into C1) | not applicable | - | - | - | - | - |
 | C3r | Progress line (shared seam) | done | standard | C1 | `phases/done/C3r-progress-line.md` | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
 | C3 | Progress line | not applicable | standard | C1 | - | rendering shows the share of rows done on standard error | C3r delivered its scope |
-| Z1 | Closing survey and user acceptance | active | minimal | C1 + C3r | `phases/Z1-closing-survey-and-user-acceptance.md` | the closing survey note is written and the user accepts the result | the user accepts |
+| Z1 | Closing survey and user acceptance | done | minimal | C1 + C3r | `phases/done/Z1-closing-survey-and-user-acceptance.md` | the closing survey note is written and the user accepts the result | the user accepts |
 | UT | User test | ready | - | - | - | the user ran /user-test and its approved CLI problems have one remediation phase | the user approves the merged report and its remediation is done |
 
 C3r is the shared render seam's resolution phase and delivers the scoped C3 work. Once C3r passes, C3 is not applicable.
