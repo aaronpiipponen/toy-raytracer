@@ -2,19 +2,19 @@
 
 ## Next action
 
-Wait for the `user-story-writer` to finish the UT suite under
-`AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/`, then tell the user the suite is ready and that
-`/user-test` is theirs to run.
+Wait for the user to run `/user-test` and approve its merged report. The suite is ready under
+`AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/`; the tester CLI allowlist in
+`AGENT-INSTRUCTIONS/LOCAL/user-test.json` carries the exact story commands.
 
 ## Current state
 
-C1 and C3r are done; C2 and C3 are `not applicable`; Z1 (closing survey) is done and its note
-`findings/closing-survey-2026-12-08.md` was accepted by the user on 2026-12-08. The survey's accepted
-doc housekeeping is applied: `AGENT-INSTRUCTIONS/LOCAL/project.md` names `png.rs`, and `docs-pass.md`
-states the release deletes only the `gates.md` fallback sentence. Test coverage gaps and the test-side
-checksum duplication are accepted as they stand. `UT` is the remaining row and is `ready`; the
-user-story-writer is running. Release-side plan-c resolutions stay the centre-pixel test deletion and
-the gamma-2 wording on `to_byte`'s doc comment.
+C1, C3r and Z1 are done; C2 and C3 are `not applicable`. The user accepted the closing survey on
+2026-12-08; the accepted doc housekeeping is applied (`project.md` names `png.rs`, `docs-pass.md`
+states the release deletes only the `gates.md` fallback sentence). The user-story suite has 8 stories
+(16 A/B files) in 3 epics, and every cargo command uses `~/.cargo/bin/cargo` because cargo is not on
+the testers' PATH. `UT` is the remaining row and is `ready`; the user runs `/user-test`. Release-side
+plan-c resolutions stay the centre-pixel test deletion and the gamma-2 wording on `to_byte`'s doc
+comment.
 
 ## Learned rules
 

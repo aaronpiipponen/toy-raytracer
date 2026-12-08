@@ -3,7 +3,7 @@
 Run every step from the project root.
 
 1. Run
-   `cargo run --release -- --width 8 --height 4 --samples 1 --output /tmp/opencode/tiny.ppm`.
+   `~/.cargo/bin/cargo run --release -- --width 8 --height 4 --samples 1 --output /tmp/opencode/tiny.ppm`.
    - Expected: the command exits with status 0.
    - Expected: standard error shows progress rising to 100%.
    - Expected: standard output is empty.

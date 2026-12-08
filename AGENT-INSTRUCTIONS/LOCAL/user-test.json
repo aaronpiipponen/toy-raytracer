@@ -4,6 +4,25 @@
   "min_free_gib": 4,
   "settle_ms": 1000,
   "locks": [],
-  "cli": ["cargo test", "cargo build", "cargo run --release"],
+  "cli": [
+    "~/.cargo/bin/cargo run --release",
+    "~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 1 --output /tmp/opencode/small.png",
+    "~/.cargo/bin/cargo run --release -- --width 123 --height 45 --samples 1 --output /tmp/opencode/odd-size.png",
+    "~/.cargo/bin/cargo run --release -- --width 120 --height 60 --samples 1 --output /tmp/opencode/samples-1.png",
+    "~/.cargo/bin/cargo run --release -- --width 120 --height 60 --samples 16 --output /tmp/opencode/samples-16.png",
+    "~/.cargo/bin/cargo run --release -- --width 120 --height 60 --output /tmp/opencode/samples-default.png",
+    "~/.cargo/bin/cargo run --release -- --width 8 --height 4 --samples 1 --output /tmp/opencode/tiny.ppm",
+    "~/.cargo/bin/cargo run --release -- --width 8 --height 4 --samples 1 --output /tmp/opencode/forced.ppm --format png",
+    "~/.cargo/bin/cargo run --release -- --width 8 --height 4 --samples 1 --output /tmp/opencode/forced.png --format ppm",
+    "~/.cargo/bin/cargo run --release -- --width 8 --height 4 --samples 1 --output /tmp/opencode/from-extension.png",
+    "~/.cargo/bin/cargo run --release -- --nonsense --output /tmp/opencode/reject-unknown.png",
+    "~/.cargo/bin/cargo run --release -- --width wide --output /tmp/opencode/reject-width.png",
+    "~/.cargo/bin/cargo run --release -- --width 1 --output /tmp/opencode/reject-small.png",
+    "~/.cargo/bin/cargo run --release -- --samples 0 --output /tmp/opencode/reject-samples.png",
+    "~/.cargo/bin/cargo run --release -- --format gif --output /tmp/opencode/reject-format.png",
+    "~/.cargo/bin/cargo run --release -- --output /tmp/opencode/reject-picture.jpg",
+    "~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 1 --output /tmp/opencode/progress.png",
+    "~/.cargo/bin/cargo run --release -- --width 8 --height 4 --samples 1 --output /no-such-toy-raytracer-folder/image.png"
+  ],
   "cli_timeout_ms": 600000
 }

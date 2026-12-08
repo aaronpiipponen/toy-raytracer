@@ -3,7 +3,7 @@
 Run every step from the project root.
 
 1. Run
-   `cargo run --release -- --width 80 --height 40 --samples 1 --output /tmp/opencode/progress.png`.
+   `~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 1 --output /tmp/opencode/progress.png`.
    - Expected: the command exits with status 0.
    - Expected: while it runs, a progress percentage appears on the terminal and climbs toward 100%.
    - Expected: the progress updates on a single line, each update replacing the previous one rather

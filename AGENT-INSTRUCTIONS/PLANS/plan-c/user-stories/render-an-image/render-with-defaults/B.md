@@ -2,7 +2,7 @@
 
 Run every step from the project root.
 
-1. Run `cargo run --release` and wait for it to finish.
+1. Run `~/.cargo/bin/cargo run --release` and wait for it to finish.
    - Expected: the command exits with status 0.
    - Expected: while it runs, standard error shows a progress percentage that rises to 100% and
      ends on a new line.
