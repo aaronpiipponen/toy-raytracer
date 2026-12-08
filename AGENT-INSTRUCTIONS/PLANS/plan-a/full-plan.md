@@ -16,9 +16,12 @@
 |---|---|---|---|---|---|---|---|
 | A1 | Diffuse and metal materials | done | standard | - | phases/done/A1-diffuse-and-metal-materials.md | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
 | A2 | Glass | planned | standard | A1 | - | a glass sphere refracts | gates green, rendered image shows a glass sphere |
+| A3r | Samples per pixel (shared seam) | active | standard | A1 | phases/A3r-samples-per-pixel.md | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
 | A3 | Samples per pixel | planned | standard | A1 | - | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
-| Z1 | Closing survey and user acceptance | planned | minimal | A1 + A2 + A3 | - | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
+| Z1 | Closing survey and user acceptance | planned | minimal | A1 + A2 + A3r | - | the plan's changes surveyed; the user accepts the image | the user accepts the survey findings and the rendered image |
 | UT | User test | ready | - | - | - | the user ran /user-test and its approved CLI problems have one remediation phase | the user approves the merged report and its remediation is done |
+
+A3r is the shared render seam's resolution phase and delivers the scoped A3 work. Once A3r passes, A3 is not applicable. A2 remains planned until the plan-b hit-record shape is settled.
 
 ## How to implement this plan
 
