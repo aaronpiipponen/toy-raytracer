@@ -2,18 +2,19 @@
 
 ## Next action
 
-Spawn the A2r implementer with `phase_subagent` (`phase: A2r`). The orchestrator acceptance check on
-`phases/A2r-samples-per-pixel.md` passed.
+Make the held `phase_subagent` call for A2 (`phase: A2`) so the coordinator's refusal records the
+stop and the `plan-a-A2+plan-b-Z1` channel can open (plan-b leads). In parallel, a fresh advancer
+must `REVIEW AND ADVANCE` A2r (receipt at tested head `d096b3f`, base `0fb7868`).
 
 ## Current state
 
-A1 is `done` (tested head `0fb7868`). The pair `plan-a-A2+plan-c-C3` is settled and closed:
-`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-c-C3.md` holds the merged render seam. A2r (samples
-per pixel, the pair's plan-a resolution phase delivering the scoped A3 work) is `active` and detailed;
-A3 becomes `not applicable` once A2r passes. A2 (glass) stays `planned` and cannot be detailed until
-the plan-b hit-record shape (ray-facing `normal`, `front_face`) is settled with plan-b through the
-coordinator; plan-b's B1 and B2 are already landed. `docs-pass.md` holds one release item. The
-plan's user-test phase is part of this run; no shadow session starts.
+A1 is `done`. A2r is implemented and verified at `d096b3f` (8 tests pass, fast gate green, rendered
+image shows smooth edges, two renders identical) and awaits its advancer. A pair `plan-a-A2+plan-c-C3`
+is settled and closed (`PLANS/shared/plan-a-A2+plan-c-C3.md`). A second pair
+`plan-a-A2+plan-b-Z1` is armed: plan-b leads because its `HitRecord`/`Sphere::hit` shape is landed;
+A2 (glass) is the held phase and must not start. A3 becomes `not applicable` once A2r is advanced.
+`docs-pass.md` holds one release item. The plan's user-test phase is part of this run; no shadow
+session starts.
 
 ## Learned rules
 
@@ -23,14 +24,11 @@ plan's user-test phase is part of this run; no shadow session starts.
 - Never start a shadow session.
 - The user-test phase is part of the run: start the user-story writer when reached and wait for its
   completion message; the user runs `/user-test`.
-- Parallel pair `plan-a-A2+plan-c-C3`: settled and closed; plan-c implements C3r unchanged; release
-  deletes the centre-pixel test and adds gamma 2 to `to_byte`'s doc comment.
-- A phase-resolution file must use `<held id>r`: plan-a's is `A2r` even though the work it carries is
-  the samples seam. Never invent a different id for a resolution phase.
-- A2 is blocked on the plan-b hit-record shape. Do not add `front_face` or any face-side field to
-  plan-a's branch without that settlement. Run independent phases (A2r; Z1 only after A2) meanwhile.
-- Second pair `plan-a-A2+plan-b-Z1` is armed; **plan-b leads** and plan-a is the partner. The shared
-  design starts from plan-b's landed `HitRecord`/`Sphere::hit`; A2 adapts. As partner: answer CHANNEL
-  messages from this plan's knowledge, never write the resolution phase, start nothing new until
-  RESOLVED arrives, and reply `USER DECISION PENDING` for anything only the user can settle. A2r is
-  not held and keeps running.
+- Parallel pair `plan-a-A2+plan-c-C3`: settled and closed; release deletes the centre-pixel test and
+  adds gamma 2 to `to_byte`'s doc comment.
+- A phase-resolution file must use `<held id>r`: plan-a's A2r carries the samples seam work.
+- Second pair `plan-a-A2+plan-b-Z1`: plan-b leads, plan-a is the partner. Answer CHANNEL messages
+  from this plan's knowledge, never write the resolution phase, start nothing new until RESOLVED
+  arrives, and reply `USER DECISION PENDING` for anything only the user can settle.
+- Never add `front_face`/`u`/`v` or a face-side field to plan-a's branch outside a coordinator
+  resolution; the merged record's `normal` semantics come from plan-b's landed shape.
