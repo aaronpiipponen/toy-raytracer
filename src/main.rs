@@ -2,11 +2,14 @@
 
 mod camera;
 mod hittable;
+#[allow(dead_code)]
+mod plane;
 mod ray;
 // Seeded randomness for the scattering and sampling the plans add.
 #[allow(dead_code)]
 mod rng;
 mod sphere;
+mod triangle;
 mod vec3;
 
 use std::io::{self, Write};
@@ -15,6 +18,7 @@ use camera::Camera;
 use hittable::{Hittable, HittableList};
 use ray::Ray;
 use sphere::Sphere;
+use triangle::Triangle;
 use vec3::{Colour, Vec3};
 
 const WIDTH: usize = 200;
@@ -33,6 +37,11 @@ fn scene() -> HittableList {
     let mut world = HittableList::default();
     world.add(Box::new(Sphere::new(Vec3::new(0.0, 0.0, -1.0), 0.5)));
     world.add(Box::new(Sphere::new(Vec3::new(0.0, -100.5, -1.0), 100.0)));
+    world.add(Box::new(Triangle::new(
+        Vec3::new(-1.6, -0.4, -1.0),
+        Vec3::new(-0.8, -0.4, -1.0),
+        Vec3::new(-1.2, 0.4, -1.0),
+    )));
     world
 }
 
@@ -94,5 +103,16 @@ mod tests {
     fn the_top_row_is_sky() {
         let pixels = render(WIDTH, HEIGHT);
         assert!(pixels[0].z > pixels[0].x, "the sky is bluer than it is red");
+    }
+
+    #[test]
+    fn the_scene_shows_a_triangle_left_of_the_sphere() {
+        let pixels = render(WIDTH, HEIGHT);
+        let column = 40;
+        let row = 49;
+        let pixel = pixels[(HEIGHT - 1 - row) * WIDTH + column];
+        let expected = Vec3::new(0.5, 0.5, 1.0);
+        let distance = (pixel - expected).length();
+        assert!(distance < 1e-9, "the triangle pixel is {pixel:?}");
     }
 }
