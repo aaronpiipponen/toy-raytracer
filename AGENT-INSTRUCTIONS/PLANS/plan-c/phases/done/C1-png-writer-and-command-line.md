@@ -36,3 +36,8 @@ this behaviour.
 
 **Deferred:** the rendered-image fallback sentence in `AGENT-INSTRUCTIONS/LOCAL/gates.md` is a
 release item recorded in `docs-pass.md`.
+
+**Carry-overs for the next phase (C3, no tests for these):**
+- `src/png.rs:39` `scanline_data`, `src/png.rs:80` `crc32` and `src/png.rs:93` `adler32`: their doc
+  comments open with a noun phrase and change to an imperative sentence.
+- `src/main.rs:165` `to_byte`: add a doc comment now that the function is `pub(crate)`.

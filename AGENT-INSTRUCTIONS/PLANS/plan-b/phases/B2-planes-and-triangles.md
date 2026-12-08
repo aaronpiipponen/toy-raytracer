@@ -22,7 +22,7 @@ or defensive code is added or deleted.
 - `src/hittable.rs:49-71` - `HittableList` holds `objects: Vec<Box<dyn Hittable>>` and returns the nearest hit; unchanged by this phase.
 - `src/sphere.rs:20-46` - `impl Hittable for Sphere::hit` is the pattern a shape follows: it selects `t`, computes `point = ray.at(t)`, builds a unit `outward_normal`, and returns `Some(HitRecord::new(ray, t, point, outward_normal, u, v))`.
 - `src/main.rs:3-10` - the module list (`mod camera; mod hittable; mod ray; #[allow(dead_code)] mod rng; mod sphere; mod vec3;`) and the comment above `rng`.
-- `src/main.rs:15-18` - imports; `src/main.rs:32-37` - `fn scene() -> HittableList` adds two spheres; `src/main.rs:24-30` - `ray_colour` reads `hit.normal`; `src/main.rs:40-52` - `render` pushes pixels from the bottom row to the top row; `src/main.rs:86-97` - the two render tests.
+- `src/main.rs:15-18` - imports; `src/main.rs:32-37` - `fn scene() -> HittableList` adds two spheres; `src/main.rs:24-30` - `ray_colour` reads `hit.normal`; `src/main.rs:40-52` - `render` iterates `row` from `height - 1` down to 0 and computes `v = row / (height - 1)`, so it pushes the top row first and the bottom row last; `src/main.rs:86-97` - the two render tests.
 - `src/vec3.rs:21-29` - `pub fn cross(self, other: Vec3) -> Vec3`, carrying `// For the triangle normals the geometry plan adds.` and `#[allow(dead_code)]`; the new shapes make it used.
 - `src/vec3.rs:17-19,31-37,75-80` - `dot`, `length`, `unit` and `Div<f64>`, used by the steps below; `src/ray.rs:11-18` - `Ray::new` and `Ray::at`.
 - `src/main.rs:20-21` - `const WIDTH: usize = 200; const HEIGHT: usize = 100;`; `src/camera.rs:13-36` - the camera viewport is `x` in -2..2 and `y` in -1..1 at `z = -1`.
@@ -243,10 +243,11 @@ or defensive code is added or deleted.
     about `2.0`, `front_face` is true, `normal == Vec3::new(0.0, 0.0, 1.0)`, `u` is about `0.25` and
     `v` is about `0.25`, each within `1e-9`.
   - `src/main.rs` - `the_scene_shows_a_triangle_left_of_the_sphere`: `render(WIDTH, HEIGHT)`, take
-    `let column = 40; let row = 49;` and the pixel `pixels[(HEIGHT - 1 - row) * WIDTH + column]`
-    (rows are pushed from the bottom, so this is column 40 and line 50 from the top); assert its
-    distance from `Vec3::new(0.5, 0.5, 1.0)` is below `1e-9`. The ray there hits the triangle at
-    `t = 1` and misses both spheres, and the flat normal colour is `(normal + 1) * 0.5`.
+    `let column = 40; let row = 49;` and the pixel `pixels[(HEIGHT - 1 - row) * WIDTH + column]`.
+    The loop pushes `row = HEIGHT - 1` first, so this index is column 40 and 0-based line 50 from the
+    top (the 51st line). Assert its distance from `Vec3::new(0.5, 0.5, 1.0)` is below `1e-9`. The
+    ray there hits the triangle at `t = 1` and misses both spheres, and the flat normal colour is
+    `(normal + 1) * 0.5`.
 - Changed: none. Deleted: none.
 - Fast gate: `cargo test` (the three named tests plus the existing suite), then `cargo build`,
   `cargo clippy -- -D warnings`, `cargo fmt --check`, `git diff --check`.
@@ -259,8 +260,9 @@ or defensive code is added or deleted.
 - **Executor:** agent.
 - 1. Render the fixed scene: `cargo run --release > /tmp/opencode/render-b2.ppm`. It exits 0, and the
   file starts with `P3` followed by `200 100`.
-- 2. Check the triangle's pixels with the PPM as text: the pixel at column 40, line 50 from the top
-  is `127 127 255` (the flat normal colour), while the same line at column 20 is the sky gradient.
+- 2. Check the triangle's pixels with the PPM as text: the pixel at column 40, the 51st line from the
+  top is `127 127 255` (the flat normal colour), while the same line at column 20 is the sky
+  gradient.
 - 3. Convert the PPM to PNG only to view it, with a temporary stdlib script outside the repository:
 
   ```python
