@@ -2,15 +2,16 @@
 
 ## Next action
 
-Start C1's implementer with `phase_subagent` and phase id `C1`.
+Spawn a fresh `phase-advancer` in `REVIEW AND ADVANCE` for C1 with the implementer receipt
+(base `e180476`, head `398b7a3`, all fast-gate and rendered-image checks pass, review clean).
 
 ## Current state
 
-The plan is scoped. C1 (`phases/C1-png-writer-and-command-line.md`) passed the orchestrator
-acceptance check and is the active phase; C2 is `not applicable` (folded into C1). C3 progress line,
-Z1 closing survey and UT remain planned. `docs-pass.md` holds the `gates.md` fallback deferral, and
-`autonomous-decisions.md` records the `--format` versus extension precedence. No code is implemented
-yet.
+C1 is implemented and verified on branch `plan-c` at commit `398b7a3`; its review pass returned no
+findings. The advancer still has to judge it, compress the phase into `phases/done/` and flip the
+status row. C3 is `planned` and is held against plan-a phase A2 (`HOLD ARMED`, pair
+`plan-a-A2+plan-c-C3`); plan-a leads the settlement. Z1 and UT remain planned. `docs-pass.md` holds
+the `gates.md` fallback deferral; `autonomous-decisions.md` records the `--format` precedence.
 
 ## Learned rules
 
@@ -21,3 +22,5 @@ yet.
   completion; the user runs `/user-test`. Never start a shadow session.
 - `AGENT-INSTRUCTIONS/LOCAL/gates.md` is shared by every worktree; its stale fallback sentence is a
   release item in `docs-pass.md`, not a phase edit.
+- Coordinator hold: C3 is held against plan-a A2 on the shared `src/main.rs` render/`to_byte` seam.
+  Do not route around it. Advancers may still work on C3; the hold only stops its implementer start.
