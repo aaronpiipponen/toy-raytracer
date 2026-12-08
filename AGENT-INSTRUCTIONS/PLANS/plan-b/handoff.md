@@ -2,27 +2,21 @@
 
 ## Next action
 
-The shared design for pair plan-a-A2+plan-b-Z1 is written at
-`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-Z1.md`. A fresh `phase-advancer` in
-`DETAIL RESOLUTION` mode is writing plan-b's `phases/Z1r-*.md` and plan-a's `phases/A2g-glass.md`.
-When it returns, run the orchestrator acceptance check on both resolution phase files; if both pass,
-`channel_close` with the partner's resolution file, then continue with plan-b's Z1r survey. If a
-coordinator hold refuses a start, stop and end the turn.
+Z1r is active and the pair is closed. Run its closing survey: dispatch four independent read-only
+`ops-scout`s (one per area) in parallel, then one cross-checking `ops-scout`, then write
+`AGENT-INSTRUCTIONS/PLANS/plan-b/findings/closing-survey-2026-12-08.md` from the saved returns,
+render the fixed scene, and present the note to the user for acceptance. Do not fix findings.
 
 ## Current state
 
-B1-B3 done at `345084d`. The plan is held on Z1 by the pair overlap with plan-a A2 (glass) over
-`HitRecord` and `Sphere::hit`. Settlement: plan-b's ray-facing normal + `front_face` + (u,v) is
-authoritative; the merged record also carries plan-a's `Rc<dyn Material>`; one seven-argument
-`HitRecord::new` owns the flip; glass reads `front_face` and the ray-facing `normal`. plan-b does no
-shared-code change; plan-a's `A2g` converges its branch and adds glass. The release takes plan-a's
-`hittable.rs`/`sphere.rs` and materialises plan-b's plane/triangle.
-
-The closing survey's four area scouts already returned (areas 1-3 clean; area 4 found: stale
-`project.md` map union that names `material.rs` absent on this branch, a contradictory requirement-10
-sentence, a surviving plan-reference comment in `src/main.rs:9`, and test-coverage gaps for culling,
-zero-extent slabs, triangle two-sidedness, plane misses and front/back (u,v) equality). They are not
-yet saved in a note; the cross-checker and the note still run under Z1r.
+B1-B3 done at `345084d`; Z1r active, Z1 not applicable, UT ready. The pair
+plan-a-A2+plan-b-Z1 is resolved: shared design at
+`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-Z1.md`; plan-a implements `A2g` (glass plus the
+converged record) on its branch; plan-b does no shared-code change. The merged record is
+`HitRecord { t, point, normal, front_face, u, v, material }` with one seven-argument
+`HitRecord::new`; glass reads `front_face` and the ray-facing `normal`. The release takes plan-a's
+`hittable.rs`/`sphere.rs` and materialises plan-b's plane/triangle; the triangle keeps a blue
+Lambertian.
 
 ## Learned rules
 
