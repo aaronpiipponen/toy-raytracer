@@ -297,10 +297,12 @@ plane) is a valid box. Nothing is recovered from NaN input because none exists.
 - **Executor:** agent.
 - 1. Render the fixed scene: `cargo run --release > /tmp/opencode/render-b3.ppm`. It exits 0, and the
    file starts with `P3` followed by `200 100`.
-- 2. Check the same pixels the B2 image had, using the file layout of three header lines and one
-   pixel per line:
-   `awk 'NR==54 {print $121, $122, $123}' /tmp/opencode/render-b3.ppm` prints `127 127 255`, and
-   `awk 'NR==54 {print $61, $62, $63}' /tmp/opencode/render-b3.ppm` prints `192 217 255`.
+- 2. Check the same pixels the B2 image had. `write_ppm` emits three header lines and then one pixel
+   per line with three fields, so pixel row `r` and column `c` is file line `4 + r * 200 + c`. The
+   pixel at row 50, column 40 is line 10044:
+   `awk 'NR==10044 {print $1, $2, $3}' /tmp/opencode/render-b3.ppm` prints `127 127 255`. The pixel
+   at row 50, column 20 is line 10024:
+   `awk 'NR==10024 {print $1, $2, $3}' /tmp/opencode/render-b3.ppm` prints `192 217 255`.
 - 3. Convert the PPM to PNG only to view it, with a temporary stdlib script outside the repository:
 
    ```python
