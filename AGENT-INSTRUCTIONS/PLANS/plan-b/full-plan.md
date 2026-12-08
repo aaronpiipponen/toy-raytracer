@@ -66,7 +66,8 @@ this phase. Also render the scene, compare it with the requirements, and ask the
 
 A couple of CLI checks of the program on this branch, run after the closing survey. The user runs
 `/user-test`, and the suite is written just before the run. The seed's
-`AGENT-INSTRUCTIONS/LOCAL/user-test.json` holds the exact commands and no locks. The phase has no
+`AGENT-INSTRUCTIONS/LOCAL/user-test.json` holds the exact `~/.cargo/bin/cargo` commands and no
+locks. The phase has no
 phase document, advancer or implementer. The report's approved non-interactive problems get one
 remediation phase. No shadow session starts.
 
