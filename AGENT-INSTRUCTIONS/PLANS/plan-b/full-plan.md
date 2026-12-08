@@ -17,7 +17,8 @@
 | B1 | Face side and texture coordinates | done | standard | - | `phases/done/B1-face-side-and-texture-coordinates.md` | every hit records its face side and (u, v) | gates green |
 | B2 | Planes and triangles | done | standard | B1 | `phases/done/B2-planes-and-triangles.md` | the scene can hold planes and triangles | gates green, rendered image shows a triangle |
 | B3 | Bounding boxes | done | standard | B2 | `phases/done/B3-bounding-boxes.md` | the scene list skips objects whose box the ray misses | gates green, same image as before |
-| Z1 | Closing survey and user acceptance | active | minimal | B1 + B2 + B3 | `phases/Z1-closing-survey-and-user-acceptance.md` | the user accepts the result | the user accepts |
+| Z1r | Closing survey and user acceptance | active | minimal | B1 + B2 + B3 | `phases/Z1r-closing-survey-and-user-acceptance.md` | the user accepts the result | the user accepts |
+| Z1 | Closing survey and user acceptance | not applicable | minimal | B1 + B2 + B3 | - | - | - |
 | UT | User test | ready | - | - | - | the user ran /user-test and its approved CLI problems have one remediation phase | the user approves the merged report and its remediation is done |
 
 ## How to implement this plan
@@ -55,12 +56,15 @@ triangle.
 An `Aabb` type, a `bounding_box` method on `Hittable` returning `Option<Aabb>` (none for a plane),
 and `HittableList` testing a box before its object.
 
-### Z1 - Closing survey and user acceptance
+### Z1r - Closing survey and user acceptance
 
 The binding closing survey of everything the plan added or changed: one read-only `ops-scout` per
 area in parallel, then one independent `ops-scout` cross-checking every finding against the code, and
 the orchestrator writes the dated note in `findings/`. Findings go to the user; none are fixed in
-this phase. Also render the scene, compare it with the requirements, and ask the user to accept.
+this phase. Under `AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-Z1.md`, the survey confirms that
+the six-field record, the ray-facing normal and the `(u, v)` shape match the shared design, and it
+reports the `material` field as release work. Also render the scene, compare it with the
+requirements, and ask the user to accept.
 
 ### UT - User test
 
