@@ -2,18 +2,17 @@
 
 ## Next action
 
-Start a fresh `phase-advancer` in `DETAIL ACTIVE` mode to write the A2 phase document from current
-code and the shared design. Run the acceptance check on it before the A2 implementer.
+Start the A2 implementer with `phase_subagent` for phase `A2`. When it returns, run its receipt
+through a fresh `phase-advancer` in `REVIEW AND ADVANCE` mode.
 
 ## Current state
 
-A1 is done at `10dca72` on branch `plan-a` (compressed to `phases/done/`). A2 (glass) is active with
-no phase file. Its shared hit-record shape is settled in
-`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-plan-b.md`
-(`front_face` + ray-facing normal on this branch; texture coordinates and `HitRecord::new` stay with
-the geometry plan); the decision and its undo are in `autonomous-decisions.md`; `full-plan.md`,
-`scope.md` and A1's frozen contract were brought into line. No coordinator runs this pair.
-`docs-pass.md` holds one item for the release.
+A1 is done at `10dca72`. A2 (glass) is active and detailed in `phases/A2-glass.md` after my acceptance
+check; the shared face-side shape is settled in
+`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-plan-b.md` and recorded with its undo in
+`autonomous-decisions.md`. The detail adds `Dielectric` (Snell, TIR, Schlick), `HitRecord.front_face`
+plus a ray-facing normal in `Sphere::hit`, one glass sphere at `(-0.85, -0.25, -1.3)` radius 0.25, and
+three new tests within the cap. `docs-pass.md` holds one item for the release.
 
 ## Learned rules
 

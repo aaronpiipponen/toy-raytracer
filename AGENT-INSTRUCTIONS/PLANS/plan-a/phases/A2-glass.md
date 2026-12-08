@@ -124,7 +124,7 @@ scatter path, duplicate face-side computation or fallback colour is added.
 - `src/sphere.rs:45-50` `Sphere::hit` - the only constructor of `HitRecord` in the tree; it gains `front_face` and the ray-facing `normal`. It serves `HittableList::hit` in `src/hittable.rs:40`, which is the only caller.
 - `src/material.rs:80-87` `a_hit` - the only test-side `HitRecord` constructor; it gains `front_face`.
 - `src/main.rs:53-71` `scene()` - the only call site that can add the glass sphere. `src/main.rs:36` is the only caller of `Material::scatter`, and it needs no change because `Dielectric` implements the existing trait.
-- No other caller of `HitRecord`, `Sphere::hit`, `Sphere::new` or `Material::scatter` exists (grep the tree).
+- No other site constructs `HitRecord` or calls `Sphere::hit` or `Material::scatter`. The three existing `Sphere::new` calls in `scene()` keep their signature and change only by the added glass call.
 
 **Config / schema / migrations:**
 - None: no configuration key, migration, generated file or CLI option. The refractive index 1.5 is a scene literal in `scene()`, like the albedo and fuzz literals.
@@ -169,7 +169,7 @@ scatter path, duplicate face-side computation or fallback colour is added.
 - **Executor:** agent (all steps run from this worktree with the available tools).
 1. `~/.cargo/bin/cargo run --release > /tmp/opencode/a2.ppm` and again
    `~/.cargo/bin/cargo run --release > /tmp/opencode/a2-repeat.ppm`; `cmp /tmp/opencode/a2.ppm /tmp/opencode/a2-repeat.ppm` must print nothing (same bytes, requirement 6).
-2. Convert for viewing with the throwaway stdlib script `/tmp/opencode/ppm2png.py` (never committed or added to the repository): `python3 /tmp/opencode/ppm2png.py /tmp/opencode/a2.ppm /tmp/opencode/a2.png`, then open `/tmp/opencode/a2.png` with the file-read image viewer.
+2. Convert for viewing with the throwaway stdlib script `/tmp/opencode/ppm2png.py`, which exists in this environment: `test -f /tmp/opencode/ppm2png.py && python3 /tmp/opencode/ppm2png.py /tmp/opencode/a2.ppm /tmp/opencode/a2.png`, then open `/tmp/opencode/a2.png` with the file-read image viewer. If the script is missing, write an equivalent one-off converter in `/tmp/opencode` with the standard library (parse the `P3` header and pixel integers, write an 8-bit RGB PNG with `IHDR`, an `IDAT` chunk holding `zlib.compress` of each row prefixed by a zero filter byte, and `IEND`, with CRC via `zlib.crc32`) and run it with the same arguments. Never commit the script or add it to the repository.
 3. Expected picture: the A1 image is unchanged except for the new sphere. The matte red-brown centre sphere, the grey ground and the metal sphere on the right keep their look. A small clear glass sphere appears on the left, resting on the ground. The sky and ground seen through it are shifted and bent near its rim, the rim is brighter than its centre, and it neither shows a flat grey disc nor a black hole. No pure-white blowout and no black speckles.
 - If step 2's viewer is unavailable, say so and report the failure instead of claiming the image looks right; do not substitute unit tests for the visual check.
 
