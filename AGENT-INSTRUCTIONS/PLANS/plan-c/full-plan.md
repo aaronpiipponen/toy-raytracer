@@ -18,9 +18,9 @@
 |---|---|---|---|---|---|---|---|
 | C1 | PNG writer and command line | done | standard | - | `phases/done/C1-png-writer-and-command-line.md` | the program writes a real PNG at the chosen size, path and format from the command line | fast gate green, the written PNG opens, PPM still writes |
 | C2 | (merged into C1) | not applicable | - | - | - | - | - |
-| C3r | Progress line (shared seam) | active | standard | C1 | `phases/C3r-progress-line.md` | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
-| C3 | Progress line | planned | standard | C1 | - | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
-| Z1 | Closing survey and user acceptance | planned | minimal | C1 + C3r | - | the closing survey note is written and the user accepts the result | the user accepts |
+| C3r | Progress line (shared seam) | done | standard | C1 | `phases/done/C3r-progress-line.md` | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
+| C3 | Progress line | not applicable | standard | C1 | - | rendering shows the share of rows done on standard error | C3r delivered its scope |
+| Z1 | Closing survey and user acceptance | active | minimal | C1 + C3r | `phases/Z1-closing-survey-and-user-acceptance.md` | the closing survey note is written and the user accepts the result | the user accepts |
 | UT | User test | ready | - | - | - | the user ran /user-test and its approved CLI problems have one remediation phase | the user approves the merged report and its remediation is done |
 
 C3r is the shared render seam's resolution phase and delivers the scoped C3 work. Once C3r passes, C3 is not applicable.
@@ -202,14 +202,14 @@ acceptance of the result.
 - The plan's last phase is a read-only survey of the whole plan's work, not a fix round.
 
 **Likely areas to touch:**
-- `AGENT-INSTRUCTIONS/PLANS/plan-c/benchmarks/` - the dated survey note.
+- `AGENT-INSTRUCTIONS/PLANS/plan-c/findings/` - the dated survey note.
 - Nothing else; findings are reported, not fixed.
 
 **TODOs:**
 1. One read-only `ops-scout` per area the plan added or changed, in parallel: the PNG writer, the
    command line and settings, the render loop and the progress line, and the docs this plan touched.
 2. One independent read-only `ops-scout` cross-checking every finding, claim by claim, with evidence.
-3. The orchestrator writes the dated note in `benchmarks/` from those returns.
+3. The orchestrator writes the dated note in `findings/` from those returns.
 4. Render the scene, compare it with requirements 11 to 13, and put the result to the user.
 
 **Must not:**
