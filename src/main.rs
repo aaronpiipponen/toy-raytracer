@@ -21,6 +21,7 @@ use vec3::{Colour, Vec3};
 
 const WIDTH: usize = 200;
 const HEIGHT: usize = 100;
+const SAMPLES: usize = 16;
 const SEED: u64 = 7;
 const MAX_BOUNCES: usize = 50;
 
@@ -70,17 +71,22 @@ fn scene() -> HittableList {
     world
 }
 
-/// Every pixel's colour, row by row from the top.
-fn render(width: usize, height: usize) -> Vec<Colour> {
+/// Return every pixel's colour, row by row from the top, each averaging `samples` rays jittered inside the pixel.
+/// The sample count is at least one.
+fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
     let world = scene();
     let camera = Camera::new(width as f64 / height as f64);
     let mut rng = Rng::new(SEED);
     let mut pixels = Vec::with_capacity(width * height);
     for row in (0..height).rev() {
         for column in 0..width {
-            let u = column as f64 / (width - 1) as f64;
-            let v = row as f64 / (height - 1) as f64;
-            pixels.push(ray_colour(&camera.ray(u, v), &world, &mut rng));
+            let mut colour = Colour::new(0.0, 0.0, 0.0);
+            for _ in 0..samples {
+                let u = (column as f64 + rng.next_f64()) / (width - 1) as f64;
+                let v = (row as f64 + rng.next_f64()) / (height - 1) as f64;
+                colour = colour + ray_colour(&camera.ray(u, v), &world, &mut rng);
+            }
+            pixels.push(colour / samples as f64);
         }
     }
     pixels
@@ -110,7 +116,7 @@ fn write_ppm(
 }
 
 fn main() -> io::Result<()> {
-    let pixels = render(WIDTH, HEIGHT);
+    let pixels = render(WIDTH, HEIGHT, SAMPLES);
     write_ppm(&mut io::stdout().lock(), WIDTH, HEIGHT, &pixels)
 }
 
@@ -120,7 +126,19 @@ mod tests {
 
     #[test]
     fn the_top_row_is_sky() {
-        let pixels = render(WIDTH, HEIGHT);
+        let pixels = render(WIDTH, HEIGHT, SAMPLES);
         assert!(pixels[0].z > pixels[0].x, "the sky is bluer than it is red");
+    }
+
+    #[test]
+    fn the_sample_count_changes_the_averaged_pixel() {
+        let one = render(8, 4, 1);
+        let many = render(8, 4, 16);
+        assert!(
+            one.iter()
+                .zip(&many)
+                .any(|(single, averaged)| single != averaged),
+            "jittered samples change the averaged pixel"
+        );
     }
 }
