@@ -2,17 +2,16 @@
 
 ## Next action
 
-Start B1's implementer with `phase_subagent B1`. On its receipt, run the loop: fresh `phase-advancer`
-in `REVIEW AND ADVANCE` mode, then the acceptance check on the next phase. If a coordinator hold
-refuses the start, stop and end the turn.
+Send `REVIEW AND ADVANCE` for B1 to a fresh `phase-advancer` with the implementer receipt
+(tested head `3b89eda`). On its next-phase handoff, run the orchestrator acceptance check on B2
+before any implementer. If a coordinator hold refuses a start, stop and end the turn.
 
 ## Current state
 
-The plan is scoped. B1 is detailed and audited in
-`phases/B1-face-side-and-texture-coordinates.md` and passed the orchestrator acceptance check
-(face side, (u, v), normal-against-ray; test budget 2 added + 1 changed; no later scope pulled in).
-No code is implemented yet. The session is linked to the coordinator; plan-a and plan-c overlap on
-`src/hittable.rs`, `src/sphere.rs` and `src/main.rs`.
+B1 is implemented and verified on branch `plan-b`: `HitRecord` carries `front_face`, `u`, `v`; its
+only constructor sets the normal against the ray; `Sphere` fills `(u, v)` from latitude/longitude;
+the PPM is byte-identical to base `e180476`. Fast gates green. B1's status row and its compression
+into `phases/done/` are the advancer's remaining step.
 
 ## Learned rules
 
