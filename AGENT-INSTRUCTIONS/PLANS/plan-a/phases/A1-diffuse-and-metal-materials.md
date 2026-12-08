@@ -130,7 +130,7 @@ or duplicate scatter path is added.
      Keep the add order above.
 5. Tests - see the Tests section; update the two `Sphere::new` calls in `src/sphere.rs` and delete the
    obsolete centre-pixel test in `src/main.rs`.
-6. `AGENT-INSTRUCTIONS/LOCAL/project.md` - repository map: load the `agent-instructions` skill first
+6. `AGENT-INSTRUCTIONS/LOCAL/project.md` - repository map: load the `my-workflow` skill first
    (edits under `AGENT-INSTRUCTIONS/` outside `PLANS/` are held otherwise), then add the new module to
    the `src/` line: `material.rs` (the `Material` trait and the diffuse and metal materials), keeping
    the rest of the line and file unchanged.

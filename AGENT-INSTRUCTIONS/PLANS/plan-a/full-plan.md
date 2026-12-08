@@ -95,7 +95,7 @@ the rendered image.
    context outside its area it needs, and reports out-of-scope observations with the evidence it has.
 2. Dispatch one independent read-only `ops-scout` to cross-check every finding claim by claim
    against evidence.
-3. The orchestrator writes `benchmarks/closing-survey-<date>.md` from the saved returns: confirmed
+3. The orchestrator writes a dated survey note in this plan's `findings/` directory from the saved returns: confirmed
    findings, out-of-scope observations, unnecessary complexity, duplication, dead code, redundant
    checks or records, test bloat, stale docs and drift from the user's decisions.
 4. Report the note to the user. Fix nothing in this phase; clear defects and drift from the user's
