@@ -2,14 +2,14 @@
 
 ## Next action
 
-A fresh `phase-advancer` is running `REVIEW AND ADVANCE` on B3. When it returns, load the `cleanup`
-skill and start the closing survey (`SV`).
+Run the closing survey cross-check and write the dated survey note; then ask the user to accept the
+survey and the final rendered image.
 
 ## Current state
 
-B1, B2 done. B3 implemented at `9385184` (`0e1b51f..9385184`): 13 tests pass, clippy/fmt clean, the
-pre/post PPM `cmp` is byte-identical, one review pass clean. The advancer is reviewing and
-compressing B3; the next row is the closing survey. Autonomous decisions D1-D4 recorded.
+B1, B2, B3 are all done and compressed under `phases/done/`. HEAD is `9385184`: 13 tests pass,
+clippy/fmt clean, pre/post PPM byte-identical. The closing survey is in progress (area scouts done or
+running). Autonomous decisions D1-D4 recorded.
 
 ## Learned rules
 
