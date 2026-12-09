@@ -1,7 +1,10 @@
 //! Triangles.
 
+use std::rc::Rc;
+
 use crate::aabb::Aabb;
 use crate::hittable::{HitRecord, Hittable};
+use crate::material::Material;
 use crate::ray::Ray;
 use crate::vec3::Vec3;
 
@@ -9,11 +12,12 @@ pub struct Triangle {
     pub a: Vec3,
     pub b: Vec3,
     pub c: Vec3,
+    pub material: Rc<dyn Material>,
 }
 
 impl Triangle {
-    pub fn new(a: Vec3, b: Vec3, c: Vec3) -> Self {
-        Triangle { a, b, c }
+    pub fn new(a: Vec3, b: Vec3, c: Vec3, material: Rc<dyn Material>) -> Self {
+        Triangle { a, b, c, material }
     }
 }
 
@@ -42,7 +46,15 @@ impl Hittable for Triangle {
             return None;
         }
         let outward_normal = edge1.cross(edge2).unit();
-        Some(HitRecord::new(ray, t, ray.at(t), outward_normal, u, v))
+        Some(HitRecord::new(
+            ray,
+            t,
+            ray.at(t),
+            outward_normal,
+            u,
+            v,
+            Rc::clone(&self.material),
+        ))
     }
 
     fn bounding_box(&self) -> Option<Aabb> {
@@ -63,6 +75,8 @@ impl Hittable for Triangle {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::material::Lambertian;
+    use crate::vec3::Colour;
 
     #[test]
     fn a_ray_hits_the_triangle_with_barycentric_coordinates() {
@@ -70,6 +84,7 @@ mod tests {
             Vec3::new(-1.0, -1.0, -2.0),
             Vec3::new(1.0, -1.0, -2.0),
             Vec3::new(0.0, 1.0, -2.0),
+            Rc::new(Lambertian::new(Colour::new(0.6, 0.6, 0.6))),
         );
         let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
         let hit = triangle

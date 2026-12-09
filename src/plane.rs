@@ -1,20 +1,25 @@
 //! Infinite planes.
 
+use std::rc::Rc;
+
 use crate::aabb::Aabb;
 use crate::hittable::{HitRecord, Hittable};
+use crate::material::Material;
 use crate::ray::Ray;
 use crate::vec3::Vec3;
 
 pub struct Plane {
     pub point: Vec3,
     pub normal: Vec3,
+    pub material: Rc<dyn Material>,
 }
 
 impl Plane {
-    pub fn new(point: Vec3, normal: Vec3) -> Self {
+    pub fn new(point: Vec3, normal: Vec3, material: Rc<dyn Material>) -> Self {
         Plane {
             point,
             normal: normal.unit(),
+            material,
         }
     }
 
@@ -45,7 +50,15 @@ impl Hittable for Plane {
         let (u_axis, v_axis) = self.texture_axes();
         let u = point.dot(u_axis).rem_euclid(1.0);
         let v = point.dot(v_axis).rem_euclid(1.0);
-        Some(HitRecord::new(ray, t, point, self.normal, u, v))
+        Some(HitRecord::new(
+            ray,
+            t,
+            point,
+            self.normal,
+            u,
+            v,
+            Rc::clone(&self.material),
+        ))
     }
 
     fn bounding_box(&self) -> Option<Aabb> {
@@ -56,10 +69,16 @@ impl Hittable for Plane {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::material::Lambertian;
+    use crate::vec3::Colour;
 
     #[test]
     fn a_ray_hits_the_plane_with_texture_coordinates() {
-        let plane = Plane::new(Vec3::new(0.0, 0.0, -2.0), Vec3::new(0.0, 0.0, 1.0));
+        let plane = Plane::new(
+            Vec3::new(0.0, 0.0, -2.0),
+            Vec3::new(0.0, 0.0, 1.0),
+            Rc::new(Lambertian::new(Colour::new(0.6, 0.6, 0.6))),
+        );
         let ray = Ray::new(Vec3::new(0.25, 0.3, 0.0), Vec3::new(0.0, 0.0, -1.0));
         let hit = plane.hit(&ray, 0.001, f64::INFINITY).expect("the ray hits");
         assert!((hit.t - 2.0).abs() < 1e-9);
