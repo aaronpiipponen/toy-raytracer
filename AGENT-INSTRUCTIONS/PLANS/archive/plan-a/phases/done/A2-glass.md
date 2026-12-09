@@ -37,4 +37,5 @@
 
 **Carry-over (release):** the geometry plan turns `HitRecord.normal` into a ray-facing normal and
 adds `front_face`. An outside hit keeps the same result, and the release changes this phase's
-inside-hit test to use `front_face` instead of the sign of the direction dot the outward normal.
+entering test to `front_face` and uses the record's already ray-facing normal directly, dropping the
+local leaving flip that would otherwise point with the ray.

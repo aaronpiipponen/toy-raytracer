@@ -2,14 +2,15 @@
 
 ## Next action
 
-Wait for the four survey scouts, dispatch the one cross-check scout, then write the dated survey
-note and present `SV` for the user's acceptance.
+None: the release merged the plan into `main` and archived it on 2026-12-09.
 
 ## Current state
 
-All implementation phases are `done`: A1 at `3d03316`, A2 at `e132750`, A3 at `c55141a`. The
-closing survey (`SV`) is running: four area scouts followed by one cross-check. No `UT` row exists.
-`REL` follows the survey. `docs-pass.md` holds one release item.
+A1, A2, A3 and SV are `done`; only `REL` remains `ready`. The accepted survey is
+`findings/2026-12-09-closing-survey.md`. Release inputs: the branch commits `e180476..3b9d8ff`, the
+two merge carry-overs in `full-plan.md` (plan-b's material-less `HitRecord::new`/two-argument
+`Sphere::new`, and verifying the merged glass leaving normal directly), `docs-pass.md`'s
+`src/vec3.rs:21` item, and the accepted image at `/tmp/opencode/plan-a-final.png`. No `UT` row exists.
 
 ## Learned rules
 
@@ -24,3 +25,6 @@ closing survey (`SV`) is running: four area scouts followed by one cross-check. 
   decision rather than left blocked. Stale plan wording is then corrected in place.
 - Survey evidence: a receipt's rendered-image evidence is revision-bound only if produced at the
   tested head; a stale scratch-tree render does not count and the survey reruns it.
+- A release carry-over must name every affected seam, not only the obvious one: the face-side merge
+  also moves the material into the new `HitRecord` constructor, and sign-invariant reflection means
+  the glass tests alone cannot prove the leaving flip was dropped.

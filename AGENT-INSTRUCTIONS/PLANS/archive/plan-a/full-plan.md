@@ -1,6 +1,6 @@
 # Materials Plan
 
-> **Status:** scoped forward plan on branch `plan-a`.
+> **Status:** complete and archived (2026-12-09).
 > **Scope:** materials and how rays scatter: diffuse, metal and glass, the bounce limit, samples per
 > pixel and gamma correction (`docs/requirements.md` items 1 to 6).
 > **Out of scope:** new shapes, face sides and texture coordinates, bounding boxes (the geometry
@@ -17,8 +17,8 @@
 | A1 | Diffuse and metal materials | done | standard | - | phases/done/A1-diffuse-and-metal-materials.md | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
 | A2 | Glass | done | standard | A1 | phases/done/A2-glass.md | a glass sphere refracts | gates green, rendered image shows a glass sphere |
 | A3 | Samples per pixel | done | standard | A1, A2 | phases/done/A3-samples-per-pixel.md | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
-| SV | Closing survey | ready | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
-| REL | Release | ready | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
+| SV | Closing survey | done | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
+| REL | Release | done | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
 
 ## How to implement this plan
 
@@ -35,8 +35,9 @@ Commit whenever useful. Run the fast gate in `AGENT-INSTRUCTIONS/LOCAL/gates.md`
 - All randomness uses `src/rng.rs` with a fixed seed.
 - Glass tells entering from leaving from the outward normal already on the hit record and the ray's
   direction; it adds no face flag of its own. A2 is detailed against that record as it stands today;
-  the release reconciles its entering test with the geometry plan's ray-facing normal and
-  `front_face` when both plans land.
+  the release reconciles it with the geometry plan's ray-facing normal and `front_face`: it uses
+  `front_face` as the entering test and takes the record's already ray-facing normal directly,
+  dropping the local leaving flip.
 
 ## Starting state
 
@@ -76,4 +77,13 @@ The plan ends with the cleanup stage: `SV` surveys the materials seam, the hit r
 
 - A2 reads the outward normal the hit record carries today. The geometry plan's face-side change
   replaces that normal with one that always faces the ray and adds `front_face`; an outside hit keeps
-  the same result, so the release changes only A2's inside-hit test to use `front_face`.
+  the same result, so the release changes A2's entering test to `front_face` and uses the record's
+  already ray-facing normal directly, dropping the local leaving flip.
+- The geometry plan's draft `HitRecord::new` predates A1: it has no `material` field and its sphere
+  tests call a two-argument `Sphere::new`. The release extends the constructor to carry the material,
+  keeps the material argument on `Sphere::new`, and updates the material-test record literals and the
+  sphere tests. plan-b records no carry-over for this seam and its B1 current state assumes the old
+  normal-colouring `main.rs`, so the release owns the merge.
+- No HEAD test covers leaving refraction: reflection is sign-invariant, so a merge that kept the local
+  leaving flip would still pass the glass tests. The release verifies the merged `Dielectric` directly;
+  a new test would need the user's approval because A2 used its phase test budget.
