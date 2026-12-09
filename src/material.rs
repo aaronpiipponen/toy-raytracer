@@ -20,6 +20,7 @@ pub struct Lambertian {
 }
 
 impl Lambertian {
+    /// Create a diffuse material with an albedo.
     pub fn new(albedo: Colour) -> Self {
         Lambertian { albedo }
     }
