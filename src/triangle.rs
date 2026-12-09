@@ -1,5 +1,6 @@
 //! Triangles.
 
+use crate::aabb::Aabb;
 use crate::hittable::{HitRecord, Hittable};
 use crate::ray::Ray;
 use crate::vec3::Vec3;
@@ -45,6 +46,20 @@ impl Hittable for Triangle {
         let outward_normal = edge1.cross(edge2).unit();
         Some(HitRecord::new(ray, t, ray.at(t), outward_normal, u, v))
     }
+
+    fn bounding_box(&self) -> Option<Aabb> {
+        let min = Vec3::new(
+            self.v0.x.min(self.v1.x).min(self.v2.x),
+            self.v0.y.min(self.v1.y).min(self.v2.y),
+            self.v0.z.min(self.v1.z).min(self.v2.z),
+        );
+        let max = Vec3::new(
+            self.v0.x.max(self.v1.x).max(self.v2.x),
+            self.v0.y.max(self.v1.y).max(self.v2.y),
+            self.v0.z.max(self.v1.z).max(self.v2.z),
+        );
+        Some(Aabb::new(min, max))
+    }
 }
 
 #[cfg(test)]
@@ -68,5 +83,21 @@ mod tests {
         assert_eq!(hit.normal, Vec3::new(0.0, 0.0, 1.0));
         assert!((hit.u - 0.25).abs() < 1e-9);
         assert!((hit.v - 0.25).abs() < 1e-9);
+    }
+
+    #[test]
+    fn a_triangle_reports_the_box_around_its_vertices() {
+        let triangle = Triangle::new(
+            Vec3::new(0.0, 0.0, -1.0),
+            Vec3::new(1.0, 0.0, -1.0),
+            Vec3::new(0.0, 1.0, -1.0),
+        );
+        assert_eq!(
+            triangle.bounding_box(),
+            Some(Aabb::new(
+                Vec3::new(0.0, 0.0, -1.0),
+                Vec3::new(1.0, 1.0, -1.0)
+            ))
+        );
     }
 }

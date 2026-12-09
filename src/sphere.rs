@@ -1,5 +1,6 @@
 //! Spheres.
 
+use crate::aabb::Aabb;
 use crate::hittable::{HitRecord, Hittable};
 use crate::ray::Ray;
 use crate::vec3::Vec3;
@@ -41,6 +42,11 @@ impl Hittable for Sphere {
         let u = phi / (2.0 * PI);
         let v = theta / PI;
         Some(HitRecord::new(ray, t, point, outward_normal, u, v))
+    }
+
+    fn bounding_box(&self) -> Option<Aabb> {
+        let radius = Vec3::new(self.radius, self.radius, self.radius);
+        Some(Aabb::new(self.center - radius, self.center + radius))
     }
 }
 
@@ -88,5 +94,17 @@ mod tests {
         let sphere = Sphere::new(Vec3::new(0.0, 0.0, -2.0), 0.5);
         let ray = Ray::new(Vec3::new(1.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
         assert!(sphere.hit(&ray, 0.001, f64::INFINITY).is_none());
+    }
+
+    #[test]
+    fn a_sphere_reports_the_box_around_it() {
+        let sphere = Sphere::new(Vec3::new(0.0, 0.0, -2.0), 0.5);
+        assert_eq!(
+            sphere.bounding_box(),
+            Some(Aabb::new(
+                Vec3::new(-0.5, -0.5, -2.5),
+                Vec3::new(0.5, 0.5, -1.5)
+            ))
+        );
     }
 }
