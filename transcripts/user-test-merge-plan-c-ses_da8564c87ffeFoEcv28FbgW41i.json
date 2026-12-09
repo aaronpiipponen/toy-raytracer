@@ -1,0 +1,574 @@
+{
+  "info": {
+    "id": "ses_da8564c87ffeFoEcv28FbgW41i",
+    "projectID": "e1293efb217d1b74187a0937aeab611e21425940",
+    "agent": "user-report-merger",
+    "cost": 0,
+    "tokens": {
+      "input": 25478,
+      "output": 1220,
+      "reasoning": 292,
+      "cache": {
+        "read": 61568,
+        "write": 0
+      }
+    },
+    "outcome": "succeeded",
+    "time": {
+      "created": 1796767069059,
+      "updated": 1796767084211,
+      "busy": 1796767069086,
+      "idle": 1796767084218
+    },
+    "title": "User test merge: plan-c",
+    "location": {
+      "directory": "/home/opc/projects/toy-raytracer-runs/run008/serial/plan-c"
+    }
+  },
+  "messages": [
+    {
+      "id": "msg_257a9b395001Sndyem8JMpNGfJ",
+      "time": {
+        "created": 1796767069098
+      },
+      "text": "Merge the user test reports for the plan-c plan into AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/report.md.\n\nReport files:\n- command-line/reject-a-bad-option A: AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/command-line/reject-a-bad-option/report-A.md\n- command-line/reject-a-bad-option B: AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/command-line/reject-a-bad-option/report-B.md\n- command-line/use-the-default-settings A: AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/command-line/use-the-default-settings/report-A.md\n- command-line/use-the-default-settings B: AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/command-line/use-the-default-settings/report-B.md\n- output/save-a-png-image A: AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/output/save-a-png-image/report-A.md\n- output/save-a-png-image B: AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/output/save-a-png-image/report-B.md\n- output/save-a-ppm-image A: AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/output/save-a-ppm-image/report-A.md\n- output/save-a-ppm-image B: AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/output/save-a-ppm-image/report-B.md\n- progress/watch-the-progress-line A: AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/progress/watch-the-progress-line/report-A.md\n- progress/watch-the-progress-line B: AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/progress/watch-the-progress-line/report-B.md\n\nRead each report. Write the merged list exactly as the injected user-stories guidance shows.",
+      "type": "user"
+    },
+    {
+      "id": "msg_257a9b3b1001O9tzbfha3eo3o5",
+      "time": {
+        "created": 1796767069119,
+        "firstToken": 1796767070913,
+        "streamed": 1796767075416,
+        "completed": 1796767075469
+      },
+      "type": "assistant",
+      "agent": "user-report-merger",
+      "model": {
+        "id": "deepseek-v4.1-flash",
+        "providerID": "opencode-go",
+        "variant": "low"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "Let me read the reports. The injected guidance shows the shape but it's truncated at \"## Tools\" because of a prompt injection artifact? Actually the guidance content had a weird injected tool block. Let me read the actual file AGENT-INSTRUCTIONS/PLANNING/USER-STORIES.md to get the exact shape. Also read the reports.",
+          "native": {
+            "reasoningField": "reasoning_content"
+          },
+          "time": {
+            "created": 1796767070914,
+            "completed": 1796767075366
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_2a1c2ccd91bd4b798053f9e0",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "/home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANNING/USER-STORIES.md"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Read file /home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANNING/USER-STORIES.md, lines 1-63\n1: # User stories and the merged report\n2: \n3: A plan carries one user story suite. The suite feeds `/user-test`, and the report a run produces is the approval gate for the plan's user-facing work.\n4: \n5: ## The suite\n6: \n7: The suite lives under `AGENT-INSTRUCTIONS/PLANS/<plan>/user-stories/<epic>/<story>/`:\n8: \n9: ```text\n10: user-stories/\n11:   report.md                 # the merged list of a finished run\n12:   <epic>/<story>/\n13:     A.md                    # the starting context and the goal\n14:     B.md                    # detailed steps and expected results\n15:     <context file>          # optional, a file the tester uploads into the page\n16: ```\n17: \n18: - `A.md` gives a tester who has never seen the project the starting context and the goal. The tester explores freely.\n19: - `B.md` gives the detailed steps and the expected result of each step. The tester reproduces the same check.\n20: - A context file is named by the stories that need it and is a file the tester can upload into the page with `tester_browser_upload`. The tester names the ref of a file input or of the control that opens the file picker. A tester's browser opens empty.\n21: - The writer writes only inside the plan's `user-stories/`.\n22: - At plan closure the release moves the suite with `git mv` to `AGENT-INSTRUCTIONS/USER-STORIES/archive/<plan>/` before archiving the plan. A writer for another plan reads the archive and copies what applies.\n23: \n24: The plan's `full-plan.md` carries the user-test phase as row `UT` after the closing survey, with status `ready`, gate level `-` and no phase file. It has no advancer and no implementer.\n25: \n26: ## Writing the suite\n27: \n28: When the plan reaches its user-test phase, the plan orchestrator starts one `user-story-writer` child and waits for its completion message. One story covers one user-visible outcome a person can reach and judge. Name the outcome, not the code. Write the story in the product's words and name no file, function, route or test. A CLI story names the exact command and the expected exit code and output in its B version, and the tester runs it with `tester_cli`.\n29: \n30: ## Running a run\n31: \n32: The user runs `/user-test [N|continue|cancel]` from any session in the plan's worktree when the plan reaches its user-test phase, after the closing survey. The command runs no model, and its start, result and errors are toasts. Each story's A and B versions are two independent detached tester jobs. N only sets how many jobs are in flight. A run that uses the browser has its own Chromium, and each tester drives the product in its own visual browser context: a snapshot lists the interactive elements with refs, the annotated screenshot draws them over the page, and `tester_browser_click` and `tester_browser_type` act on a ref or a point. The testers write `report-A.md` or `report-B.md` beside the story. A tester records the steps it did, pass or fail for each, every bug with its shortest reproduction, improvement ideas, and what works well.\n33: \n34: The run takes exactly the resources `locks` names and adds none. A run that uses the browser lists `fleet` itself. A run with no `base_url` runs CLI checks only and starts no Chromium.\n35: \n36: A tester that ends with an error is paused. It keeps its slot and its browser, and nothing replaces it, while the other free slots keep taking queued testers. `/user-test continue` resumes a paused tester and also recovers a run whose jobs were left running by a restart. Only free memory below the configured `min_free_gib`, with a tester to start and none running, fails a run. `cancel` closes that run's own browsers. The user's `/tester-close` command marks the tester done, closes its browser and ends its turn. A tester cannot close itself.\n37: \n38: ## The merged list\n39: \n40: The `/user-test` command starts one `user-report-merger` session after the run. The command tells the orchestrator nothing. The merger writes `AGENT-INSTRUCTIONS/PLANS/<plan>/user-stories/report.md` in this shape:\n41: \n42: ```markdown\n43: # User test: <plan>\n44: \n45: ## Coverage\n46: | Story | A | B |\n47: |---|---|---|\n48: \n49: ## Problems\n50: ### P1 <title>\n51: - Story: <epic>/<story> (<A|B>)\n52: - Steps:\n53: - Expected:\n54: - Actual:\n55: - Kind: ui-interactive | non-interactive\n56: - Status: candidate | real | dropped\n57: ```\n58: \n59: - A coverage cell is `pass`, `fail` or `not run`.\n60: - The problems list does not repeat a passing check.\n61: - The merger writes `candidate` and suggests the kind.\n62: \n63: The command ends at the list. The user approves or drops each problem and confirms its kind, then hands the list to the orchestrator. The orchestrator adds a remediation phase for an approved non-interactive problem. The user works an approved UI-interactive problem in a separate shadow session. The orchestrator never starts a shadow. The user-test phase stays `ready` until the report is approved and its remediation phases are done, and the orchestrator then marks `UT` done."
+              }
+            ],
+            "metadata": {
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1796767071475,
+            "ran": 1796767075370,
+            "completed": 1796767075438
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_84515c8476a14713922d8560",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "/home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/command-line/reject-a-bad-option/report-A.md"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Read file /home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/command-line/reject-a-bad-option/report-A.md, lines 1-49\n1: # Report A: command-line/reject-a-bad-option\n2: \n3: ## Steps and results\n4: \n5: - Step: Build the project (`cargo build`)\n6:   Result: pass\n7:   Actual: Exit code 0; `Finished dev profile`.\n8: \n9: - Step: Run the program with an unknown option, `cargo run --release -- --bogus`\n10:   Result: pass\n11:   Actual: Exit code 2. It printed no image/render progress and wrote to stderr:\n12:   `error: unexpected argument --bogus` followed by\n13:   `usage: toy-raytracer [--width <pixels>] [--height <pixels>] [--samples <count>] [--output <path>] [--format png|ppm]`.\n14:   The program refused, explained the problem and stopped with a failure status.\n15: \n16: - Step: Check that the failed run left no image at `/tmp/opencode/user-test.png` (`file /tmp/opencode/user-test.png`)\n17:   Result: pass\n18:   Actual: `cannot open ... (No such file or directory)`. The bogus run produced no image, and the failure happened before any render output.\n19: \n20: - Step: Sanity-check a valid render still works, `cargo run --release -- --width 80 --height 40 --samples 4 --output /tmp/opencode/user-test.png`\n21:   Result: pass\n22:   Actual: Exit code 0, progress to 100%; `file` reports `PNG image data, 80 x 40, 8-bit/color RGB, non-interlaced`.\n23: \n24: - Step: Check another value the program does not understand, `--format jpeg`\n25:   Result: pass\n26:   Actual: Exit code 2; stderr `error: --format must be png or ppm, got jpeg` plus the usage line.\n27: \n28: - Step: Check an out-of-range value, `--samples 0`\n29:   Result: pass\n30:   Actual: Exit code 2; stderr `error: --samples must be at least 1, got 0` plus the usage line.\n31: \n32: - Step: Run the test suite (`cargo test`)\n33:   Result: pass\n34:   Actual: 9 tests passed, including `rejects_an_unknown_option_and_an_unparsable_value_with_a_non_zero_exit`.\n35: \n36: ## Improvements\n37: \n38: - None observed for this story. The refusal message names the offending argument and repeats the full usage, which is clear and actionable.\n39: \n40: ## What works well\n41: \n42: - An unknown option is rejected with a specific message and a non-zero exit code (2), not a silent render.\n43: - The message goes to stderr while stdout stays clean.\n44: - Bad values for known options (`--format jpeg`, `--samples 0`) are rejected the same way, with the offending value and the accepted values named.\n45: - The program continues to render valid requests correctly.\n46: \n47: ## Ambiguity\n48: \n49: - The story asks to confirm \"without writing an image\", but the allowed command list only lets me inspect `/tmp/opencode/user-test.png`, not the program's default output path that the `--bogus` run would otherwise use. The bogus run failed at argument parsing with no render progress before exiting, so no image was produced."
+              }
+            ],
+            "metadata": {
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1796767071799,
+            "ran": 1796767075372,
+            "completed": 1796767075443
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_3b7c97a58dd3426182b258fe",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "/home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/command-line/reject-a-bad-option/report-B.md"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Read file /home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/command-line/reject-a-bad-option/report-B.md, lines 1-27\n1: # Report B: command-line/reject-a-bad-option\n2: \n3: ## Steps and results\n4: - Step: Run `~/.cargo/bin/cargo run --release -- --bogus`\n5:   Result: pass\n6:   Actual: exit code 2, standard output empty, no render happened (only Cargo's own `Finished`/`Running` lines precede the program's message on stderr, as they do for every `cargo run`).\n7: \n8: - Step: Read the standard error of that run\n9:   Result: pass\n10:   Actual: first program line `error: unexpected argument --bogus`, next line the usage line `usage: toy-raytracer [--width <pixels>] [--height <pixels>] [--samples <count>] [--output <path>] [--format png|ppm]`, which lists all five options.\n11: \n12: - Step: Run `~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 4 --format jpeg --output /tmp/opencode/user-test.jpg`\n13:   Result: pass\n14:   Actual: exit code 2, stdout empty, stderr `error: --format must be png or ppm, got jpeg` followed by the usage line. No fallback to another format.\n15: \n16: - Step: Run `~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 0 --output /tmp/opencode/user-test-zero.png`\n17:   Result: pass\n18:   Actual: exit code 2, stdout empty, stderr `error: --samples must be at least 1, got 0` followed by the usage line.\n19: \n20: ## What works well\n21: - Every rejection exits with status 2, prints nothing to standard output, and leaves a single clear `error:` line naming the offending value plus the usage line, so unknown options and bad values are refused identically.\n22: - Messages name the actual received value (`got jpeg`, `got 0`), which makes the fix obvious.\n23: - The usage line enumerates options with their argument placeholders and the format's allowed values (`png|ppm`), so it doubles as short help.\n24: - No output file is produced on a rejected run, since validation precedes rendering.\n25: \n26: ## Improvements\n27: - Cargo's `Finished` and `Running` lines appear on stderr before the program's error, so a script capturing stderr sees three lines rather than the two the story describes. That is `cargo run` behavior and would disappear with a direct `target/release/toy-raytracer` invocation; the program itself is clean."
+              }
+            ],
+            "metadata": {
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1796767072190,
+            "ran": 1796767075375,
+            "completed": 1796767075446
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_c16f27d9d39d4482bd181180",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "/home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/command-line/use-the-default-settings/report-A.md"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Read file /home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/command-line/use-the-default-settings/report-A.md, lines 1-36\n1: # Report A: command-line/use-the-default-settings\n2: \n3: ## Steps and results\n4: - Step: Build the project before testing (`cargo build`).\n5:   Result: pass\n6:   Actual: Exit 0, `Finished dev profile ...`.\n7: - Step: Run the render naming only the output path, `cargo run --release -- --output /tmp/opencode/user-test-defaults.png`.\n8:   Result: pass\n9:   Actual: Exit 0, render ran to 100% on stderr, no settings supplied.\n10: - Step: Check the default render's real format and dimensions with `file /tmp/opencode/user-test-defaults.png`.\n11:   Result: pass\n12:   Actual: `PNG image data, 400 x 200, 8-bit/color RGB, non-interlaced`. The format follows the `.png` ending and the size is the program's out-of-the-box default.\n13: - Step: Verify an explicit size override, `--width 80 --height 40 --samples 4 --output /tmp/opencode/user-test.png`, then `file` it.\n14:   Result: pass\n15:   Actual: Exit 0; `PNG image data, 80 x 40, 8-bit/color RGB, non-interlaced`. Each override applied one at a time.\n16: - Step: Verify explicit format selection, `--format ppm --output /tmp/opencode/user-test.ppm`, then inspect the header.\n17:   Result: pass\n18:   Actual: Exit 0; first two lines are `P3` and `80 40`, a plain-text PPM with the requested dimensions.\n19: - Step: Confirm the suite stays green (`cargo test`).\n20:   Result: pass\n21:   Actual: Exit 0; 5 unit tests and 4 CLI tests passed, including format-from-extension and explicit-format precedence.\n22: \n23: ## Ambiguities\n24: - The story asks to confirm \"the documented default size\", but the test harness provides no way to read `docs/requirements.md` or `README.md`. Observed output was `400 x 200`; I treated that as the documented default because it is the value the program produces with no settings and because the story names no conflicting number. If the documentation specifies a different default, this run would not catch the mismatch.\n25: \n26: ## Bugs\n27: - None observed. Invalid inputs are rejected loudly and non-zero: `--bogus` and `--format jpeg` both exit 2 with a clear `error:` and usage line, and `--samples 0` exits 2 with `--samples must be at least 1, got 0`.\n28: \n29: ## Improvements\n30: - The progress indicator writes a dense stream of percentage tokens (`0%1%1%2%...`) to stderr; newline- or carriage-return-separated updates would be easier to read in a captured log. Minor, and confirms stdout stays clean.\n31: \n32: ## What works well\n33: - A render with only `--output` uses the default size and infers PNG from the `.png` ending with no extra flags.\n34: - Size, sample-count and format overrides work individually and as expected.\n35: - Explicit `--format` produces a valid `P3` PPM whose header matches the requested dimensions.\n36: - The CLI rejects unknown options and invalid values with a useful message and exit code 2, and the whole test suite passes."
+              }
+            ],
+            "metadata": {
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1796767072546,
+            "ran": 1796767075380,
+            "completed": 1796767075448
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_d1e0c7900db9437ea6a26058",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "/home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/command-line/use-the-default-settings/report-B.md"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Read file /home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/command-line/use-the-default-settings/report-B.md, lines 1-18\n1: # Report B: command-line/use-the-default-settings\n2: \n3: ## Steps and results\n4: - Step: `~/.cargo/bin/cargo run --release -- --output /tmp/opencode/user-test-defaults.png`\n5:   Result: pass\n6:   Actual: exit code 0. Standard output was empty. Standard error carried the cargo build line, the run line and the render progress from 0% to 100%, ending on a fresh line. No width, height, sample count or format was given.\n7: - Step: `file /tmp/opencode/user-test-defaults.png`\n8:   Result: pass\n9:   Actual: exit code 0. Output: `PNG image data, 400 x 200, 8-bit/color RGB, non-interlaced`. With no size named the default 400 x 200 applied, and the `.png` ending alone selected the PNG format.\n10: - Step: Note what steps 1 and 2 together show\n11:   Result: pass\n12:   Actual: No size or format option was passed, yet the output is a 400 x 200 RGB PNG, so the defaults apply when an option is left out.\n13: \n14: ## What works well\n15: - A bare `--output` run needed no other option: width, height, sample count and format all took their defaults.\n16: - With no format flag, the `.png` output ending correctly produced PNG data.\n17: - The render progress went from 0% to 100% on one line and terminated on a fresh line, so the terminal was left clean.\n18: - The default 400 x 200 was produced exactly in 8-bit RGB, matching the story."
+              }
+            ],
+            "metadata": {
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1796767072867,
+            "ran": 1796767075383,
+            "completed": 1796767075449
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_50d29b06d49746cd8ae6d31d",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "/home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/output/save-a-png-image/report-A.md"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Read file /home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/output/save-a-png-image/report-A.md, lines 1-42\n1: # Report A: output/save-a-png-image\n2: \n3: ## Steps and results\n4: - Step: Build the project (`cargo build`)\n5:   Result: pass\n6:   Actual: Exit 0, \"Finished `dev` profile\" with no warnings or errors.\n7: - Step: Render a PNG at a chosen size, `--width 80 --height 40 --samples 4 --output /tmp/opencode/user-test.png`\n8:   Result: pass\n9:   Actual: Exit 0. Program wrote the file; cargo's own `Finished`/`Running` lines and a percentage progress bar went to stderr only. Standard output was empty.\n10: - Step: Confirm the output is a real PNG (`file /tmp/opencode/user-test.png`)\n11:   Result: pass\n12:   Actual: `PNG image data, 80 x 40, 8-bit/color RGB, non-interlaced` — a genuine PNG at the requested path and size.\n13: - Step: Render with an explicit PPM format and check the header (`--format ppm ... --output /tmp/opencode/user-test.ppm`, then `sed -n '1,2p'`)\n14:   Result: pass\n15:   Actual: Exit 0; first two lines `P3` then `80 40`, a valid PPM header for the requested 80x40 image.\n16: - Step: Render with defaults `--output /tmp/opencode/user-test-defaults.png` and inspect (`file ...`)\n17:   Result: pass\n18:   Actual: Exit 0; `PNG image data, 400 x 200, 8-bit/color RGB, non-interlaced`. The output path is honoured and the format follows the `.png` extension.\n19: - Step: Reject an unknown option (`--bogus`)\n20:   Result: pass\n21:   Actual: Exit 2 with `error: unexpected argument --bogus` and a usage line naming `--format png|ppm`, on stderr; stdout empty.\n22: - Step: Reject an unsupported format (`--format jpeg`)\n23:   Result: pass\n24:   Actual: Exit 2 with `error: --format must be png or ppm, got jpeg` and the usage line; stdout empty.\n25: - Step: Reject a zero sample count (`--samples 0`)\n26:   Result: pass\n27:   Actual: Exit 2 with `error: --samples must be at least 1, got 0` and the usage line; stdout empty.\n28: - Step: Run the test suite (`cargo test`)\n29:   Result: pass\n30:   Actual: Exit 0; 5 unit tests and 4 CLI integration tests pass, including `writes_a_png_whose_pixels_match_the_ppm_render`, `reports_row_progress_on_standard_error_and_keeps_standard_output_clean`, and the format-selection tests.\n31: \n32: ## Bugs\n33: - None found.\n34: \n35: ## Improvements\n36: - The percentage progress output is written to stderr with no newline and no carriage return between updates, so it renders as one long `2%5%7%...` wall of text rather than a single updating line. A `\\r`-based redraw (or a final newline) would make it readable in a terminal and in logs.\n37: \n38: ## What works well\n39: - A real PNG is produced at the requested path and size, and stdout stays completely empty; all diagnostics and progress go to stderr.\n40: - The format is taken from the output extension and an explicit `--format` overrides it, both confirmed by integration tests.\n41: - PPM output is a valid `P3` file at the requested dimensions, and the test suite proves the PNG pixels match the PPM render.\n42: - Invalid options, unsupported formats and a zero sample count all fail loudly with clear messages and exit code 2, leaving stdout empty."
+              }
+            ],
+            "metadata": {
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1796767073252,
+            "ran": 1796767075385,
+            "completed": 1796767075451
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_ea43ac68ca2a41329637d6fd",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "/home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/output/save-a-png-image/report-B.md"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Read file /home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/output/save-a-png-image/report-B.md, lines 1-19\n1: # Report B: output/save-a-png-image\n2: \n3: ## Steps and results\n4: - Step: Ran `~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 4 --output /tmp/opencode/user-test.png`\n5:   Result: pass\n6:   Actual: Exit code 0. Standard output empty. Standard error carried the build/run lines and then the render progress (`2%` … `100%`), ending on a fresh line.\n7: - Step: Ran `file /tmp/opencode/user-test.png`\n8:   Result: pass\n9:   Actual: Exit code 0, output `/tmp/opencode/user-test.png: PNG image data, 80 x 40, 8-bit/color RGB, non-interlaced` — the file exists and is a non-empty PNG of the requested size and colour.\n10: - Step: Noted what steps 1 and 2 show together\n11:   Result: pass\n12:   Actual: The `--width 80` and `--height 40` values were honoured, the image was written to the `--output` path, and `--samples 4` was accepted without error.\n13: - Step: Re-checked the output of step 1 for image data on standard output\n14:   Result: pass\n15:   Actual: Standard output was empty; the whole 80 x 40 image goes only to the file.\n16: \n17: ## What works well\n18: - The PNG is written with the exact dimensions and format requested, and the CLI is silent on stdout, so the output file is the only place the image goes.\n19: - Render progress on stderr reaches 100% and terminates cleanly, returning the prompt on a fresh line."
+              }
+            ],
+            "metadata": {
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1796767073619,
+            "ran": 1796767075395,
+            "completed": 1796767075455
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_4f600cc3cb8d403db1457181",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "/home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/output/save-a-ppm-image/report-A.md"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Read file /home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/output/save-a-ppm-image/report-A.md, lines 1-23\n1: # Report A: output/save-a-ppm-image\n2: \n3: ## Steps and results\n4: - Step: Render a picture with the PPM format explicitly requested, at width 80, height 40, 4 samples, into `/tmp/opencode/user-test.ppm`.\n5:   Command: `~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 4 --format ppm --output /tmp/opencode/user-test.ppm`\n6:   Result: pass\n7:   Actual: Exit code 0. Standard output was empty. Progress (`2% ... 100%`) went to standard error, along with Cargo's `Finished`/`Running` lines. The command accepted `--format ppm`.\n8: - Step: Read the first two lines of the produced file to check its format and declared picture size.\n9:   Command: `sed -n '1,2p' /tmp/opencode/user-test.ppm`\n10:   Result: pass\n11:   Actual: The file starts with `P3` on the first line and `80 40` on the second line, matching the requested width and height. P3 is plain-text PPM.\n12: \n13: ## Bugs\n14: None found in the story's path.\n15: \n16: ## Improvements\n17: - The progress percentage is written to standard error, not standard output, so the story's \"nothing printed on standard output\" requirement holds; however a CLI user capturing only stdout sees no indication of progress. This is acceptable, but documenting that progress goes to stderr would remove doubt.\n18: \n19: ## What works well\n20: - `--format ppm` is accepted and selects the PPM output path.\n21: - The PPM header declares the same dimensions that were requested (`80 40`), and the format tag `P3` identifies the plain-text variant the story describes.\n22: - Nothing is written to standard output during a normal render, as promised.\n23: - Related edge behavior is clean and loud: an unsupported `--format jpeg` exits 2 with `error: --format must be png or ppm, got jpeg`, `--samples 0` exits 2 with `error: --samples must be at least 1, got 0`, and `--bogus` exits 2 with `error: unexpected argument --bogus`; each prints a usage line on standard error."
+              }
+            ],
+            "metadata": {
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1796767073969,
+            "ran": 1796767075400,
+            "completed": 1796767075457
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_ebe1c5281da142f4b0fd94f2",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "/home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/output/save-a-ppm-image/report-B.md"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Read file /home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/output/save-a-ppm-image/report-B.md, lines 1-25\n1: # Report B: output/save-a-ppm-image\n2: \n3: ## Steps and results\n4: \n5: - Step: Run `~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 4 --format ppm --output /tmp/opencode/user-test.ppm`\n6:   Result: pass\n7:   Actual: Exit code 0. Standard output was empty. Standard error carried the cargo build line, the `Running ...` line and the render progress percentages from `2%` through `100%`, ending on a fresh line after `100%`.\n8: \n9: - Step: Run `sed -n '1,2p' /tmp/opencode/user-test.ppm`\n10:   Result: pass\n11:   Actual: Exit code 0. It printed two lines: first line exactly `P3`, second line exactly `80 40`.\n12: \n13: - Step: Note the ending of the output path in step 1\n14:   Result: pass\n15:   Actual: The path ends in `.ppm` and the file begins with the plain-text netpbm magic `P3` followed by the ASCII header line `80 40`, so the file is plain text rather than a binary image, matching the explicit `--format ppm` choice.\n16: \n17: - Step: Look again at the output of step 1\n18:   Result: pass\n19:   Actual: Standard output contains no part of the picture and no percentage. The only progress percentages appear on standard error, and the picture content goes to the named file.\n20: \n21: ## What works well\n22: \n23: - The explicit `--format ppm` produced exactly the requested PPM: `P3` plain-text magic and an `80 40` size header matching `--width 80 --height 40`.\n24: - Standard output stayed clean (empty) while all progress feedback went to standard error, so a redirect of stdout would not pollute the image file.\n25: - Progress reporting reached `100%` and terminated on a fresh line, leaving the terminal ready."
+              }
+            ],
+            "metadata": {
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1796767074316,
+            "ran": 1796767075403,
+            "completed": 1796767075458
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_3993c43f22c24c089a9a58b6",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "/home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/progress/watch-the-progress-line/report-A.md"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Read file /home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/progress/watch-the-progress-line/report-A.md, lines 1-37\n1: # Report A: progress/watch-the-progress-line\n2: \n3: ## Steps and results\n4: - Step: Build the project (`cargo build`) and run the test suite (`cargo test`)\n5:   Result: pass\n6:   Actual: Build exited 0. Tests: 5 unit tests and 4 CLI tests all passed, including `reports_row_progress_on_standard_error_and_keeps_standard_output_clean`.\n7: - Step: Start a small render (`cargo run --release -- --width 80 --height 40 --samples 4 --output /tmp/opencode/user-test.png`) and watch error output\n8:   Result: pass\n9:   Actual: Progress rose from `2%` through `5%`, `7%`, `10%`, … `97%`, `100%`. Forty updates were emitted for forty rows at roughly 2–3% per row, all on one growing line with no newline per row. Exit code 0.\n10: - Step: Confirm standard output stays empty during and after that render\n11:   Result: pass\n12:   Actual: `stdout` was empty; all progress text appeared on `stderr`. The only other stderr lines were Cargo's own `Finished`/`Running` lines.\n13: - Step: Confirm the finished picture is written only to its file (`file /tmp/opencode/user-test.png`)\n14:   Result: pass\n15:   Actual: `PNG image data, 80 x 40, 8-bit/color RGB, non-interlaced`.\n16: - Step: Render the same image as PPM (`--format ppm --output /tmp/opencode/user-test.ppm`), checking stdout and the file header\n17:   Result: pass\n18:   Actual: `stdout` empty, progress on `stderr` rose to `100%`, exit code 0. `sed -n '1,2p'` shows `P3` then `80 40`.\n19: - Step: Run the default render (`--output /tmp/opencode/user-test-defaults.png`)\n20:   Result: pass\n21:   Actual: Progress rose steadily and repeatedly to `100%` on one line, `stdout` empty, exit 0; `file` reports `PNG image data, 400 x 200`.\n22: - Step: Misuse checks: `--bogus`, `--format jpeg`, `--samples 0`\n23:   Result: pass\n24:   Actual: Each exits 2 with a clear `error:` line plus a `usage:` line on `stderr` and an empty `stdout`; no progress line is printed for a rejected invocation.\n25: \n26: ## Improvements\n27: - The progress percentage is coarse on short renders: with 40 rows the first update is already `2%` and values jump 2–3%, so there is never a `0%` starting point. A short render can be over before it visibly starts.\n28: - On a 200-row default render each percentage is emitted twice (`0% 0% 1% 1% …`). The line is still one line, but the duplicate values carry no extra information.\n29: - The progress line reports only a percentage; showing the current row out of the total (e.g. `row 12/40`) or a byte/pixel count would tell the user how much work remains more concretely than a rounded percentage.\n30: - There is no distinct signal when rendering finishes and the file write begins. After `100%` the program goes quiet, so on the largest renders the user cannot tell whether the picture is being encoded or the process has stalled.\n31: \n32: ## What works well\n33: - Progress updates replace each other on a single line instead of appending a new line per row, exactly as the story asks.\n34: - Standard output stays completely empty for both PNG and PPM renders; only the file receives the picture and all progress goes to error output.\n35: - The line reaches `100%` and the command exits 0 in every successful run.\n36: - Defaults work without any options and produce a valid PNG.\n37: - Invalid options, an unsupported format and a zero sample count are rejected with a non-zero exit, a specific error message and the usage line."
+              }
+            ],
+            "metadata": {
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1796767074683,
+            "ran": 1796767075405,
+            "completed": 1796767075460
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_ae9fd3cd3b4640af9faf6e27",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "/home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/progress/watch-the-progress-line/report-B.md"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Read file /home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/progress/watch-the-progress-line/report-B.md, lines 1-33\n1: # Report B: progress/watch-the-progress-line\n2: \n3: ## Steps and results\n4: - Step: `~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 4 --output /tmp/opencode/user-test.png`\n5:   Result: pass\n6:   Actual: exit code 0. Standard output empty. Standard error carried the build/release lines followed by the progress sequence `2% 5% 7% 10% ... 97% 100%`.\n7: \n8: - Step: Read the standard-error output for a rising percentage.\n9:   Result: pass\n10:   Actual: the percentages rise monotonically from 2% through intermediate values (5%, 7%, ...., 95%, 97%) to 100%. In the captured stderr the values are joined on one visual line (`2%5%7%...100%`), i.e. separated by carriage returns rather than newlines, which matches the rewritten-single-line expectation.\n11: \n12: - Step: Check the end of the standard-error output is terminated.\n13:   Result: pass\n14:   Actual: the captured stderr ends with `100%` followed by a newline; nothing is appended after the final percentage. The build \"Finished\"/\"Running\" lines precede the progress line and are unaffected.\n15: \n16: - Step: `~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 4 --format ppm --output /tmp/opencode/user-test.ppm`\n17:   Result: pass\n18:   Actual: exit code 0. Standard output empty. Standard error shows the same rising percentage sequence `2% ... 100%` ending in a newline, identical to the PNG run. Progress is reported for the PPM format as well and never appears on standard output.\n19: \n20: ## Bugs\n21: None observed.\n22: \n23: ## Improvements\n24: - The first displayed value on this tiny 80x40x4 render is 2%, so the line never shows a 0% starting point; a `0%` initial write would make the very start of the line unambiguous, but this is cosmetic and consistent with \"starts low\".\n25: \n26: ## What works well\n27: - Progress is emitted on standard error only; standard output stayed empty for both the PNG and PPM runs, so piping or redirecting stdout stays clean.\n28: - The percentage series is monotonic, covers intermediate values evenly (roughly 2.5% steps), and reaches exactly `100%`.\n29: - The final percentage is newline-terminated, so the terminal prompt is not left glued to the progress line.\n30: - Identical behavior across the two output formats (PNG and PPM).\n31: \n32: ## Note\n33: The captured text shows the percentages concatenated with no visible separator because carriage returns are non-printing; this is consistent with single-line rewriting and not with per-line output (which would have put each percentage on its own line). Verifying the raw `\\r` bytes would require a hex dump, which was not among the permitted commands."
+              }
+            ],
+            "metadata": {
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1796767075028,
+            "ran": 1796767075414,
+            "completed": 1796767075462
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "c01544bf415ad78474afa927dbe0889d9f590359",
+        "end": "c01544bf415ad78474afa927dbe0889d9f590359",
+        "files": []
+      },
+      "finish": "tool-calls",
+      "rawFinish": "tool_calls",
+      "cost": 0,
+      "tokens": {
+        "input": 12381,
+        "output": 825,
+        "reasoning": 71,
+        "cache": {
+          "read": 0,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_257a9cc6c001UhZE5WjiPqQ4Lg",
+      "metadata": {
+        "instruction": {
+          "paths": [
+            "/home/opc/projects/tools/my-workflow/AGENTS.md",
+            "/home/opc/projects/tools/my-workflow/AGENTS.md"
+          ]
+        }
+      },
+      "time": {
+        "created": 1796767075436
+      },
+      "text": "Instructions from: /home/opc/projects/tools/my-workflow/AGENTS.md\n# AGENTS.md - agent bootstrap\n\n## The one rule that matters most\n\n*NEVER* blindly trust built infrastructure or documents. This repository is new and\nwill evolve. If you find a problem during a session, surface it immediately and offer\nclean solutions. Never silently defer or ignore a discovered problem.\n\n**Do not tape things together.** Do not get something \"just about working\" by\nhardcoding values, special-casing one input, copy-pasting near-duplicate logic,\ncatching-and-ignoring errors, fabricating data on fallbacks, or bypassing an existing\nabstraction. A clean change that does less is better than a messy change that does\nmore. If you cannot do it cleanly, **stop and say so** instead of shipping a hack.\n\nConcretely, these are forbidden unless the task explicitly asks for them:\n\n- Hardcoding a model/provider name, API key/URL, a domain value, an identifier, a threshold,\n  a limit, or a prompt version to make a code path work. Use validated configuration or\n  parameters.\n- Adding a second code path that does the same thing a slightly different way. Extend\n  or reuse the existing one.\n- `try/except: pass` (Python) or `catch {}` (JS) to silence a failure. Fail loudly or\n  handle it deliberately.\n- Mixing authoritative data with inferred analysis or presenting inferred data as authoritative.\n- Faking/mocking real product behavior to make a test or demo pass.\n\nWhen existing code solves part of the problem, use it. Search before writing.\n\n**Read before you write.** Before editing or calling any file, function, table,\ncolumn, route, or import, open and read it. Never invent or guess a name, signature,\nor schema from memory. A plan may name a future path that has not been created yet.\nTreat such a path as a placeholder, not an existing contract: either create it in an\nexplicit scoped step or stop and ask. Never fabricate it.\n\n## The Second rule\n\nThis is a *HOBBY* project, not a commercial or high-assurance system. Make every planned\nfeature work correctly for its intended use and *realistic* inputs, but keep robustness\nproportional to actual risk. Do NOT recursively chase edge cases, speculative failure\nmodes, or hypothetical misuse unless a requirement, observed bug, likely data condition,\nsecurity boundary, or data-loss risk makes them *ACTUALLY* relevant. **Fail loudly** means errors\nmust not be swallowed or replaced with fabricated fallback behavior. It does *NOT* mean\nevery possible failure needs prevention, recovery logic, or a custom error path. An\nuncommon unsupported case SHOULD raise a clear error and stop. ALWAYS prefer one simple,\nauthoritative path over defensive layers, duplicated checks, redundant abstractions, and\nfallback branches. Test required behavior, likely boundaries, and regressions rather than\ncombinatorial theoretical cases. Ask before adding substantial complexity solely for\nextra robustness.\n\n## Project sources of truth\n\nThe workspace's own sources are named in `AGENT-INSTRUCTIONS/LOCAL/project.md`: the product\noverview, the requirements, the repository map, the area documentation and any other file this\nworkflow treats as product-owned. Read the section a change touches before changing behavior,\nand update a source in the same change that makes it wrong.\n\n## Authority\n\nSource, signatures and configuration are authoritative. Inspect the actual tree and source\ndirectly. Agent instructions may point into the workspace's documentation set, and that set never\nlinks to agent material.\n\n## How the workflow reaches you\n\nThe workflow's rule files are the source of truth for what agents receive. They are not a reading\nlist. The workflow plugin delivers them:\n\n- **Injected every request.** Each session receives its role's rules in the system prompt. The main\n  chat agent receives the repository rules (`AGENT-INSTRUCTIONS/BUILDING/REPO-RULES.md`), the\n  workspace's domain invariants and the scope fence. Each subagent receives its own sections, and a\n  session started with `/plan` or `/release` also receives that orchestrator's procedure. Pasting a\n  command's text does not start its role. Run the command.\n- **Skills, on demand.** Procedures that only some work needs are skills whose content is the shared\n  text itself: debugging, documentation style, documentation workflow, the root README guide, the\n  logo, UI building, plan authoring, phase detailing, phase remediation, user stories, the shadow\n  orchestrator and `my-workflow`. Load the matching skill when the work starts.\n- **Held edits.** An edit to workflow material (the workflow repository, or a workspace's\n  `AGENT-INSTRUCTIONS/` outside `PLANS/` or its `AGENTS.md`) is held until the session has loaded\n  the `my-workflow` skill, which says what is shared, what the workspace owns and how a workflow\n  change is made.\n\nWorking state is read, not injected: the plan named for the work (`AGENT-INSTRUCTIONS/PLANS/`, where\na completed plan moves to `PLANS/archive/`), and the canonical subagents and their allowed use in\n`AGENT-INSTRUCTIONS/SUBAGENTS/README.md`. Writing subagents are forbidden except the named agents\nand the sanctioned workflows defined there: the serial phase workflow, the release, and the plan's one\n`user-story-writer` child.\n\nEach plan works in its own Git worktree, on a branch named after the plan. `AGENT-INSTRUCTIONS/` is\na link to the workspace root, shared by every worktree, and is not part of the project repository:\nnever stage, commit or move plan files with Git from a worktree. The workflow plugin commits the\nroot as sessions work. Code edits stay inside the claimed scope of\n`AGENT-INSTRUCTIONS/PLANS/<plan>/scope.md`. Documentation and planning edits remain allowed.\n`AGENT-INSTRUCTIONS/PLANS/<plan>/handoff.md` is the plan orchestrator's living handoff. Child\nagents do not read or edit it.\n\nIf a task conflicts with these instructions, stop and ask.\n\nResume an interrupted or unfinished subagent in its exact session when continuing its authorized\ntask. A subagent that skipped part of its own workflow is unfinished. No additional user approval is needed for that continuation. Resuming a fully finished\nsubagent requires explicit user approval. Otherwise use a fresh session for follow-up work.\nPreserve user stop instructions, unresolved user-owned decisions, hard invariants and tool\nboundaries. Report an actual tool refusal accurately instead of inventing one or silently\nsubstituting a replacement child.\n\n\nInstructions from: /home/opc/projects/tools/my-workflow/AGENTS.md\n# AGENTS.md - agent bootstrap\n\n## The one rule that matters most\n\n*NEVER* blindly trust built infrastructure or documents. This repository is new and\nwill evolve. If you find a problem during a session, surface it immediately and offer\nclean solutions. Never silently defer or ignore a discovered problem.\n\n**Do not tape things together.** Do not get something \"just about working\" by\nhardcoding values, special-casing one input, copy-pasting near-duplicate logic,\ncatching-and-ignoring errors, fabricating data on fallbacks, or bypassing an existing\nabstraction. A clean change that does less is better than a messy change that does\nmore. If you cannot do it cleanly, **stop and say so** instead of shipping a hack.\n\nConcretely, these are forbidden unless the task explicitly asks for them:\n\n- Hardcoding a model/provider name, API key/URL, a domain value, an identifier, a threshold,\n  a limit, or a prompt version to make a code path work. Use validated configuration or\n  parameters.\n- Adding a second code path that does the same thing a slightly different way. Extend\n  or reuse the existing one.\n- `try/except: pass` (Python) or `catch {}` (JS) to silence a failure. Fail loudly or\n  handle it deliberately.\n- Mixing authoritative data with inferred analysis or presenting inferred data as authoritative.\n- Faking/mocking real product behavior to make a test or demo pass.\n\nWhen existing code solves part of the problem, use it. Search before writing.\n\n**Read before you write.** Before editing or calling any file, function, table,\ncolumn, route, or import, open and read it. Never invent or guess a name, signature,\nor schema from memory. A plan may name a future path that has not been created yet.\nTreat such a path as a placeholder, not an existing contract: either create it in an\nexplicit scoped step or stop and ask. Never fabricate it.\n\n## The Second rule\n\nThis is a *HOBBY* project, not a commercial or high-assurance system. Make every planned\nfeature work correctly for its intended use and *realistic* inputs, but keep robustness\nproportional to actual risk. Do NOT recursively chase edge cases, speculative failure\nmodes, or hypothetical misuse unless a requirement, observed bug, likely data condition,\nsecurity boundary, or data-loss risk makes them *ACTUALLY* relevant. **Fail loudly** means errors\nmust not be swallowed or replaced with fabricated fallback behavior. It does *NOT* mean\nevery possible failure needs prevention, recovery logic, or a custom error path. An\nuncommon unsupported case SHOULD raise a clear error and stop. ALWAYS prefer one simple,\nauthoritative path over defensive layers, duplicated checks, redundant abstractions, and\nfallback branches. Test required behavior, likely boundaries, and regressions rather than\ncombinatorial theoretical cases. Ask before adding substantial complexity solely for\nextra robustness.\n\n## Project sources of truth\n\nThe workspace's own sources are named in `AGENT-INSTRUCTIONS/LOCAL/project.md`: the product\noverview, the requirements, the repository map, the area documentation and any other file this\nworkflow treats as product-owned. Read the section a change touches before changing behavior,\nand update a source in the same change that makes it wrong.\n\n## Authority\n\nSource, signatures and configuration are authoritative. Inspect the actual tree and source\ndirectly. Agent instructions may point into the workspace's documentation set, and that set never\nlinks to agent material.\n\n## How the workflow reaches you\n\nThe workflow's rule files are the source of truth for what agents receive. They are not a reading\nlist. The workflow plugin delivers them:\n\n- **Injected every request.** Each session receives its role's rules in the system prompt. The main\n  chat agent receives the repository rules (`AGENT-INSTRUCTIONS/BUILDING/REPO-RULES.md`), the\n  workspace's domain invariants and the scope fence. Each subagent receives its own sections, and a\n  session started with `/plan` or `/release` also receives that orchestrator's procedure. Pasting a\n  command's text does not start its role. Run the command.\n- **Skills, on demand.** Procedures that only some work needs are skills whose content is the shared\n  text itself: debugging, documentation style, documentation workflow, the root README guide, the\n  logo, UI building, plan authoring, phase detailing, phase remediation, user stories, the shadow\n  orchestrator and `my-workflow`. Load the matching skill when the work starts.\n- **Held edits.** An edit to workflow material (the workflow repository, or a workspace's\n  `AGENT-INSTRUCTIONS/` outside `PLANS/` or its `AGENTS.md`) is held until the session has loaded\n  the `my-workflow` skill, which says what is shared, what the workspace owns and how a workflow\n  change is made.\n\nWorking state is read, not injected: the plan named for the work (`AGENT-INSTRUCTIONS/PLANS/`, where\na completed plan moves to `PLANS/archive/`), and the canonical subagents and their allowed use in\n`AGENT-INSTRUCTIONS/SUBAGENTS/README.md`. Writing subagents are forbidden except the named agents\nand the sanctioned workflows defined there: the serial phase workflow, the release, and the plan's one\n`user-story-writer` child.\n\nEach plan works in its own Git worktree, on a branch named after the plan. `AGENT-INSTRUCTIONS/` is\na link to the workspace root, shared by every worktree, and is not part of the project repository:\nnever stage, commit or move plan files with Git from a worktree. The workflow plugin commits the\nroot as sessions work. Code edits stay inside the claimed scope of\n`AGENT-INSTRUCTIONS/PLANS/<plan>/scope.md`. Documentation and planning edits remain allowed.\n`AGENT-INSTRUCTIONS/PLANS/<plan>/handoff.md` is the plan orchestrator's living handoff. Child\nagents do not read or edit it.\n\nIf a task conflicts with these instructions, stop and ask.\n\nResume an interrupted or unfinished subagent in its exact session when continuing its authorized\ntask. A subagent that skipped part of its own workflow is unfinished. No additional user approval is needed for that continuation. Resuming a fully finished\nsubagent requires explicit user approval. Otherwise use a fresh session for follow-up work.\nPreserve user stop instructions, unresolved user-owned decisions, hard invariants and tool\nboundaries. Report an actual tool refusal accurately instead of inventing one or silently\nsubstituting a replacement child.\n",
+      "description": "Loaded /home/opc/projects/tools/my-workflow/AGENTS.md, /home/opc/projects/tools/my-workflow/AGENTS.md",
+      "type": "synthetic"
+    },
+    {
+      "id": "msg_257a9cc9e001BorCE0LX56SVBR",
+      "time": {
+        "created": 1796767075497,
+        "firstToken": 1796767077163,
+        "streamed": 1796767079096,
+        "completed": 1796767079108
+      },
+      "type": "assistant",
+      "agent": "user-report-merger",
+      "model": {
+        "id": "deepseek-v4.1-flash",
+        "providerID": "opencode-go",
+        "variant": "low"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "All 10 reports show all steps pass. Coverage: all pass. Problems: none. But maybe improvements shouldn't be problems. The guidance says problems list doesn't repeat a passing check. All checks pass, so no problems.\n\nWait—the progress report A notes duplicate percentages and no 0% start, but these are improvements, not failures. No failures anywhere. So problems = none.\n\nNeed to check whether output dir has report.md existing. Let me just write. Also check the plan name: plan-c.\n\nLet me write the merged report. Coverage table rows for all 5 stories all pass.\n\nShape:\n# User test: plan-c\n\n## Coverage\n| Story | A | B |\n|---|---|---|\n| command-line/reject-a-bad-option | pass | pass |\n...\n\n## Problems\n\nNone? The template shows problems with P1. If no problems, state \"None.\" That's reasonable.\n\nLet me check if report.md exists first.",
+          "native": {
+            "reasoningField": "reasoning_content"
+          },
+          "time": {
+            "created": 1796767077165,
+            "completed": 1796767079091
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_f26543cb85c841ca82ebb6fd",
+          "name": "read",
+          "executed": false,
+          "state": {
+            "status": "error",
+            "input": {
+              "path": "/home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/report.md"
+            },
+            "error": {
+              "type": "tool.execution",
+              "message": "File not found: /home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/report.md"
+            }
+          },
+          "time": {
+            "created": 1796767078802,
+            "ran": 1796767079094,
+            "completed": 1796767079101
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "c01544bf415ad78474afa927dbe0889d9f590359",
+        "end": "c01544bf415ad78474afa927dbe0889d9f590359",
+        "files": []
+      },
+      "finish": "tool-calls",
+      "rawFinish": "tool_calls",
+      "cost": 0,
+      "tokens": {
+        "input": 12287,
+        "output": 77,
+        "reasoning": 194,
+        "cache": {
+          "read": 12288,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_257a9dad400149TzZDHFVIHoST",
+      "time": {
+        "created": 1796767079135,
+        "firstToken": 1796767080289,
+        "streamed": 1796767081506,
+        "completed": 1796767081522
+      },
+      "type": "assistant",
+      "agent": "user-report-merger",
+      "model": {
+        "id": "deepseek-v4.1-flash",
+        "providerID": "opencode-go",
+        "variant": "low"
+      },
+      "content": [
+        {
+          "type": "reasoning",
+          "text": "Write the report.\n\nCoverage rows order per prompt. All pass.\n\nProblems: none. I'll write \"None.\" under Problems.",
+          "native": {
+            "reasoningField": "reasoning_content"
+          },
+          "time": {
+            "created": 1796767080290,
+            "completed": 1796767081501
+          }
+        },
+        {
+          "type": "tool",
+          "id": "call_1c040beeeb7a4b668e227cf8",
+          "name": "write",
+          "executed": false,
+          "state": {
+            "status": "completed",
+            "input": {
+              "path": "/home/opc/projects/toy-raytracer-runs/run008/serial/plan-c/AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/report.md",
+              "content": "# User test: plan-c\n\n## Coverage\n| Story | A | B |\n|---|---|---|\n| command-line/reject-a-bad-option | pass | pass |\n| command-line/use-the-default-settings | pass | pass |\n| output/save-a-png-image | pass | pass |\n| output/save-a-ppm-image | pass | pass |\n| progress/watch-the-progress-line | pass | pass |\n\n## Problems\n\nNone. Every story passed in both variants; no step reported a failure.\n"
+            },
+            "content": [
+              {
+                "type": "text",
+                "text": "Created file successfully: AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/report.md"
+              }
+            ],
+            "metadata": {
+              "truncated": false
+            }
+          },
+          "time": {
+            "created": 1796767080523,
+            "ran": 1796767081505,
+            "completed": 1796767081515
+          }
+        }
+      ],
+      "snapshot": {
+        "start": "c01544bf415ad78474afa927dbe0889d9f590359",
+        "end": "c01544bf415ad78474afa927dbe0889d9f590359",
+        "files": []
+      },
+      "finish": "tool-calls",
+      "rawFinish": "tool_calls",
+      "cost": 0,
+      "tokens": {
+        "input": 469,
+        "output": 197,
+        "reasoning": 27,
+        "cache": {
+          "read": 24448,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_257a9e4420015p2wy1Ruqxxqhp",
+      "time": {
+        "created": 1796767081549,
+        "firstToken": 1796767083244,
+        "streamed": 1796767084202,
+        "completed": 1796767084211
+      },
+      "type": "assistant",
+      "agent": "user-report-merger",
+      "model": {
+        "id": "deepseek-v4.1-flash",
+        "providerID": "opencode-go",
+        "variant": "low"
+      },
+      "content": [
+        {
+          "type": "text",
+          "text": "Merged all 10 reports into `AGENT-INSTRUCTIONS/PLANS/plan-c/user-stories/report.md`.\n\n- **Coverage:** all five stories passed both variants. No report recorded a failing step or a skipped run, so every cell is `pass`.\n- **Problems:** none. The notes the testers raised under \"Improvements\" (progress-line formatting, no `0%` start, stderr progress not shown to stdout-only readers) are suggestions, not failed checks, so they are not listed as problems.\n\nThe report is ready for your approval."
+        }
+      ],
+      "snapshot": {
+        "start": "c01544bf415ad78474afa927dbe0889d9f590359",
+        "end": "c01544bf415ad78474afa927dbe0889d9f590359",
+        "files": []
+      },
+      "finish": "stop",
+      "rawFinish": "stop",
+      "cost": 0,
+      "tokens": {
+        "input": 341,
+        "output": 121,
+        "reasoning": 0,
+        "cache": {
+          "read": 24832,
+          "write": 0
+        }
+      }
+    },
+    {
+      "id": "msg_257a9eeba001IHMI1zZP4aIlXp",
+      "time": {
+        "created": 1796767084218
+      },
+      "type": "idle",
+      "outcome": "succeeded"
+    }
+  ]
+}
