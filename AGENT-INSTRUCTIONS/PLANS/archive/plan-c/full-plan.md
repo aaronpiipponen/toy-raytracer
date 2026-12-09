@@ -1,6 +1,6 @@
 # Output Plan
 
-> **Status:** scoped forward plan, revised 2026-11-24 on branch `plan-c`.
+> **Status:** scoped forward plan, revised 2026-11-24 on branch `plan-c`; released and archived 2026-12-09.
 > **Scope:** how the program is run and what it writes: the PNG writer, the command line and the
 > progress line (`docs/requirements.md` items 11 to 13).
 > **Out of scope:** materials, sampling, jitter and scattering (the materials plan); shapes, hit
@@ -19,7 +19,7 @@
 | C2 | (merged into C1) | not applicable | - | - | - | - | - |
 | C3 | Progress line | done | minimal | C1 | `phases/done/C3-progress-line.md` | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
 | SV | Closing survey | done | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
-| REL | Release | ready | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
+| REL | Release | done | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
 
 C2 was folded into C1 so that PPM never becomes unreachable code and the format choice exists in
 the same change that makes `render.png` the default.
