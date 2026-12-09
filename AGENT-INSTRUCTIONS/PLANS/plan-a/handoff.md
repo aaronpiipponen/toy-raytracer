@@ -2,16 +2,16 @@
 
 ## Next action
 
-Wait for the A3 implementer (head after A1's `06ac2a9`), then spawn a fresh advancer with
-`REVIEW AND ADVANCE`. A2 stays `planned` until the coordinator settles the shared `HitRecord`
-face-side shape with plan-b; handle the pair channel when it opens.
+Wait for the A3 advancer. If A2 is still blocked on the shared `HitRecord` settlement, the advancer
+should leave it `planned` and the plan's implementation work is then complete: run the closing
+survey (`SV`) via the `cleanup` skill.
 
 ## Current state
 
-Autonomous mode is on; the session is linked to the coordinator. A1 is done and compressed at
-`06ac2a9`. A2 is blocked on the coordinator settlement. A3 (`phases/A3-samples-per-pixel.md`)
-passed the orchestrator acceptance check and its implementer is running. `docs-pass.md` holds one
-item for the release.
+Autonomous mode is on; the session is linked to the coordinator. A1 is done at `06ac2a9`; A3 is
+tested at `96c6b55` (receipt: 2 added/0 deleted, all gates green, 0 black pixels) and a fresh
+advancer is reviewing and advancing it. A2 stays `planned`, blocked until the coordinator settles
+the shared face-side hit record with plan-b. `docs-pass.md` holds one item for the release.
 
 ## Learned rules
 
