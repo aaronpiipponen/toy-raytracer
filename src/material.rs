@@ -58,7 +58,8 @@ impl Material for Metal {
     }
 }
 
-/// A glass material that refracts by its refractive index and reflects at total internal reflection.
+/// A glass material that refracts by its refractive index and reflects at total internal reflection
+/// or at a grazing angle.
 pub struct Dielectric {
     pub refractive_index: f64,
 }
