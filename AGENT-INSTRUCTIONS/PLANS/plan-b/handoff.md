@@ -2,11 +2,11 @@
 
 ## Next action
 
-Start B1's implementer with `phase_subagent` for phase B1.
+Spawn the B1 phase-advancer in `REVIEW AND ADVANCE` mode with the implementer receipt.
 
 ## Current state
 
-B1 is detailed, audited and passed the orchestrator acceptance check
-(`phases/B1-face-side-and-texture-coordinates.md`). No code is implemented yet.
+B1 is implemented at `8595aac` (base `e180476`); the implementer compressed the phase file into
+`phases/done/` and flipped the row to `done`. Awaiting advancer review and next-phase handoff.
 
 ## Learned rules
