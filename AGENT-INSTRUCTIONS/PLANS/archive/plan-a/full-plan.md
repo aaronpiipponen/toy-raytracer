@@ -1,6 +1,6 @@
 # Materials Plan
 
-> **Status:** scoped forward plan on branch `plan-a`.
+> **Status:** scoped forward plan on branch `plan-a`; released and archived 2026-12-09.
 > **Scope:** materials and how rays scatter: diffuse, metal and glass, the bounce limit, samples per
 > pixel and gamma correction (`docs/requirements.md` items 1 to 6).
 > **Out of scope:** new shapes, face sides and texture coordinates, bounding boxes (the geometry
@@ -17,8 +17,8 @@
 | A1 | Diffuse and metal materials | done | standard | - | `phases/done/A1-diffuse-and-metal-materials.md` | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
 | A2 | Glass | done | standard | A1 | `phases/done/A2-glass.md` | a glass sphere refracts | gates green, rendered image shows a glass sphere |
 | A3 | Samples per pixel | done | standard | A1 | `phases/done/A3-samples-per-pixel.md` | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
-| SV | Closing survey | ready | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
-| REL | Release | ready | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
+| SV | Closing survey | done | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
+| REL | Release | done | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
 
 ## How to implement this plan
 

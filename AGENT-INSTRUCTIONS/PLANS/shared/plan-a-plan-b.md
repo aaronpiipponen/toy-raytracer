@@ -49,7 +49,10 @@ Materials stay shared as `Rc<dyn Material>`.
   `entering = ray_in.direction.dot(hit.normal) < 0`, uses `n = hit.normal` when entering and
   `-hit.normal` when leaving for the refraction frame, and applies the same eta and Schlick math.
 - **At the release merge:** the two records combine exactly as above; `HitRecord::new` gains the
-  material argument; plan-b's `Plane` and `Triangle` gain an `Rc<dyn Material>` field like
-  `Sphere`, filled from the merged scene; and the glass's `entering` line becomes `hit.front_face`
-  (with `n = hit.normal` always, since the merged normal already faces the ray). The glass math,
-  eta choice and Schlick step do not change.
+  material argument; `Sphere::hit` takes plan-b B1's `HitRecord::new(ray, t, point, outward_normal,
+  u, v, material)` construction and passes its material; plan-b's `Plane` and `Triangle` gain an
+  `Rc<dyn Material>` field like `Sphere`, filled from the merged scene; and the glass's `entering`
+  line becomes `hit.front_face` (with `n = hit.normal` always, since the merged normal already
+  faces the ray). Keep both plans' test assertions: plan-b's `front_face`/`(u, v)` checks and
+  plan-a's material and scattering checks. The glass math, eta choice and Schlick step do not
+  change.
