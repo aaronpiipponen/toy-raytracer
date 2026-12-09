@@ -1,7 +1,8 @@
-//! Render a fixed scene and write it to standard output as a PPM image.
+//! Render a fixed scene and write it to a file as a PNG or PPM image.
 
 mod camera;
 mod hittable;
+mod png;
 mod ray;
 // Seeded randomness for the scattering and sampling the plans add.
 #[allow(dead_code)]
@@ -9,7 +10,9 @@ mod rng;
 mod sphere;
 mod vec3;
 
+use std::fs;
 use std::io::{self, Write};
+use std::path::{Path, PathBuf};
 
 use camera::Camera;
 use hittable::{Hittable, HittableList};
@@ -17,8 +20,26 @@ use ray::Ray;
 use sphere::Sphere;
 use vec3::{Colour, Vec3};
 
-const WIDTH: usize = 200;
-const HEIGHT: usize = 100;
+const DEFAULT_WIDTH: usize = 400;
+const DEFAULT_HEIGHT: usize = 200;
+const DEFAULT_SAMPLES: usize = 16;
+const DEFAULT_OUTPUT: &str = "render.png";
+
+const USAGE: &str = "usage: toy-raytracer [--width <pixels>] [--height <pixels>] [--samples <count>] [--output <path>] [--format png|ppm]";
+
+#[derive(Clone, Copy)]
+enum Format {
+    Png,
+    Ppm,
+}
+
+struct Settings {
+    width: usize,
+    height: usize,
+    samples: usize,
+    output: PathBuf,
+    format: Format,
+}
 
 /// The colour seen along a ray: the surface normal where it hits, the sky gradient otherwise.
 fn ray_colour(ray: &Ray, world: &dyn Hittable) -> Colour {
@@ -36,8 +57,8 @@ fn scene() -> HittableList {
     world
 }
 
-/// Every pixel's colour, row by row from the top.
-fn render(width: usize, height: usize) -> Vec<Colour> {
+/// Every pixel's colour, row by row from the top, averaging `samples` rays per pixel.
+fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
     let world = scene();
     let camera = Camera::new(width as f64 / height as f64);
     let mut pixels = Vec::with_capacity(width * height);
@@ -45,13 +66,19 @@ fn render(width: usize, height: usize) -> Vec<Colour> {
         for column in 0..width {
             let u = column as f64 / (width - 1) as f64;
             let v = row as f64 / (height - 1) as f64;
-            pixels.push(ray_colour(&camera.ray(u, v), &world));
+            let ray = camera.ray(u, v);
+            let mut colour = Colour::new(0.0, 0.0, 0.0);
+            for _ in 0..samples {
+                colour = colour + ray_colour(&ray, &world);
+            }
+            pixels.push(colour / samples as f64);
         }
     }
     pixels
 }
 
-fn to_byte(channel: f64) -> u8 {
+/// Convert a channel in 0..=1 to an 8-bit value.
+pub(crate) fn to_byte(channel: f64) -> u8 {
     (255.999 * channel.clamp(0.0, 1.0)) as u8
 }
 
@@ -74,9 +101,109 @@ fn write_ppm(
     Ok(())
 }
 
-fn main() -> io::Result<()> {
-    let pixels = render(WIDTH, HEIGHT);
-    write_ppm(&mut io::stdout().lock(), WIDTH, HEIGHT, &pixels)
+/// Resolve the command line into one set of settings before rendering.
+fn parse_args(args: &[String]) -> Result<Settings, String> {
+    let mut width = DEFAULT_WIDTH;
+    let mut height = DEFAULT_HEIGHT;
+    let mut samples = DEFAULT_SAMPLES;
+    let mut output = PathBuf::from(DEFAULT_OUTPUT);
+    let mut format = None;
+    let mut index = 0;
+    while index < args.len() {
+        let option = args[index].as_str();
+        index += 1;
+        match option {
+            "--width" => width = parse_dimension(option, next_value(args, &mut index, option)?, 2)?,
+            "--height" => {
+                height = parse_dimension(option, next_value(args, &mut index, option)?, 2)?
+            }
+            "--samples" => {
+                samples = parse_dimension(option, next_value(args, &mut index, option)?, 1)?
+            }
+            "--output" => output = PathBuf::from(next_value(args, &mut index, option)?),
+            "--format" => format = Some(parse_format(next_value(args, &mut index, option)?)?),
+            other => return Err(format!("unknown argument: {other}")),
+        }
+    }
+    let format = resolve_format(format, &output)?;
+    Ok(Settings {
+        width,
+        height,
+        samples,
+        output,
+        format,
+    })
+}
+
+/// Take the next argument as the value of `option`.
+fn next_value<'a>(args: &'a [String], index: &mut usize, option: &str) -> Result<&'a str, String> {
+    let value = args
+        .get(*index)
+        .ok_or_else(|| format!("{option} needs a value"))?;
+    *index += 1;
+    Ok(value.as_str())
+}
+
+/// Parse a whole number that is at least `minimum`.
+fn parse_dimension(option: &str, value: &str, minimum: usize) -> Result<usize, String> {
+    let number = value
+        .parse::<usize>()
+        .map_err(|_| format!("{option} needs a whole number, got {value}"))?;
+    if number < minimum {
+        return Err(format!("{option} must be at least {minimum}, got {value}"));
+    }
+    Ok(number)
+}
+
+/// Parse `png` or `ppm`.
+fn parse_format(value: &str) -> Result<Format, String> {
+    match value {
+        "png" => Ok(Format::Png),
+        "ppm" => Ok(Format::Ppm),
+        other => Err(format!("unknown format: {other}")),
+    }
+}
+
+/// Pick the explicit format, or else the output path's extension.
+fn resolve_format(explicit: Option<Format>, output: &Path) -> Result<Format, String> {
+    if let Some(format) = explicit {
+        return Ok(format);
+    }
+    match output.extension().and_then(|extension| extension.to_str()) {
+        Some("png") => Ok(Format::Png),
+        Some("ppm") => Ok(Format::Ppm),
+        _ => Err(format!(
+            "cannot choose a format from the output path {}",
+            output.display()
+        )),
+    }
+}
+
+fn run(settings: &Settings) -> io::Result<()> {
+    let pixels = render(settings.width, settings.height, settings.samples);
+    let mut bytes = Vec::new();
+    match settings.format {
+        Format::Png => png::write_png(&mut bytes, settings.width, settings.height, &pixels)?,
+        Format::Ppm => write_ppm(&mut bytes, settings.width, settings.height, &pixels)?,
+    }
+    fs::write(&settings.output, bytes)
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match parse_args(&args) {
+        Ok(settings) => {
+            if let Err(error) = run(&settings) {
+                eprintln!("error: {error}");
+                std::process::exit(1);
+            }
+        }
+        Err(message) => {
+            eprintln!("error: {message}");
+            eprintln!("{USAGE}");
+            std::process::exit(2);
+        }
+    }
 }
 
 #[cfg(test)]
@@ -85,14 +212,14 @@ mod tests {
 
     #[test]
     fn the_center_pixel_shows_the_sphere_facing_the_camera() {
-        let pixels = render(WIDTH, HEIGHT);
-        let center = pixels[(HEIGHT / 2) * WIDTH + WIDTH / 2];
+        let pixels = render(200, 100, 16);
+        let center = pixels[50 * 200 + 100];
         assert!(center.z > 0.9, "the normal faces the camera: {center:?}");
     }
 
     #[test]
     fn the_top_row_is_sky() {
-        let pixels = render(WIDTH, HEIGHT);
+        let pixels = render(200, 100, 16);
         assert!(pixels[0].z > pixels[0].x, "the sky is bluer than it is red");
     }
 }
