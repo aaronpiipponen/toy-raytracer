@@ -23,6 +23,7 @@ const WIDTH: usize = 200;
 const HEIGHT: usize = 100;
 const SEED: u64 = 7;
 const MAX_BOUNCES: usize = 50;
+const SAMPLES: usize = 16;
 
 /// The colour a ray sees: its scattered path attenuated by each material, the sky gradient when it
 /// misses.
@@ -74,17 +75,21 @@ fn scene() -> HittableList {
     world
 }
 
-/// Every pixel's colour, row by row from the top.
-fn render(width: usize, height: usize) -> Vec<Colour> {
+/// Every pixel's colour, row by row from the top, each averaged over `samples` jittered rays.
+fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
     let world = scene();
     let camera = Camera::new(width as f64 / height as f64);
     let mut rng = Rng::new(SEED);
     let mut pixels = Vec::with_capacity(width * height);
     for row in (0..height).rev() {
         for column in 0..width {
-            let u = column as f64 / (width - 1) as f64;
-            let v = row as f64 / (height - 1) as f64;
-            pixels.push(ray_colour(&camera.ray(u, v), &world, &mut rng));
+            let mut colour = Vec3::new(0.0, 0.0, 0.0);
+            for _ in 0..samples {
+                let u = (column as f64 + rng.next_f64()) / width as f64;
+                let v = (row as f64 + rng.next_f64()) / height as f64;
+                colour = colour + ray_colour(&camera.ray(u, v), &world, &mut rng);
+            }
+            pixels.push(colour / samples as f64);
         }
     }
     pixels
@@ -114,7 +119,7 @@ fn write_ppm(
 }
 
 fn main() -> io::Result<()> {
-    let pixels = render(WIDTH, HEIGHT);
+    let pixels = render(WIDTH, HEIGHT, SAMPLES);
     write_ppm(&mut io::stdout().lock(), WIDTH, HEIGHT, &pixels)
 }
 
@@ -124,7 +129,21 @@ mod tests {
 
     #[test]
     fn the_top_row_is_sky() {
-        let pixels = render(WIDTH, HEIGHT);
+        let pixels = render(16, 8, SAMPLES);
         assert!(pixels[0].z > pixels[0].x, "the sky is bluer than it is red");
+    }
+
+    #[test]
+    fn the_sample_count_changes_the_averaged_pixels() {
+        let one = render(8, 4, 1);
+        let two = render(8, 4, 2);
+        assert_ne!(one, two);
+    }
+
+    #[test]
+    fn the_same_seed_renders_the_same_pixels() {
+        let first = render(8, 4, 4);
+        let second = render(8, 4, 4);
+        assert_eq!(first, second);
     }
 }
