@@ -1,0 +1,21 @@
+{
+  "_comment": "Settings for /user-test in the toy seed. The run is CLI-only, so it names no address and takes no shared resource. `max_pairs` is the tested maximum number of story pairs in flight, and `min_free_gib` is the MemAvailable floor in GiB. `settle_ms` is the browser grace in milliseconds. `cli` names the exact commands a tester may run with `tester_cli`, and `cli_timeout_ms` is how long one command may run.",
+  "max_pairs": 2,
+  "min_free_gib": 4,
+  "settle_ms": 1000,
+  "locks": [],
+  "cli": [
+    "~/.cargo/bin/cargo test",
+    "~/.cargo/bin/cargo build",
+    "~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 4 --output /tmp/opencode/user-test.png",
+    "file /tmp/opencode/user-test.png",
+    "~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 4 --format ppm --output /tmp/opencode/user-test.ppm",
+    "sed -n '1,2p' /tmp/opencode/user-test.ppm",
+    "~/.cargo/bin/cargo run --release -- --output /tmp/opencode/user-test-defaults.png",
+    "file /tmp/opencode/user-test-defaults.png",
+    "~/.cargo/bin/cargo run --release -- --bogus",
+    "~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 4 --format jpeg --output /tmp/opencode/user-test.jpg",
+    "~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 0 --output /tmp/opencode/user-test-zero.png"
+  ],
+  "cli_timeout_ms": 600000
+}
