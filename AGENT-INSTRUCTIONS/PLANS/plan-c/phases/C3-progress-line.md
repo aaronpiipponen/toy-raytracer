@@ -6,9 +6,10 @@ single render path and the stderr-only rule it froze.
 **Scope:** report the share of rows finished on standard error while `render` runs, overwriting one
 line per update and terminating that line when the last row is done. No option, no timing, no change
 to pixels.
-**Gate level:** minimal - the plan declares this level for one small render-loop change in one file,
-with no data, contract, schema or trust boundary. The phase still runs the fast gate and the
-rendered-image conditional gate because runtime output changes.
+**Gate level:** minimal - one small change in one file to ephemeral standard-error output, with no
+data, contract, schema, state or trust boundary at risk. The plan sets this level, and the phase
+still runs the fast phase gate and the rendered-image conditional gate because the render loop and
+its runtime output change. Those checks are the phase's floor, not the weaker minimal default.
 **Simplicity statement:** no percentage formatting, no timing, no throttling, no TTY detection, no
 `--quiet`/`--verbose` flag, no buffering and no thread. The progress writer is passed in from `run`,
 so `render` has no hidden I/O and a failed progress write propagates instead of being swallowed.
@@ -135,19 +136,21 @@ Nothing is deleted; no legacy path exists.
 
 **Acceptance test:**
 - **Executor:** agent.
-1. Before editing, on the base revision, render a reference image:
-   `~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 4 --output /tmp/opencode/progress-before.png`.
+1. Before editing, on the base revision, build and render a reference image from the worktree
+   root: `~/.cargo/bin/cargo build --release`, then
+   `./target/release/toy-raytracer --width 80 --height 40 --samples 4 --output /tmp/opencode/progress-before.png`.
    Expect exit 0 and the file.
-2. Apply the change, then run the same render with the streams separated:
-   `~/.cargo/bin/cargo run --release -- --width 80 --height 40 --samples 4 --output /tmp/opencode/progress-after.png > /tmp/opencode/progress-stdout.txt 2> /tmp/opencode/progress-stderr.txt`.
+2. Apply the change, rebuild with `~/.cargo/bin/cargo build --release`, then run the same render
+   from the built binary so only the program's own output is captured:
+   `./target/release/toy-raytracer --width 80 --height 40 --samples 4 --output /tmp/opencode/progress-after.png > /tmp/opencode/progress-stdout.txt 2> /tmp/opencode/progress-stderr.txt`.
    Expect exit 0.
 3. Read `/tmp/opencode/progress-stdout.txt`: it is empty (no image bytes and no text on standard
    output).
 4. Read `/tmp/opencode/progress-stderr.txt` (for example `od -c`): it holds 40 carriage-return
    updates, from `1/40` through `40/40`, and ends with a newline after `40/40`. The updates overwrite
    one line rather than printing 40 separate lines.
-5. `cmp /tmp/opencode/progress-before.png /tmp/opencode/progress-after.png`: identical bytes, so the
-   image is unchanged.
+5. `cmp /tmp/opencode/progress-before.png /tmp/opencode/progress-after.png`: the command exits 0
+   with no output, so the two files are byte-identical and the image is unchanged.
 6. Open `/tmp/opencode/progress-after.png` with the image reader: the same 80 by 40 sphere over the
    sky gradient, not blank or corrupt.
 
