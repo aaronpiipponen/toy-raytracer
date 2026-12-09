@@ -1,4 +1,4 @@
-//! Render a fixed scene and write it to standard output as a PPM image.
+//! Render a fixed scene and write it to a file as a PNG or PPM image.
 
 mod aabb;
 mod camera;
@@ -6,6 +6,7 @@ mod hittable;
 mod material;
 #[allow(dead_code)]
 mod plane;
+mod png;
 mod ray;
 // Seeded randomness for scattering and sampling.
 mod rng;
@@ -13,7 +14,9 @@ mod sphere;
 mod triangle;
 mod vec3;
 
+use std::fs;
 use std::io::{self, Write};
+use std::path::{Path, PathBuf};
 use std::rc::Rc;
 
 use camera::Camera;
@@ -25,11 +28,29 @@ use sphere::Sphere;
 use triangle::Triangle;
 use vec3::{Colour, Vec3};
 
-const WIDTH: usize = 200;
-const HEIGHT: usize = 100;
+const DEFAULT_WIDTH: usize = 400;
+const DEFAULT_HEIGHT: usize = 200;
+const DEFAULT_SAMPLES: usize = 16;
+const DEFAULT_OUTPUT: &str = "render.png";
+
 const SEED: u64 = 7;
 const MAX_BOUNCES: usize = 50;
-const SAMPLES: usize = 16;
+
+const USAGE: &str = "usage: toy-raytracer [--width <pixels>] [--height <pixels>] [--samples <count>] [--output <path>] [--format png|ppm]";
+
+#[derive(Clone, Copy)]
+enum Format {
+    Png,
+    Ppm,
+}
+
+struct Settings {
+    width: usize,
+    height: usize,
+    samples: usize,
+    output: PathBuf,
+    format: Format,
+}
 
 /// The colour a ray sees: its scattered path attenuated by each material, the sky gradient when it
 /// misses.
@@ -87,12 +108,19 @@ fn scene() -> HittableList {
     world
 }
 
-/// Every pixel's colour, row by row from the top, each averaged over `samples` jittered rays.
-fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
+/// Every pixel's colour, row by row from the top, each averaged over `samples` jittered rays, and
+/// reporting completed rows to `progress`.
+fn render(
+    width: usize,
+    height: usize,
+    samples: usize,
+    progress: &mut impl Write,
+) -> io::Result<Vec<Colour>> {
     let world = scene();
     let camera = Camera::new(width as f64 / height as f64);
     let mut rng = Rng::new(SEED);
     let mut pixels = Vec::with_capacity(width * height);
+    let mut rows_done = 0;
     for row in (0..height).rev() {
         for column in 0..width {
             let mut colour = Vec3::new(0.0, 0.0, 0.0);
@@ -103,11 +131,16 @@ fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
             }
             pixels.push(colour / samples as f64);
         }
+        rows_done += 1;
+        write!(progress, "\rrendering: {rows_done}/{height} rows")?;
+        progress.flush()?;
     }
-    pixels
+    writeln!(progress)?;
+    Ok(pixels)
 }
 
-fn to_byte(channel: f64) -> u8 {
+/// Convert a channel in 0..=1 to an 8-bit value.
+pub(crate) fn to_byte(channel: f64) -> u8 {
     (255.999 * channel.clamp(0.0, 1.0).sqrt()) as u8
 }
 
@@ -130,9 +163,115 @@ fn write_ppm(
     Ok(())
 }
 
-fn main() -> io::Result<()> {
-    let pixels = render(WIDTH, HEIGHT, SAMPLES);
-    write_ppm(&mut io::stdout().lock(), WIDTH, HEIGHT, &pixels)
+/// Resolve the command line into one set of settings before rendering.
+fn parse_args(args: &[String]) -> Result<Settings, String> {
+    let mut width = DEFAULT_WIDTH;
+    let mut height = DEFAULT_HEIGHT;
+    let mut samples = DEFAULT_SAMPLES;
+    let mut output = PathBuf::from(DEFAULT_OUTPUT);
+    let mut format = None;
+    let mut index = 0;
+    while index < args.len() {
+        let option = args[index].as_str();
+        index += 1;
+        match option {
+            "--width" => width = parse_dimension(option, next_value(args, &mut index, option)?, 2)?,
+            "--height" => {
+                height = parse_dimension(option, next_value(args, &mut index, option)?, 2)?
+            }
+            "--samples" => {
+                samples = parse_dimension(option, next_value(args, &mut index, option)?, 1)?
+            }
+            "--output" => output = PathBuf::from(next_value(args, &mut index, option)?),
+            "--format" => format = Some(parse_format(next_value(args, &mut index, option)?)?),
+            other => return Err(format!("unknown argument: {other}")),
+        }
+    }
+    let format = resolve_format(format, &output)?;
+    Ok(Settings {
+        width,
+        height,
+        samples,
+        output,
+        format,
+    })
+}
+
+/// Take the next argument as the value of `option`.
+fn next_value<'a>(args: &'a [String], index: &mut usize, option: &str) -> Result<&'a str, String> {
+    let value = args
+        .get(*index)
+        .ok_or_else(|| format!("{option} needs a value"))?;
+    *index += 1;
+    Ok(value.as_str())
+}
+
+/// Parse a whole number that is at least `minimum`.
+fn parse_dimension(option: &str, value: &str, minimum: usize) -> Result<usize, String> {
+    let number = value
+        .parse::<usize>()
+        .map_err(|_| format!("{option} needs a whole number, got {value}"))?;
+    if number < minimum {
+        return Err(format!("{option} must be at least {minimum}, got {value}"));
+    }
+    Ok(number)
+}
+
+/// Parse `png` or `ppm`.
+fn parse_format(value: &str) -> Result<Format, String> {
+    match value {
+        "png" => Ok(Format::Png),
+        "ppm" => Ok(Format::Ppm),
+        other => Err(format!("unknown format: {other}")),
+    }
+}
+
+/// Pick the explicit format, or else the output path's extension.
+fn resolve_format(explicit: Option<Format>, output: &Path) -> Result<Format, String> {
+    if let Some(format) = explicit {
+        return Ok(format);
+    }
+    match output.extension().and_then(|extension| extension.to_str()) {
+        Some("png") => Ok(Format::Png),
+        Some("ppm") => Ok(Format::Ppm),
+        _ => Err(format!(
+            "cannot choose a format from the output path {}",
+            output.display()
+        )),
+    }
+}
+
+fn run(settings: &Settings) -> io::Result<()> {
+    let mut progress = io::stderr();
+    let pixels = render(
+        settings.width,
+        settings.height,
+        settings.samples,
+        &mut progress,
+    )?;
+    let mut bytes = Vec::new();
+    match settings.format {
+        Format::Png => png::write_png(&mut bytes, settings.width, settings.height, &pixels)?,
+        Format::Ppm => write_ppm(&mut bytes, settings.width, settings.height, &pixels)?,
+    }
+    fs::write(&settings.output, bytes)
+}
+
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match parse_args(&args) {
+        Ok(settings) => {
+            if let Err(error) = run(&settings) {
+                eprintln!("error: {error}");
+                std::process::exit(1);
+            }
+        }
+        Err(message) => {
+            eprintln!("error: {message}");
+            eprintln!("{USAGE}");
+            std::process::exit(2);
+        }
+    }
 }
 
 #[cfg(test)]
@@ -141,21 +280,21 @@ mod tests {
 
     #[test]
     fn the_top_row_is_sky() {
-        let pixels = render(16, 8, SAMPLES);
+        let pixels = render(16, 8, 16, &mut std::io::sink()).expect("rendering succeeds");
         assert!(pixels[0].z > pixels[0].x, "the sky is bluer than it is red");
     }
 
     #[test]
     fn the_sample_count_changes_the_averaged_pixels() {
-        let one = render(8, 4, 1);
-        let two = render(8, 4, 2);
+        let one = render(8, 4, 1, &mut std::io::sink()).expect("rendering succeeds");
+        let two = render(8, 4, 2, &mut std::io::sink()).expect("rendering succeeds");
         assert_ne!(one, two);
     }
 
     #[test]
     fn the_same_seed_renders_the_same_pixels() {
-        let first = render(8, 4, 4);
-        let second = render(8, 4, 4);
+        let first = render(8, 4, 4, &mut std::io::sink()).expect("rendering succeeds");
+        let second = render(8, 4, 4, &mut std::io::sink()).expect("rendering succeeds");
         assert_eq!(first, second);
     }
 }
