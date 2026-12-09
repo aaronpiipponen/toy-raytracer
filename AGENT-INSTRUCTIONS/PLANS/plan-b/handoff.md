@@ -2,13 +2,14 @@
 
 ## Next action
 
-A fresh `phase-advancer` is running `REVIEW AND ADVANCE` on B1. When it returns, read its next-phase
-handoff, run the orchestrator acceptance check on B2's detail, then start B2's implementer.
+B2's implementer is running from `208dffe`. When it returns, verify the receipt, then start a fresh
+`phase-advancer` with `REVIEW AND ADVANCE` for B2.
 
 ## Current state
 
-B1 is implemented and committed at `208dffe` (`e180476..208dffe`): all gates green, rendered PPM
-byte-identical, one review pass clean. The advancer is reviewing and compressing it now.
+B1 is done and compressed. B2 (planes and triangles) is active and its orchestrator acceptance check
+passed: matches requirements 8-9, 3 tests (phase maximum), no proof machinery. Autonomous decisions
+are recorded in `autonomous-decisions.md` (D1, D2).
 
 ## Learned rules
 
