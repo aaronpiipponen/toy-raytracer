@@ -1,133 +1,143 @@
-<p align="center">
-  <img src="/docs/assets/brand/logo.svg" alt="toy-raytracer" width="420">
-</p>
+<h1 align="center">toy-raytracer</h1>
 
-<p align="center">A dependency-free Rust raytracer that renders one fixed scene.</p>
+<p align="center">
+  A small Rust raytracer that three AI plan orchestrators built in parallel, as the test project of
+  my-workflow.
+</p>
 
 ---
 
 **Contents**
 
 - [Why it exists](#why-it-exists)
-- [What exists in the project](#what-exists-in-the-project)
-- [Features](#features)
-- [Tech stack](#tech-stack)
-- [Architecture](#architecture)
-- [Data and limits](#data-and-limits)
+- [What is in the repository](#what-is-in-the-repository)
+- [The runs](#the-runs)
 - [Run your own copy](#run-your-own-copy)
 
 ## Why it exists
 
-A raytracer follows the paths of light rays from a camera into a scene. This project renders one scene with three materials, so a run shows how reflection, refraction and diffuse scattering combine into an image. A fixed seed makes every run reproducible, which makes the output easy to compare.
+[my-workflow](https://github.com/aaronpiipponen/my-workflow) can run several plan orchestrators at
+once. Each one is an AI chat session that owns one plan, and each plan works on its own git branch.
+A coordinator watches the plans. When two of them are about to change the same code, it stops both
+and has them agree on one design first, so their branches merge without surprises.
 
-The renderer uses only the Rust standard library, draws all randomness from one seeded generator and runs on one thread.
+To test that, the workflow needs a real project that a run can finish in a few hours and in which
+three plans edit the same files. This repository is that project. It is a raytracer described by
+the fourteen requirements in `docs/requirements.md`. Three plans extend a small starting program:
+one adds materials, one adds geometry and one adds the output. AI agents write every phase.
 
-## What exists in the project
+## What is in the repository
 
-- `src/` holds the renderer modules.
-- `tests/` holds the command-line integration tests.
-- `docs/` holds the requirements and the rendering, command-line and architecture pages.
-- `docs/assets/` holds the brand logo and a rendered scene.
-- `Cargo.toml` holds the package metadata, with no dependencies.
+- `src/` holds the raytracer: the camera and ray, the hit record, spheres, planes and triangles,
+  three materials, a seeded random generator, a hand-written PNG writer, a PPM writer and the
+  command line.
+- `docs/` holds `requirements.md`, which states what the program does, and the other pages that
+  document it as the latest run wrote them.
+- `README-RUN.md` is the program's own README, with its logo, as the latest run left it.
+- The runs and the starting state they begin from are branches, listed below.
 
-## Features
+## The runs
 
-The program renders one fixed scene. The image below shows its three materials: a red-brown diffuse sphere, a glass sphere and a metal sphere, with a diffuse triangle above them.
+Each run is recorded as a set of branches:
 
-![A rendered scene with a red-brown sphere in the center, a glass sphere at the left edge, a metal sphere at the right, a gray triangle above and a pale ground below a blue sky.](/docs/assets/scene.png)
-
-### Diffuse, metal and glass materials
-
-A material decides the attenuation and the direction of the scattered ray. Diffuse scatters around the normal, metal reflects with an optional blur, and glass refracts by its refractive index and reflects at grazing angles.
-
-### Spheres, planes and triangles
-
-The renderer intersects rays with spheres, infinite planes and triangles. Each hit records the face side, the normal against the ray and texture coordinates. An object with finite extent reports an axis-aligned bounding box, and the scene tests that box before the shape.
-
-### Jittered sampling
-
-Each pixel averages 16 jittered samples by default. The samples spread inside the pixel to soften edges, and the average gets gamma 2 correction on output. A higher `--samples` value reduces noise.
-
-### Reproducible output
-
-All randomness comes from one xorshift64* generator seeded with 7. The same scene and options produce the same pixels and the same file bytes.
-
-### PNG and PPM output
-
-The program writes PNG without an external crate: one image data chunk with stored deflate blocks and correct CRC-32 and Adler-32 checksums. It also writes a `P3` PPM. The command line picks the format.
-
-### Command line and progress
-
-Options set the width, height, sample count, output path and format. The defaults are 400 by 200, 16 samples and `render.png`. A progress line on standard error reports each finished row.
-
-The [rendering page](/docs/rendering.md) states the exact scattering and sampling rules.
-
-## Tech stack
-
-| Layer | Technology | Role |
+| Run | Code | The run's README |
 |---|---|---|
-| Language | Rust, 2021 edition | Compiles to one binary with no external crates |
-| Package | `toy-raytracer` 0.1.0 | Names the binary and its version |
-| Rendering | Ray tracing in `src/` | Traces camera rays through the scene and shades each hit |
-| Output | Hand-written PNG writer and PPM writer | Turns the pixel buffer into an image file |
-| Randomness | xorshift64* in `src/rng.rs` | Supplies every jitter and material draw from one seed |
-| Tests | `cargo test` | Runs unit tests and command-line integration tests |
+| baseline | [baseline/main](https://github.com/aaronpiipponen/toy-raytracer/tree/baseline/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/baseline/main/README.md) |
+| run001 | [run001/main](https://github.com/aaronpiipponen/toy-raytracer/tree/run001/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run001/main/README.md) |
+| run002 | [run002/main](https://github.com/aaronpiipponen/toy-raytracer/tree/run002/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run002/main/README.md) |
+| run003 | [run003/main](https://github.com/aaronpiipponen/toy-raytracer/tree/run003/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run003/main/README.md) |
+| run004 | [run004/main](https://github.com/aaronpiipponen/toy-raytracer/tree/run004/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run004/main/README.md) |
+| run005 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/run005/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/run005/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run005/parallel/main/README.md) |
+| run006 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/run006/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/run006/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run006/parallel/main/README.md) |
+| run007 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/run007/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/run007/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run007/parallel/main/README.md) |
+| run008 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/run008/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/run008/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run008/parallel/main/README.md) |
+| run009 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/run009/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/run009/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run009/parallel/main/README.md) |
 
-## Architecture
+`main` holds the latest run's code, this README and `README-RUN.md`. The baseline is recorded as
+`baseline/main`, listed first in the runs table, and never becomes `main`.
 
-`src/main.rs` owns the command line, the fixed scene, the render loop and the choice of writer. Each other module owns one concept: vectors, rays, the camera, bounding boxes, the scene list, materials, shapes, the PNG format or randomness. Rendering is single-threaded, and one seeded generator drives every random draw, so the image depends on the fixed scene and the options.
+- **baseline** is one plain session with no workflow plugin that works through the whole job from
+  `toy/baseline/plans.md`.
+- **run001** tested the connections with two plain chat sessions instead of real orchestrators:
+  linking them to the coordinator, holding both at an overlap and settling it in a channel between
+  them.
+- **run002** ran three real plan orchestrators and the coordinator. One pair of plans was held and
+  settled on one shared design, and three releases merged into `main`.
+- **run003** was the full test: three plan orchestrators, three releases and a hotfix release that
+  wrote the program's documentation and README. The orchestrators ran in autonomous mode, which
+  means they decided inside their plan's scope without waiting for a person, and a driving agent
+  answered their questions. The coordinator settled three held pairs, and a lock on a shared
+  resource was tested by hand.
+- **run004** repeated the full test with `toy/drive.py` starting the sessions, so a person only
+  answered their questions. It found four defects in the workflow, which the report on the runs in
+  [my-workflow](https://github.com/aaronpiipponen/my-workflow) describes. It ended with three
+  releases merged and a documentation hotfix.
+- **run005** was the first pair: a serial and a parallel half started together, with only the run
+  command answering the sessions. It stalled after 19 minutes, when a held plan used up its replies
+  while it waited for its partner, so no release ran.
+- **run006** was the second pair and completed both halves with the same seed. Each half merged
+  three releases and a documentation hotfix, and the parallel half finished 43 minutes sooner.
 
-### Repository layout
+The work in every run used DeepSeek V4.1 Flash on its `low` variant. The coordinator of run004
+started on `max` and was switched to `low`.
 
-- [`src/`](/src): the renderer modules, from vectors and rays to materials and the PNG writer.
-- [`tests/`](/tests): the command-line tests that run the binary.
-- [`docs/`](/docs): the requirements and the rendering, command-line and architecture pages.
-- [`docs/assets/`](/docs/assets): the logo and a rendered scene image.
+### Branches
 
-## Data and limits
+```text
+main              the latest run's code, this README and README-RUN.md
+baseline/main     the baseline
+run001/*          the first run, branch by branch
+run002/*          the second run, branch by branch
+run003/*          the third run, branch by branch
+run004/*          the fourth run, branch by branch
+run<n>/serial/*   a pair's serial half, branch by branch (run005 and run006)
+run<n>/parallel/* a pair's parallel half, branch by branch (run005 and run006)
+seed/*            the starting state every run begins from
+```
 
-The program reads its command-line arguments and the fixed scene in `src/main.rs`. It writes one image file and no other data. It uses no network, no configuration file and no external crate.
+Each half of a pair holds its `main`, `plan-a`, `plan-b`, `plan-c` and `workflow` branches. The
+`workflow` branch is that half's workspace root: the three plans, their scoping, the coordinator's
+state and the shared designs. The transcripts of the top-level sessions, the coordinator's included,
+are on `main` with the project, and each plan worktree's transcripts are on that plan's branch. The
+first four runs hold their branches directly under the run number. The baseline holds `main` with
+its project and transcripts. The `seed/*` branches hold the same branches for the start: the project
+before any plan ran, and the workspace with the three plans scoped and each plan's first phase
+detailed and audited.
 
-The scene is fixed in source, so a different scene needs a code change. A ray path stops after 50 scatters and returns black. The PNG writer stores uncompressed data, so its files are larger than compressed PNG files. Rendering runs on one thread.
+### How a run works
+
+1. One pair of workspaces is created. Each half is a fresh workspace cloned from `seed/workflow`,
+   and a bare repository built from `seed/main`, `seed/plan-a`, `seed/plan-b` and `seed/plan-c`,
+   each with its own worktree.
+2. The run command starts both halves in two threads so their sessions start in the same minute.
+   The serial half starts one plan orchestrator at a time with no coordinator. The parallel half
+   starts three plan orchestrators with `/plan`, each in its plan's worktree in autonomous mode, and
+   links each to the coordinator. When two plans may touch the same code, the coordinator starts a
+   conflict investigator and holds both plans before the overlapping phase.
+3. Each held pair agrees on one shared design. Each plan writes its own resolution phase from it,
+   and both plans continue. A plan takes a lock when its work needs a shared resource.
+4. A half starts each plan's release in turn, in the order plan-c, plan-b, plan-a in the parallel
+   half and plan-a, plan-b, plan-c in the serial half. A release merges its branch into the half's
+   `main`, settles conflicts with the shared designs and runs the checks. Each release archives its
+   own plan.
+5. The run command starts a hotfix release in each half's `main`, which writes the program's
+   documentation and its README with a logo, and ends with the line `HOTFIX COMPLETE`.
+6. The run's branches are recorded as `run<n>/serial/*` and `run<n>/parallel/*`, and `main` is
+   rebuilt from the parallel half with this README, and the program README renamed to
+   `README-RUN.md`. A stalled pair leaves `main` as it was.
+
+`toy/run.py` drives both halves through `toy/drive.py`, its internal helper. It types everything a
+person would, answers a session from the state on disk once every session below it has stopped, and
+stops both halves when a session reaches its reply limit. The requirements, the toy harness and the report on the runs live in
+[my-workflow](https://github.com/aaronpiipponen/my-workflow).
 
 ## Run your own copy
 
-Requirements:
+```bash
+git clone --branch main https://github.com/aaronpiipponen/toy-raytracer
+cd toy-raytracer
+cargo run --release
+```
 
-- A Rust toolchain with Cargo and support for the 2021 edition.
-- The repository checked out locally, with the working directory at its root.
-- No external crates or services.
-
-1. Build the release binary:
-
-   ```bash
-   cargo build --release
-   ```
-
-   The binary is written to `target/release/toy-raytracer`.
-
-2. Render the default image:
-
-   ```bash
-   ./target/release/toy-raytracer
-   ```
-
-   The command writes `render.png` at 400 by 200, and the progress line ends at `200/200`.
-
-3. Render a smaller image with fewer samples:
-
-   ```bash
-   ./target/release/toy-raytracer --width 80 --height 40 --samples 4 --output small.png
-   ```
-
-   The command writes `small.png` at 80 by 40.
-
-4. Run the tests:
-
-   ```bash
-   cargo test
-   ```
-
-   Every unit test and command-line test passes.
-
-The [command-line page](/docs/command-line.md) lists every option, and the [architecture page](/docs/architecture.md) maps the modules.
+The default run writes `render.png` beside the program. The command-line options and their defaults
+are in [README-RUN.md](README-RUN.md).
