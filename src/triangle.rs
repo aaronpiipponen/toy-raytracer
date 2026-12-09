@@ -12,6 +12,7 @@ pub struct Triangle {
 }
 
 impl Triangle {
+    /// Build a triangle from three vertices.
     pub fn new(v0: Vec3, v1: Vec3, v2: Vec3) -> Self {
         Triangle { v0, v1, v2 }
     }
