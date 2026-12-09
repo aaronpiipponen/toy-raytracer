@@ -2,14 +2,16 @@
 
 ## Next action
 
-Wait for the A2 implementer, then spawn a fresh advancer with `REVIEW AND ADVANCE`. If the plan is
-then complete, run the closing survey (`SV`) via the `cleanup` skill.
+Wait for the A2 advancer. Implementation work is then complete: load the `cleanup` skill and run the
+closing survey (`SV`), which is the only remaining plan stage before the user-owned release.
 
 ## Current state
 
-Autonomous mode is on; the session is linked to the coordinator. A1 and A3 are done at `96c6b55`.
-The face-side settlement is in `PLANS/shared/plan-a-plan-b.md` (D2). A2 passed the orchestrator
-acceptance check and its implementer is running. `docs-pass.md` holds one item for the release.
+Autonomous mode is on; the session is linked to the coordinator. A1 and A3 are done at `96c6b55`;
+A2 is implemented and tested at `8e80e69` (receipt: 3 added/0 deleted, all gates green, glass sphere
+confirmed in the rendered image) and a fresh advancer is reviewing and advancing it. The face-side
+settlement is in `PLANS/shared/plan-a-plan-b.md` (D2). `docs-pass.md` holds one item for the
+release.
 
 ## Learned rules
 
