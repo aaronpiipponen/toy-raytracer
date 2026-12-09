@@ -69,8 +69,8 @@ impl Dielectric {
 
 impl Material for Dielectric {
     fn scatter(&self, ray_in: &Ray, hit: &HitRecord, rng: &mut Rng) -> Option<(Colour, Ray)> {
-        let entering = ray_in.direction.dot(hit.normal) < 0.0;
-        let normal = if entering { hit.normal } else { -hit.normal };
+        let entering = hit.front_face;
+        let normal = hit.normal;
         let eta_ratio = if entering {
             1.0 / self.refractive_index
         } else {
@@ -126,17 +126,27 @@ mod tests {
     use super::*;
     use std::rc::Rc;
 
+    /// A hit at the given point whose outward normal faces the incoming ray.
+    fn hit_at(
+        ray_in: &Ray,
+        point: Vec3,
+        outward_normal: Vec3,
+        material: Rc<dyn Material>,
+    ) -> HitRecord {
+        HitRecord::new(ray_in, 1.0, point, outward_normal, 0.0, 0.0, material)
+    }
+
     #[test]
     fn a_diffuse_material_keeps_its_albedo_and_scatters_away_from_the_surface() {
         let albedo = Colour::new(0.7, 0.3, 0.3);
         let material = Lambertian::new(albedo);
-        let hit = HitRecord {
-            t: 0.0,
-            point: Vec3::new(0.0, 0.0, -1.0),
-            normal: Vec3::new(0.0, 0.0, 1.0),
-            material: Rc::new(Lambertian::new(albedo)),
-        };
         let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
+        let hit = hit_at(
+            &ray_in,
+            Vec3::new(0.0, 0.0, -1.0),
+            Vec3::new(0.0, 0.0, 1.0),
+            Rc::new(Lambertian::new(albedo)),
+        );
         let mut rng = Rng::new(7);
         for _ in 0..3 {
             let (attenuation, scattered) = material
@@ -151,13 +161,13 @@ mod tests {
     fn a_metal_with_no_fuzz_reflects_about_the_normal() {
         let albedo = Colour::new(0.8, 0.8, 0.8);
         let material = Metal::new(albedo, 0.0);
-        let hit = HitRecord {
-            t: 0.0,
-            point: Vec3::new(0.0, 0.0, -1.0),
-            normal: Vec3::new(0.0, 0.0, 1.0),
-            material: Rc::new(Metal::new(albedo, 0.0)),
-        };
         let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
+        let hit = hit_at(
+            &ray_in,
+            Vec3::new(0.0, 0.0, -1.0),
+            Vec3::new(0.0, 0.0, 1.0),
+            Rc::new(Metal::new(albedo, 0.0)),
+        );
         let mut rng = Rng::new(7);
         let (attenuation, scattered) = material
             .scatter(&ray_in, &hit, &mut rng)
@@ -171,13 +181,13 @@ mod tests {
     #[test]
     fn glass_refracts_an_entering_ray_toward_the_normal() {
         let material = Dielectric::new(1.5);
-        let hit = HitRecord {
-            t: 0.0,
-            point: Vec3::new(0.0, 0.0, -1.0),
-            normal: Vec3::new(0.0, 0.0, 1.0),
-            material: Rc::new(Dielectric::new(1.5)),
-        };
         let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.5, 0.0, -1.0));
+        let hit = hit_at(
+            &ray_in,
+            Vec3::new(0.0, 0.0, -1.0),
+            Vec3::new(0.0, 0.0, 1.0),
+            Rc::new(Dielectric::new(1.5)),
+        );
         let mut rng = Rng::new(7);
         let (attenuation, scattered) = material
             .scatter(&ray_in, &hit, &mut rng)
@@ -191,13 +201,15 @@ mod tests {
     #[test]
     fn glass_reflects_a_leaving_ray_past_the_critical_angle() {
         let material = Dielectric::new(1.5);
-        let hit = HitRecord {
-            t: 0.0,
-            point: Vec3::new(0.0, 0.0, -1.0),
-            normal: Vec3::new(0.0, 0.0, 1.0),
-            material: Rc::new(Dielectric::new(1.5)),
-        };
         let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 0.0, 1.0));
+        let hit = hit_at(
+            &ray_in,
+            Vec3::new(0.0, 0.0, -1.0),
+            Vec3::new(0.0, 0.0, 1.0),
+            Rc::new(Dielectric::new(1.5)),
+        );
+        assert!(!hit.front_face, "the ray leaves the glass");
+        assert_eq!(hit.normal, Vec3::new(0.0, 0.0, -1.0));
         let mut rng = Rng::new(7);
         let (attenuation, scattered) = material
             .scatter(&ray_in, &hit, &mut rng)
@@ -211,13 +223,14 @@ mod tests {
     #[test]
     fn glass_reflects_a_grazing_entering_ray_by_schlick() {
         let material = Dielectric::new(1.5);
-        let hit = HitRecord {
-            t: 0.0,
-            point: Vec3::new(0.0, 0.0, -1.0),
-            normal: Vec3::new(0.0, 0.0, 1.0),
-            material: Rc::new(Dielectric::new(1.5)),
-        };
         let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 0.0, -0.001));
+        let hit = hit_at(
+            &ray_in,
+            Vec3::new(0.0, 0.0, -1.0),
+            Vec3::new(0.0, 0.0, 1.0),
+            Rc::new(Dielectric::new(1.5)),
+        );
+        assert!(hit.front_face, "the ray enters the glass");
         let mut rng = Rng::new(7);
         let (attenuation, scattered) = material
             .scatter(&ray_in, &hit, &mut rng)
@@ -227,17 +240,20 @@ mod tests {
     }
 
     #[test]
-    fn a_metal_reflection_into_the_surface_is_absorbed() {
+    fn a_fuzzy_metal_reflection_into_the_surface_is_absorbed() {
         let albedo = Colour::new(0.8, 0.8, 0.8);
-        let material = Metal::new(albedo, 0.0);
-        let hit = HitRecord {
-            t: 0.0,
-            point: Vec3::new(0.0, 0.0, -1.0),
-            normal: Vec3::new(0.0, 0.0, -1.0),
-            material: Rc::new(Metal::new(albedo, 0.0)),
-        };
-        let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
+        let material = Metal::new(albedo, 1.0);
+        let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 0.0, -0.01));
+        let hit = hit_at(
+            &ray_in,
+            Vec3::new(0.0, 0.0, -1.0),
+            Vec3::new(0.0, 0.0, 1.0),
+            Rc::new(Metal::new(albedo, 1.0)),
+        );
         let mut rng = Rng::new(7);
-        assert!(material.scatter(&ray_in, &hit, &mut rng).is_none());
+        let absorbed = (0..100)
+            .map(|_| material.scatter(&ray_in, &hit, &mut rng))
+            .any(|scattered| scattered.is_none());
+        assert!(absorbed, "a blur that points into the surface is absorbed");
     }
 }
