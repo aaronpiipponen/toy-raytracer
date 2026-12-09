@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|---|---|
 | A1 | Diffuse and metal materials | done | standard | - | phases/done/A1-diffuse-and-metal-materials.md | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
 | A2 | Glass | done | standard | A1 | phases/done/A2-glass.md | a glass sphere refracts | gates green, rendered image shows a glass sphere |
-| A3 | Samples per pixel | active | standard | A1 | phases/A3-samples-per-pixel.md | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
+| A3 | Samples per pixel | active | standard | A1, A2 | phases/A3-samples-per-pixel.md | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
 | SV | Closing survey | ready | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
 | REL | Release | ready | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
 

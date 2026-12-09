@@ -2,16 +2,14 @@
 
 ## Next action
 
-Wait for the A2 `REVIEW AND ADVANCE` advancer result, then run the acceptance check on A3's detail
-and start A3's implementer.
+Wait for the A3 `REVIEW AND ADVANCE` advancer result. If A3 closes, the implementation part of the
+plan is done and cleanup begins: load the `cleanup` skill and start the `SV` closing survey.
 
 ## Current state
 
-A1 is `done` at `3d03316`. A2 is implemented and tested at `e132750`; a fresh advancer is reviewing
-and advancing it. A3 remains `planned`. No user test (`UT`) row exists, so cleanup is `SV` then
-`REL`. `docs-pass.md` holds one item for the release. The A2/plan-b face-side reconciliation is a
-release carry-over. A `/workflow-reload` may be worth running later because the repository map in
-`AGENT-INSTRUCTIONS/LOCAL/project.md` changed; it does not block this run.
+A1 and A2 are `done`. A3 is implemented and tested at `c55141a`; a fresh advancer is reviewing and
+advancing it. No user test (`UT`) row exists, so cleanup is `SV` then `REL`.
+`docs-pass.md` holds one item for the release.
 
 ## Learned rules
 
