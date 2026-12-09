@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title id="title">toy-raytracer</title>
+  <desc id="desc">A matte sphere, a glass sphere and a metal sphere resting on a floor slab, set beside the wordmark toy-raytracer.</desc>
+  <defs>
+    <radialGradient id="matte" cx="0.35" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#e3909f"/>
+      <stop offset="0.55" stop-color="#b8546c"/>
+      <stop offset="1" stop-color="#5f2439"/>
+    </radialGradient>
+    <radialGradient id="metal" cx="0.35" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#f4f4f9"/>
+      <stop offset="0.5" stop-color="#a3a4b8"/>
+      <stop offset="1" stop-color="#4a4c6b"/>
+    </radialGradient>
+    <radialGradient id="glass" cx="0.4" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#bfeee3" stop-opacity="0.75"/>
+      <stop offset="0.7" stop-color="#6fd3bd" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#6fd3bd" stop-opacity="0.05"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="160" rx="20" fill="#1c2330"/>
+  <ellipse cx="122" cy="124" rx="86" ry="9" fill="#2b3550"/>
+  <circle cx="122" cy="84" r="40" fill="url(#matte)"/>
+  <circle cx="64" cy="104" r="20" fill="url(#glass)" stroke="#6fd3bd" stroke-width="2.5"/>
+  <circle cx="180" cy="106" r="16" fill="url(#metal)"/>
+  <text x="236" y="94" font-size="38" font-weight="600" fill="#ececf2">toy-raytracer</text>
+</svg>

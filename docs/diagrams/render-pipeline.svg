@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" role="img"
+     aria-labelledby="t d" font-family="system-ui, sans-serif">
+  <title id="t">Render pipeline</title>
+  <desc id="d">Command line settings produce camera rays. Each sample traces the nearest scene hit through material scattering, takes the sky on a miss, and the averaged pixel color becomes PNG or PPM bytes.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a3a4b8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="720" rx="12" fill="#232434"/>
+
+  <rect x="48" y="48" width="352" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="224" y="74" text-anchor="middle" font-size="16" fill="#ececf2">Command line settings</text>
+  <text x="224" y="96" text-anchor="middle" font-size="14" fill="#a3a4b8">size, samples, output format</text>
+
+  <rect x="48" y="144" width="352" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="224" y="170" text-anchor="middle" font-size="16" fill="#ececf2">Camera ray per sample</text>
+  <text x="224" y="192" text-anchor="middle" font-size="14" fill="#a3a4b8">jittered inside the pixel</text>
+
+  <rect x="48" y="240" width="352" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="224" y="266" text-anchor="middle" font-size="16" fill="#ececf2">Scene nearest hit</text>
+  <text x="224" y="288" text-anchor="middle" font-size="14" fill="#a3a4b8">bounding-box culling</text>
+
+  <rect x="48" y="336" width="352" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="224" y="362" text-anchor="middle" font-size="16" fill="#ececf2">Material scatter</text>
+  <text x="224" y="384" text-anchor="middle" font-size="14" fill="#a3a4b8">attenuation, up to 50 bounces</text>
+
+  <rect x="48" y="432" width="352" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="224" y="458" text-anchor="middle" font-size="16" fill="#ececf2">Average samples per pixel</text>
+  <text x="224" y="480" text-anchor="middle" font-size="14" fill="#a3a4b8">one color per pixel</text>
+
+  <rect x="48" y="528" width="352" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="224" y="554" text-anchor="middle" font-size="16" fill="#ececf2">Gamma and 8-bit conversion</text>
+  <text x="224" y="576" text-anchor="middle" font-size="14" fill="#a3a4b8">gamma 2 correction</text>
+
+  <rect x="48" y="624" width="352" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="224" y="650" text-anchor="middle" font-size="16" fill="#ececf2">PNG or PPM writer</text>
+  <text x="224" y="672" text-anchor="middle" font-size="14" fill="#a3a4b8">stored deflate or P3 text</text>
+
+  <rect x="608" y="240" width="304" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="760" y="266" text-anchor="middle" font-size="16" fill="#ececf2">Sky on a miss</text>
+  <text x="760" y="288" text-anchor="middle" font-size="14" fill="#a3a4b8">gradient by ray direction</text>
+
+  <path d="M224 112 L224 144" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M224 208 L224 240" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M224 304 L224 336" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M224 400 L224 432" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M224 496 L224 528" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M224 592 L224 624" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M400 272 L608 272" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M760 304 L760 416 L360 416 L360 432" fill="none" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <text x="236" y="132" font-size="14" fill="#a3a4b8">settings</text>
+  <text x="236" y="232" font-size="14" fill="#a3a4b8">one ray per sample</text>
+  <text x="236" y="328" font-size="14" fill="#a3a4b8">hit</text>
+  <text x="236" y="424" font-size="14" fill="#a3a4b8">sample color</text>
+  <text x="488" y="264" font-size="14" fill="#a3a4b8">miss</text>
+  <text x="480" y="408" font-size="14" fill="#a3a4b8">sky color</text>
+</svg>
