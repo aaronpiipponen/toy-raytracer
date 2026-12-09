@@ -2,17 +2,17 @@
 
 ## Next action
 
-A fresh `phase-advancer` is reviewing C1 in `REVIEW AND ADVANCE` mode. After it returns, read its
-next-phase handoff and run the orchestrator acceptance check on the next phase before its
-implementer.
+Run the phase-implementer for C3 (`phase_subagent`). After it returns, check its verification
+receipt, then start a fresh `phase-advancer` in `REVIEW AND ADVANCE` mode.
 
 ## Current state
 
-C1 (PNG writer and command line) is implemented and committed at `72632ae` (base `e180476`). Its
-verification receipt reports the fast gate green, the rendered-image gate passing, 3/0 test budget,
-and one reviewer pass with no finding; user-specific test not required. The advancer is now
-reviewing, compressing C1 into `phases/done/` and flipping the status row. Then C3 (progress line,
-minimal) follows. `docs-pass.md` holds one release deferral; `autonomous-decisions.md` records the
-format-precedence decision.
+C1 is done and compressed to `phases/done/C1-png-writer-and-command-line.md`. C3 (progress line) is
+detailed in `phases/C3-progress-line.md` at gate level `standard` (raised from minimal by the
+advancer because it adds runtime output) and passed the orchestrator acceptance check against
+requirement 13 and REPO-RULES §0/§0b/§3a. It takes a baseline `/tmp/opencode/progress-base.png`
+at its base revision before editing, then proves stdout empty, progress on stderr, and `cmp`-equal
+image bytes. No code for C3 is implemented yet. `docs-pass.md` holds one release deferral;
+`autonomous-decisions.md` records the format-precedence decision.
 
 ## Learned rules
