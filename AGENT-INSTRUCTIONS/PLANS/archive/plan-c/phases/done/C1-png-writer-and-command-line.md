@@ -17,17 +17,15 @@
 - `run` renders once, builds the image bytes in memory, and writes them once with `fs::write` to the
   output path. An unwritable path prints `error: ...` on standard error and exits with status 1.
   Standard output carries no image bytes.
-- `render(width, height, samples)` averages `samples` identical rays per pixel with no jitter, so the
-  same options give the same bytes.
-- `to_byte(channel: f64) -> u8` is `pub(crate)` and clamps to 0..=1 before scaling to 0..=255.
-- `src/png.rs` exposes
-  `pub fn write_png(out: &mut impl Write, width: usize, height: usize, pixels: &[Colour]) -> io::Result<()>`.
-  It writes an 8-bit RGB, non-interlaced PNG: the signature, one `IHDR`, one `IDAT` holding a zlib
-  stream of stored deflate blocks of at most 65535 bytes plus the Adler-32 trailer, and `IEND`.
-  Chunk CRC-32, block framing and Adler-32 are private functions in the module. No dependency, no
-  build script and no real compression.
-- `write_ppm` keeps its exact signature in `src/main.rs` and is reached only through `--format ppm`
-  or a `.ppm` output path.
+- `render` averages `samples` identical rays per pixel with no jitter, so the same options give the
+  same bytes.
+- `to_byte` is crate-visible and clamps to 0..=1 before scaling to 0..=255.
+- `src/png.rs` exposes the PNG writer. It writes an 8-bit RGB, non-interlaced PNG: the signature,
+  one `IHDR`, one `IDAT` holding a zlib stream of stored deflate blocks of at most 65535 bytes plus
+  the Adler-32 trailer, and `IEND`. Chunk CRC-32, block framing and Adler-32 are private functions in
+  the module. No dependency, no build script and no real compression.
+- `write_ppm` stays in `src/main.rs` and is reached only through `--format ppm` or a `.ppm` output
+  path.
 - `Cargo.toml` keeps no dependency, rendering stays single-threaded with no `unsafe`, and the change
   adds no randomness.
 - `tests/cli.rs` covers the three public behaviours through the built binary: a PNG whose pixels

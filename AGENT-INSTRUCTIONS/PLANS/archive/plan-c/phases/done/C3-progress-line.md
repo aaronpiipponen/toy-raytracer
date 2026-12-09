@@ -4,10 +4,8 @@
 **Depends on:** C1 (the render loop and resolved settings it leaves).
 
 **Frozen contract:**
-- `render` takes a progress writer and returns a fallible result:
-  `fn render(width: usize, height: usize, samples: usize, progress: &mut impl Write) -> io::Result<Vec<Colour>>`.
-  It still averages `samples` rays per pixel with no jitter, and the pixels are unchanged for the
-  same options.
+- `render` takes a progress writer and returns a fallible result. It still averages `samples` rays
+  per pixel with no jitter, and the pixels are unchanged for the same options.
 - After each completed row, `render` writes `\rrendering: <done>/<height> rows` to `progress` and
   flushes it. After the last row it writes a final newline. A failed write or flush propagates
   through the returned `io::Result`.
