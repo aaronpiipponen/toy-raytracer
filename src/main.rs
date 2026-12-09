@@ -2,11 +2,15 @@
 
 mod camera;
 mod hittable;
+// The fixed scene places no plane; the shape's tests cover it.
+#[allow(dead_code)]
+mod plane;
 mod ray;
-// Seeded randomness for the scattering and sampling the plans add.
+// Seeded randomness for scattering and sampling.
 #[allow(dead_code)]
 mod rng;
 mod sphere;
+mod triangle;
 mod vec3;
 
 use std::io::{self, Write};
@@ -15,6 +19,7 @@ use camera::Camera;
 use hittable::{Hittable, HittableList};
 use ray::Ray;
 use sphere::Sphere;
+use triangle::Triangle;
 use vec3::{Colour, Vec3};
 
 const WIDTH: usize = 200;
@@ -33,6 +38,11 @@ fn scene() -> HittableList {
     let mut world = HittableList::default();
     world.add(Box::new(Sphere::new(Vec3::new(0.0, 0.0, -1.0), 0.5)));
     world.add(Box::new(Sphere::new(Vec3::new(0.0, -100.5, -1.0), 100.0)));
+    world.add(Box::new(Triangle::new(
+        Vec3::new(-1.2, 1.2, -2.0),
+        Vec3::new(1.2, 1.2, -2.0),
+        Vec3::new(0.0, 2.0, -2.0),
+    )));
     world
 }
 
@@ -94,5 +104,14 @@ mod tests {
     fn the_top_row_is_sky() {
         let pixels = render(WIDTH, HEIGHT);
         assert!(pixels[0].z > pixels[0].x, "the sky is bluer than it is red");
+    }
+
+    #[test]
+    fn the_triangle_is_rendered_above_the_sphere() {
+        let pixels = render(WIDTH, HEIGHT);
+        let triangle = pixels[10 * WIDTH + 100];
+        assert!((triangle.x - 0.5).abs() < 1e-9);
+        assert!((triangle.y - 0.5).abs() < 1e-9);
+        assert!((triangle.z - 1.0).abs() < 1e-9);
     }
 }
