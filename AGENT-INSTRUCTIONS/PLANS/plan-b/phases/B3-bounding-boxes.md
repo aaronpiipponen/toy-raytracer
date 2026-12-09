@@ -77,7 +77,7 @@
 
    `f64::max` and `f64::min` return the non-NaN operand, so a zero direction component whose origin sits on a slab boundary leaves that axis non-rejecting. A zero direction component whose origin is outside the slab produces matching infinite near and far values, which rejects the box.
 
-2. `src/hittable.rs` - add `use crate::aabb::Aabb;` after the `Ray` import, and extend the trait:
+2. `src/hittable.rs` - add `use crate::aabb::Aabb;` as the first import, before `use crate::ray::Ray;`, so rustfmt's import ordering holds, and extend the trait:
 
    ```rust
    pub trait Hittable {
@@ -115,7 +115,7 @@
 
    The list reports `None` because a scene list is a collection, not a scene object; a nested list is always tested. Passing `limit` keeps the existing pruning by the nearest hit.
 
-3. `src/sphere.rs` - add `use crate::aabb::Aabb;` and, inside `impl Hittable for Sphere` after `hit`:
+3. `src/sphere.rs` - add `use crate::aabb::Aabb;` as the first import, before `use crate::hittable::{HitRecord, Hittable};`, and, inside `impl Hittable for Sphere` after `hit`:
 
    ```rust
    fn bounding_box(&self) -> Option<Aabb> {
@@ -124,7 +124,7 @@
    }
    ```
 
-4. `src/triangle.rs` - add `use crate::aabb::Aabb;` and, inside `impl Hittable for Triangle` after `hit`:
+4. `src/triangle.rs` - add `use crate::aabb::Aabb;` as the first import, before `use crate::hittable::{HitRecord, Hittable};`, and, inside `impl Hittable for Triangle` after `hit`:
 
    ```rust
    fn bounding_box(&self) -> Option<Aabb> {
@@ -142,7 +142,7 @@
    }
    ```
 
-5. `src/plane.rs` - add `use crate::aabb::Aabb;` and, inside `impl Hittable for Plane` after `hit`:
+5. `src/plane.rs` - add `use crate::aabb::Aabb;` as the first import, before `use crate::hittable::{HitRecord, Hittable};`, and, inside `impl Hittable for Plane` after `hit`:
 
    ```rust
    fn bounding_box(&self) -> Option<Aabb> {
