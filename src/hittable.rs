@@ -1,5 +1,6 @@
 //! Anything a ray can hit, and the record of where it hit.
 
+use crate::aabb::Aabb;
 use crate::ray::Ray;
 use crate::vec3::Vec3;
 
@@ -43,6 +44,9 @@ impl HitRecord {
 pub trait Hittable {
     /// The nearest hit with `t` in `t_min..t_max`, if any.
     fn hit(&self, ray: &Ray, t_min: f64, t_max: f64) -> Option<HitRecord>;
+
+    /// The box around the object, or `None` when it has no finite box.
+    fn bounding_box(&self) -> Option<Aabb>;
 }
 
 /// A scene: every object, hit in order of distance.
@@ -62,10 +66,20 @@ impl Hittable for HittableList {
         let mut nearest: Option<HitRecord> = None;
         for object in &self.objects {
             let limit = nearest.map_or(t_max, |hit| hit.t);
+            if let Some(bounding_box) = object.bounding_box() {
+                if !bounding_box.hit(ray, t_min, limit) {
+                    continue;
+                }
+            }
             if let Some(hit) = object.hit(ray, t_min, limit) {
                 nearest = Some(hit);
             }
         }
         nearest
+    }
+
+    /// A scene is tested as a whole, so it has no bounding box.
+    fn bounding_box(&self) -> Option<Aabb> {
+        None
     }
 }

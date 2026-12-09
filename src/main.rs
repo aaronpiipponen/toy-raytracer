@@ -1,8 +1,9 @@
 //! Render a fixed scene and write it to standard output as a PPM image.
 
+mod aabb;
 mod camera;
 mod hittable;
-// The fixed scene places no plane; the shape's tests cover it.
+// The fixed scene contains no plane.
 #[allow(dead_code)]
 mod plane;
 mod ray;
