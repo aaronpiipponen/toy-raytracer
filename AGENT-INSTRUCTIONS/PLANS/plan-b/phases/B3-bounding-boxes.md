@@ -28,23 +28,26 @@
 
 **Build plan:**
 1. Before any edit, at the B2 head, save the comparison image for the acceptance test: `cargo run --release > /tmp/opencode/render-before.ppm`.
-2. `src/aabb.rs` (create) - module doc `//! Axis-aligned bounding boxes.`; `#[derive(Clone, Copy, Debug)] pub struct Aabb { pub min: Vec3, pub max: Vec3 }`; `impl Aabb { pub fn new(min: Vec3, max: Vec3) -> Self { Aabb { min, max } } }`.
+2. `src/aabb.rs` (create) - module doc `//! Axis-aligned bounding boxes.` and the imports `use crate::ray::Ray;` and `use crate::vec3::Vec3;`; `#[derive(Clone, Copy, Debug)] pub struct Aabb { pub min: Vec3, pub max: Vec3 }`; `impl Aabb { pub fn new(min: Vec3, max: Vec3) -> Self { Aabb { min, max } } }`.
 3. `src/aabb.rs`, `impl Aabb`, add `pub fn hit(&self, ray: &Ray, t_min: f64, t_max: f64) -> bool` - the slab test over the three axes:
    - `let mut t_near = t_min; let mut t_far = t_max;`
    - iterate `[(ray.origin.x, ray.direction.x, self.min.x, self.max.x), (ray.origin.y, ray.direction.y, self.min.y, self.max.y), (ray.origin.z, ray.direction.z, self.min.z, self.max.z)]`;
-   - per axis: `let inverse = 1.0 / direction;` then `let mut t0 = (min - origin) * inverse; let mut t1 = (max - origin) * inverse;` then `if inverse < 0.0 { std::mem::swap(&mut t0, &mut t1); }` then `t_near = t_near.max(t0); t_far = t_far.min(t1);` and `if t_near >= t_far { return false; }`;
+   - per axis: `let inverse = 1.0 / direction;` then `let mut t0 = (min - origin) * inverse; let mut t1 = (max - origin) * inverse;` then `if inverse < 0.0 { std::mem::swap(&mut t0, &mut t1); }` then `t_near = t_near.max(t0); t_far = t_far.min(t1);` and `if t_near > t_far { return false; }`;
    - after the three axes, `true`.
-   Document on the method that `direction` may have zero components, `1.0 / 0.0` is infinite, and `f64::max`/`min` return the other operand for a `NaN` bound, so an origin exactly on a face with a zero direction on that axis stays inside the slab and the test never rejects a ray that can hit.
+   Document on the method that `direction` may have zero components, `1.0 / 0.0` is infinite, and `f64::max`/`min` return the other operand for a `NaN` bound, so an origin exactly on a face with a zero direction on that axis stays inside the slab and the test never rejects a ray that can hit. The rejection comparison is strict `>` so a box with zero extent on an axis, such as a triangle whose three vertices share one plane coordinate, still accepts a ray that reaches it: on that axis `t0 == t1`, and `>=` would reject every ray. An empty input interval still returns `false` because `t_near` cannot drop below `t_min` and `t_far` cannot rise above `t_max`; do not add a separate check for it.
 4. `src/hittable.rs` - add `use crate::aabb::Aabb;` beside the existing imports and add to the trait `/// The box around the object, or `None` when it has no finite box.` followed by `fn bounding_box(&self) -> Option<Aabb>;` (no default body, so each implementation decides).
 5. `src/hittable.rs`, `impl Hittable for HittableList` - keep `hit`'s nearest-hit logic and insert the box gate before the object call:
    - `if let Some(bounding_box) = object.bounding_box() { if !bounding_box.hit(ray, t_min, limit) { continue; } }`
    - then the existing `if let Some(hit) = object.hit(ray, t_min, limit) { nearest = Some(hit); }`.
    Add `fn bounding_box(&self) -> Option<Aabb> { None }` with the doc comment `/// A scene is tested as a whole, so it has no bounding box.`; the list's own box has no caller and is not computed.
 6. `src/sphere.rs` - add `use crate::aabb::Aabb;` and in `impl Hittable for Sphere` add `fn bounding_box(&self) -> Option<Aabb>` returning `Some(Aabb::new(self.center - Vec3::new(self.radius, self.radius, self.radius), self.center + Vec3::new(self.radius, self.radius, self.radius)))`.
-7. `src/triangle.rs` - add `use crate::aabb::Aabb;` and in `impl Hittable for Triangle` add `fn bounding_box(&self) -> Option<Aabb>` whose `min` and `max` are the component-wise extremes of `self.a`, `self.b` and `self.c`, built with `self.a.x.min(self.b.x).min(self.c.x)` and the same form for `y` and `z`; return `Some(Aabb::new(min, max))`.
+7. `src/triangle.rs` - add `use crate::aabb::Aabb;` and in `impl Hittable for Triangle` add `fn bounding_box(&self) -> Option<Aabb>`:
+   - `let min = Vec3::new(self.a.x.min(self.b.x).min(self.c.x), self.a.y.min(self.b.y).min(self.c.y), self.a.z.min(self.b.z).min(self.c.z));`
+   - `let max = Vec3::new(self.a.x.max(self.b.x).max(self.c.x), self.a.y.max(self.b.y).max(self.c.y), self.a.z.max(self.b.z).max(self.c.z));`
+   - `Some(Aabb::new(min, max))`.
 8. `src/plane.rs` - add `use crate::aabb::Aabb;` and in `impl Hittable for Plane` add `fn bounding_box(&self) -> Option<Aabb> { None }`; an infinite plane is always tested.
 9. `src/main.rs` - add `mod aabb;` as the first entry of the alphabetical module list on line 3, before `mod camera;`. Rewrite the line-5 comment to `// The fixed scene contains no plane.` (the carry-over from B2: no semicolon, no mention of tests). No `use` for `Aabb` is needed because no scene code names the type.
-10. Tests - the two functions under **Tests**.
+10. Tests - the three functions under **Tests**.
 11. Docs - none; `docs/requirements.md` item 10 already states this behavior and stays accurate. `README.md` is unchanged.
 
 **Callers / wiring to update:**
@@ -60,7 +63,7 @@
 
 **Touched files:**
 <!-- touched-files:start -->
-- `src/aabb.rs` - created: the `Aabb` type, its constructor and the slab `hit` test, plus two unit tests.
+- `src/aabb.rs` - created: the `Aabb` type, its constructor and the slab `hit` test, plus three unit tests.
 - `src/hittable.rs` - changed: imports `Aabb`, adds the required `bounding_box` method to `Hittable`, implements it for `HittableList` and gates each object call on its box.
 - `src/sphere.rs` - changed: imports `Aabb` and implements `bounding_box` around the center and radius.
 - `src/triangle.rs` - changed: imports `Aabb` and implements `bounding_box` around the three vertices.
@@ -76,11 +79,12 @@
 - Do not add a second scene dispatch or bypass the box gate by calling `objects` directly.
 - Do not add randomness (domain invariant 2), threads or `unsafe`; do not change render dimensions.
 - Do not leave a plan reference, history or phase id in a code comment; the `src/main.rs` line-5 comment rewrite is the only comment correction in scope.
-- Do not delete or weaken an existing test; do not add more than the two tests below.
+- Do not delete or weaken an existing test; do not add more than the three tests below.
 
 **Tests:**
 - New/changed/deleted: `src/aabb.rs` - `a_ray_hits_the_box`: `Aabb::new(Vec3::new(-1.0, -1.0, -1.0), Vec3::new(1.0, 1.0, 1.0))` and ray `Ray::new(Vec3::new(0.0, 0.0, 2.0), Vec3::new(0.0, 0.0, -1.0))`; assert `box_.hit(&ray, 0.001, f64::INFINITY)`.
 - New/changed/deleted: `src/aabb.rs` - `a_ray_beside_the_box_misses`: the same box; assert `!box_.hit(&Ray::new(Vec3::new(2.0, 0.0, 2.0), Vec3::new(0.0, 0.0, -1.0)), 0.001, f64::INFINITY)` (outside the x slab) and `!box_.hit(&Ray::new(Vec3::new(0.0, 0.0, 2.0), Vec3::new(0.0, 0.0, 1.0)), 0.001, f64::INFINITY)` (the box is behind the ray).
+- New/changed/deleted: `src/aabb.rs` - `a_ray_hits_a_flat_box`: `Aabb::new(Vec3::new(-1.0, -1.0, -2.0), Vec3::new(1.0, 1.0, -2.0))` (zero extent on z, like the scene's triangle) and ray `Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0))`; assert `box_.hit(&ray, 0.001, f64::INFINITY)`.
 - Deleted tests: none. The existing sphere, plane, triangle and render tests stay and must still pass; together with the byte-identical acceptance image they prove no real hit is skipped.
 - Fast gate: `cargo build`, `cargo test`, `cargo clippy -- -D warnings`, `cargo fmt --check`, `git diff --check`.
 - Conditional gates: rendered image, because the scene list and every shape's dispatch path changed. Run `cargo run --release > /tmp/opencode/render-after.ppm` (the command-line phase has not landed yet) and compare it to the saved before image.
@@ -96,11 +100,11 @@
 
 **Completion checklist (gate):**
 - [ ] Gate level requirements from `PLAN-PHASE-DETAILING.md` §3a are satisfied.
-- [ ] `Aabb::hit` tests the three slabs and returns `false` for a ray outside the box or with an empty `t` interval; `HittableList::hit` calls an object's `hit` only when its box is absent or hit.
+- [ ] `Aabb::hit` tests the three slabs and returns `false` for a ray outside the box or with an empty `t` interval; a box with zero extent on one axis still accepts a ray that reaches it; `HittableList::hit` calls an object's `hit` only when its box is absent or hit.
 - [ ] `Sphere`, `Triangle` and `HittableList` implement `bounding_box`; `Plane` returns `None`; no box union, cache or default trait body exists.
 - [ ] The rendered image is byte-identical to the B2 image; `scene()`, every `hit` body, `HitRecord`, `ray_colour`, `Camera`, `render` and the output are unchanged.
 - [ ] The `src/main.rs` line-5 comment reads `// The fixed scene contains no plane.` and no code comment names a plan or a phase.
-- [ ] Named tests pass; test budget respected (two new functions, none deleted; receipt reports functions added/deleted).
+- [ ] Named tests pass; test budget respected (three new functions, none deleted; receipt reports functions added/deleted).
 - [ ] Fast phase gate and the rendered-image conditional gate from `AGENT-INSTRUCTIONS/LOCAL/gates.md` pass.
 - [ ] `Cargo.toml` still has no dependency; no `unsafe`; rendering stays single-threaded and deterministic.
 - [ ] No `docs/` page is stale: `docs/requirements.md` item 10 already states plane and triangle bounds, and no page changes.

@@ -2,10 +2,12 @@
 
 ## Next action
 
-Spawn the B2 phase-advancer in `REVIEW AND ADVANCE` mode with the implementer receipt.
+Spawn the B3 implementer with `phase_subagent`. When B3 completes, the next row is the `SV`
+closing survey (never detailed).
 
 ## Current state
 
-B2 implemented at `3c7692e` (base `8595aac`); plan files not advanced. B3 remains planned.
+B1 and B2 are done. B3 is detailed, audited and passed the orchestrator acceptance check
+(`phases/B3-bounding-boxes.md`). The plan has no `UT` row.
 
 ## Learned rules
