@@ -1,0 +1,83 @@
+{
+  "_comment": "Single source for model assignment, in two tables. 'sessions' holds every session the tooling opens on a named model: the /plan and /release orchestrators, the shadow implementer and the coordinator. 'agents' holds the model of every stamped subagent in .opencode/agents/, which AGENT-INSTRUCTIONS/SUBAGENTS/gen_agents.py writes from the canonical bodies. Use '<provider>/<model>' and an optional variant name.",
+  "sessions": {
+    "plan": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "release": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "shadow-implementer": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "coordinator": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    }
+  },
+  "agents": {
+    "seam-scout": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "invariant-reviewer": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "phase-spec-auditor": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "phase-implementation-reviewer": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "ops-scout": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "phase-advancer": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "phase-implementer": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "document-writer": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "document-humanizer": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "comment-writer": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "report-writer": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "conflict-investigator": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "user-tester": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "user-story-writer": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    },
+    "user-report-merger": {
+      "model": "opencode-go/deepseek-v4.1-flash",
+      "variant": "low"
+    }
+  }
+}
