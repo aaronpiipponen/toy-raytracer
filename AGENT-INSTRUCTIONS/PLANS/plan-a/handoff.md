@@ -2,16 +2,16 @@
 
 ## Next action
 
-Wait for A2's `DETAIL ACTIVE` advancer result, then run the acceptance check on
-`phases/A2-glass.md` and start A2's implementer.
+Wait for the A2 `REVIEW AND ADVANCE` advancer result, then run the acceptance check on A3's detail
+and start A3's implementer.
 
 ## Current state
 
-A1 is `done` and compressed to `phases/done/A1-diffuse-and-metal-materials.md` at `3d03316`. A2 is
-being detailed against the current outward-normal `HitRecord` (no coordinator exists; the release
-reconciles with plan-b's face side, recorded in `autonomous-decisions.md`). A3 remains `planned`. No
-user test (`UT`) row exists, so cleanup is `SV` then `REL`. `docs-pass.md` holds one item for the
-release.
+A1 is `done` at `3d03316`. A2 is implemented and tested at `e132750`; a fresh advancer is reviewing
+and advancing it. A3 remains `planned`. No user test (`UT`) row exists, so cleanup is `SV` then
+`REL`. `docs-pass.md` holds one item for the release. The A2/plan-b face-side reconciliation is a
+release carry-over. A `/workflow-reload` may be worth running later because the repository map in
+`AGENT-INSTRUCTIONS/LOCAL/project.md` changed; it does not block this run.
 
 ## Learned rules
 
@@ -23,4 +23,4 @@ release.
   method needs no trait import and `clippy -D warnings` rejects it as unused.
 - With no coordinator, plan-level "settle through the coordinator" preconditions are decided by the
   orchestrator and recorded in `autonomous-decisions.md`; a waiting advancer is resumed with that
-  decision rather than left blocked.
+  decision rather than left blocked. Stale plan wording is then corrected in place.

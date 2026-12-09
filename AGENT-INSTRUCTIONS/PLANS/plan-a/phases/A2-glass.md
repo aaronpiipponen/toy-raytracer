@@ -6,7 +6,7 @@
 and Schlick's approximation for the reflection choice, with no attenuation. The entering/leaving
 test uses the outward normal already on `HitRecord` and the incoming ray's direction. Add one glass
 sphere to `scene()` in `src/main.rs` and update the repository map. No change to `HitRecord`,
-`Sphere`, the bounce loop, the output or the docs.
+`Sphere`, the bounce loop, the output or the product pages.
 **Gate level:** standard - one new material with bounded runtime behaviour and a scene entry, no
 durable state, config, security or data-access seam; targeted material tests, the fast gate and the
 rendered-image conditional gate are enough.

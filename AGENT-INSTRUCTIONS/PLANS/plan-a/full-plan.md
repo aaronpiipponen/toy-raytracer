@@ -15,7 +15,7 @@
 | Phase | Title | Status | Gate level | Depends on | Phase file | Exit state | Move-on gate |
 |---|---|---|---|---|---|---|---|
 | A1 | Diffuse and metal materials | done | standard | - | phases/done/A1-diffuse-and-metal-materials.md | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
-| A2 | Glass | planned | standard | A1 | - | a glass sphere refracts | gates green, rendered image shows a glass sphere |
+| A2 | Glass | active | standard | A1 | phases/A2-glass.md | a glass sphere refracts | gates green, rendered image shows a glass sphere |
 | A3 | Samples per pixel | planned | standard | A1 | - | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
 | SV | Closing survey | ready | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
 | REL | Release | ready | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
@@ -34,8 +34,9 @@ Commit whenever useful. Run the fast gate in `AGENT-INSTRUCTIONS/LOCAL/gates.md`
   without knowing the object.
 - All randomness uses `src/rng.rs` with a fixed seed.
 - Glass tells entering from leaving from the outward normal already on the hit record and the ray's
-  direction; it adds no face flag of its own. The shared shape with the geometry plan's face-side
-  change is settled through the coordinator before A2 is detailed.
+  direction; it adds no face flag of its own. A2 is detailed against that record as it stands today;
+  the release reconciles its entering test with the geometry plan's ray-facing normal and
+  `front_face` when both plans land.
 
 ## Starting state
 
@@ -58,8 +59,8 @@ diffuse material, the ground a diffuse material, and adds a metal sphere.
 A `Dielectric` material with a refractive index: Snell's law, total internal reflection, Schlick's
 approximation. It tells entering from leaving from the outward normal on the hit record and the
 ray's direction, and works with the normal in the glass's frame. The scene gains a glass sphere.
-The face-side shape shared with the geometry plan is settled with that plan through the coordinator
-before this phase is detailed.
+The shared face-side shape with the geometry plan is reconciled at the release; A2 uses today's
+outward normal.
 
 ### A3 - Samples per pixel
 
@@ -74,5 +75,5 @@ The plan ends with the cleanup stage: `SV` surveys the materials seam, the hit r
 ## Carry-overs
 
 - A2 reads the outward normal the hit record carries today. The geometry plan's face-side change
-  replaces that normal with one that always faces the ray; the shape both plans share is settled
-  through the coordinator before A2 is detailed, and A2 must keep working under it.
+  replaces that normal with one that always faces the ray and adds `front_face`; an outside hit keeps
+  the same result, so the release changes only A2's inside-hit test to use `front_face`.
