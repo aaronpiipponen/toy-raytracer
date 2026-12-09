@@ -15,9 +15,9 @@
 
 | Phase | Title | Status | Gate level | Depends on | Phase file | Exit state | Move-on gate |
 |---|---|---|---|---|---|---|---|
-| C1 | PNG writer and command line | active | standard | - | `phases/C1-png-writer-and-command-line.md` | the program writes a real PNG at the chosen size, path and format from the command line | fast gate green, the written PNG opens, PPM still writes |
+| C1 | PNG writer and command line | done | standard | - | `phases/done/C1-png-writer-and-command-line.md` | the program writes a real PNG at the chosen size, path and format from the command line | fast gate green, the written PNG opens, PPM still writes |
 | C2 | (merged into C1) | not applicable | - | - | - | - | - |
-| C3 | Progress line | planned | minimal | C1 | - | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
+| C3 | Progress line | active | minimal | C1 | `phases/C3-progress-line.md` | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
 | SV | Closing survey | ready | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
 | REL | Release | ready | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
 
@@ -90,7 +90,7 @@ What later phases inherit:
 
 ### C1 - PNG writer and command line
 
-**Status:** active.
+**Status:** done.
 **Depends on:** none (the first phase).
 **Scope:** the program stops writing PPM to standard output and instead resolves a small set of
 command-line options and writes the image to a file as PNG or PPM. This is the phase that makes the
@@ -107,7 +107,8 @@ output side of the product match requirements 11 and 12.
 - `src/png.rs` - new module with the writer.
 - `src/main.rs` - option parsing, the resolved settings, the render signature, `main`.
 - `README.md` - the run example.
-- `AGENT-INSTRUCTIONS/LOCAL/gates.md` - the stale rendered-image fallback line.
+- `AGENT-INSTRUCTIONS/LOCAL/gates.md` - read only; its stale fallback line is deferred to the
+  release (see `docs-pass.md`).
 - `docs/requirements.md` - only if the change contradicts a stated behaviour; otherwise leave it.
 
 **TODOs:**
@@ -121,8 +122,8 @@ output side of the product match requirements 11 and 12.
 3. Make `main` render at the chosen size with the chosen sample count and write the chosen format to
    the chosen path, reporting an unwritable path instead of panicking.
 4. Give `render` the sample count and average that many rays per pixel; no jitter.
-5. Update the README run example and the `gates.md` rendered-image command so both show the real
-   command line.
+5. Update the README run example to the real command line; leave the `gates.md` fallback sentence
+   for the release (`docs-pass.md`).
 6. Adapt the two existing render tests to the new signature and add at most three new test
    functions covering the public behaviour: the binary writes a file that is a valid PNG whose
    pixels match the PPM rendering of the same scene; a bad option or bad value prints usage and
@@ -144,7 +145,7 @@ output side of the product match requirements 11 and 12.
   `git diff --check`.
 - Rendered-image gate (this phase owns it): a small render through the real command line in both
   formats, the PNG opened and looked at, the PPM compared with the same-size render.
-- Documentation reread of the two changed lines plus `git diff --check`.
+- Documentation reread of the changed README line plus `git diff --check`.
 
 **Exit:** `cargo run` writes `render.png`; size, sample count, output path and format are honoured;
 PPM still writes through `--format ppm`; a bad option prints usage and exits non-zero.
@@ -153,7 +154,7 @@ work committed.
 
 ### C3 - Progress line
 
-**Status:** planned.
+**Status:** active.
 **Depends on:** C1 (it consumes the render loop and the resolved settings C1 leaves).
 **Scope:** while rendering, the program reports the share of rows done on standard error, updating
 one line instead of printing a new one per row.
