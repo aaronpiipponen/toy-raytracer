@@ -2,14 +2,14 @@
 
 ## Next action
 
-Wait for the A2 detail advancer, run its acceptance check, then start the A2 implementer.
+Wait for the A2 implementer, then spawn a fresh advancer with `REVIEW AND ADVANCE`. If the plan is
+then complete, run the closing survey (`SV`) via the `cleanup` skill.
 
 ## Current state
 
 Autonomous mode is on; the session is linked to the coordinator. A1 and A3 are done at `96c6b55`.
-The A2 face-side settlement is recorded in `PLANS/shared/plan-a-plan-b.md` (autonomous decision
-D2): A2 uses the outward normal on this branch, the release merge switches glass to `front_face`.
-A2 is being detailed. `docs-pass.md` holds one item for the release.
+The face-side settlement is in `PLANS/shared/plan-a-plan-b.md` (D2). A2 passed the orchestrator
+acceptance check and its implementer is running. `docs-pass.md` holds one item for the release.
 
 ## Learned rules
 
