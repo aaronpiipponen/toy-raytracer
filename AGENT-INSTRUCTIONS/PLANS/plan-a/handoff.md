@@ -2,14 +2,14 @@
 
 ## Next action
 
-Wait for the A3 `REVIEW AND ADVANCE` advancer result. If A3 closes, the implementation part of the
-plan is done and cleanup begins: load the `cleanup` skill and start the `SV` closing survey.
+Wait for the four survey scouts, dispatch the one cross-check scout, then write the dated survey
+note and present `SV` for the user's acceptance.
 
 ## Current state
 
-A1 and A2 are `done`. A3 is implemented and tested at `c55141a`; a fresh advancer is reviewing and
-advancing it. No user test (`UT`) row exists, so cleanup is `SV` then `REL`.
-`docs-pass.md` holds one item for the release.
+All implementation phases are `done`: A1 at `3d03316`, A2 at `e132750`, A3 at `c55141a`. The
+closing survey (`SV`) is running: four area scouts followed by one cross-check. No `UT` row exists.
+`REL` follows the survey. `docs-pass.md` holds one release item.
 
 ## Learned rules
 
@@ -22,3 +22,5 @@ advancing it. No user test (`UT`) row exists, so cleanup is `SV` then `REL`.
 - With no coordinator, plan-level "settle through the coordinator" preconditions are decided by the
   orchestrator and recorded in `autonomous-decisions.md`; a waiting advancer is resumed with that
   decision rather than left blocked. Stale plan wording is then corrected in place.
+- Survey evidence: a receipt's rendered-image evidence is revision-bound only if produced at the
+  tested head; a stale scratch-tree render does not count and the survey reruns it.
