@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 336" role="img"
+     aria-labelledby="t d" font-family="system-ui, sans-serif">
+  <title id="t">Render pipeline</title>
+  <desc id="d">The command line sets the image size, sample count and format. The renderer takes
+  sample rays from the camera, asks the scene for the nearest hit, scatters by the hit material,
+  and writes the averaged pixels through the image writer.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5"
+            markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a3a4b8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="336" rx="12" fill="#232434"/>
+
+  <rect x="48" y="64" width="220" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="158" y="90" text-anchor="middle" font-size="16" fill="#ececf2">Command line</text>
+  <text x="158" y="112" text-anchor="middle" font-size="14" fill="#a3a4b8">size, samples, format</text>
+
+  <rect x="316" y="64" width="220" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="426" y="90" text-anchor="middle" font-size="16" fill="#ececf2">Renderer</text>
+  <text x="426" y="112" text-anchor="middle" font-size="14" fill="#a3a4b8">pixel and bounce loops</text>
+
+  <rect x="624" y="64" width="180" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="714" y="90" text-anchor="middle" font-size="16" fill="#ececf2">Image writer</text>
+  <text x="714" y="112" text-anchor="middle" font-size="14" fill="#a3a4b8">PNG or PPM</text>
+
+  <rect x="48" y="240" width="150" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="123" y="266" text-anchor="middle" font-size="16" fill="#ececf2">Camera</text>
+  <text x="123" y="288" text-anchor="middle" font-size="14" fill="#a3a4b8">sample rays</text>
+
+  <rect x="315" y="240" width="210" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="420" y="266" text-anchor="middle" font-size="16" fill="#ececf2">Materials</text>
+  <text x="420" y="288" text-anchor="middle" font-size="14" fill="#a3a4b8">diffuse, metal, glass</text>
+
+  <rect x="573" y="240" width="190" height="64" rx="8"
+        fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="668" y="266" text-anchor="middle" font-size="16" fill="#ececf2">Scene</text>
+  <text x="668" y="288" text-anchor="middle" font-size="14" fill="#a3a4b8">nearest hit, boxes</text>
+
+  <line x1="268" y1="96" x2="316" y2="96" stroke="#a3a4b8"
+        stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="292" y="52" text-anchor="middle" font-size="14" fill="#a3a4b8">settings</text>
+
+  <line x1="536" y1="96" x2="624" y2="96" stroke="#a3a4b8"
+        stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="580" y="52" text-anchor="middle" font-size="14" fill="#a3a4b8">pixels</text>
+
+  <path d="M350 128 V200 H123 V240" fill="none" stroke="#a3a4b8"
+        stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="200" y="188" text-anchor="middle" font-size="14" fill="#a3a4b8">sample rays</text>
+
+  <line x1="420" y1="128" x2="420" y2="240" stroke="#a3a4b8"
+        stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="428" y="188" font-size="14" fill="#a3a4b8">scatter</text>
+
+  <path d="M500 128 V180 H668 V240" fill="none" stroke="#a3a4b8"
+        stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="560" y="168" font-size="14" fill="#a3a4b8">nearest hit</text>
+</svg>
