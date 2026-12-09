@@ -2,14 +2,14 @@
 
 ## Next action
 
-B2's implementer is running from `208dffe`. When it returns, verify the receipt, then start a fresh
-`phase-advancer` with `REVIEW AND ADVANCE` for B2.
+A fresh `phase-advancer` is running `REVIEW AND ADVANCE` on B2. When it returns, run the
+orchestrator acceptance check on B3's detail, then start B3's implementer.
 
 ## Current state
 
-B1 is done and compressed. B2 (planes and triangles) is active and its orchestrator acceptance check
-passed: matches requirements 8-9, 3 tests (phase maximum), no proof machinery. Autonomous decisions
-are recorded in `autonomous-decisions.md` (D1, D2).
+B1 done. B2 implemented at `0e1b51f` (`208dffe..0e1b51f`): 10 tests pass, clippy/fmt clean, triangle
+pixel `127 127 255`, sky pixel `165 201 255`, two review passes clean on the final head. The advancer
+is reviewing, compressing B2 and detailing B3. Autonomous decisions D1-D2 recorded.
 
 ## Learned rules
 
