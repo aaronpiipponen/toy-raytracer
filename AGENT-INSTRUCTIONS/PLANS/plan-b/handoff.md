@@ -2,11 +2,10 @@
 
 ## Next action
 
-Spawn the B2 implementer with `phase_subagent`.
+Spawn the B2 phase-advancer in `REVIEW AND ADVANCE` mode with the implementer receipt.
 
 ## Current state
 
-B1 is done. B2 is detailed, audited and passed the orchestrator acceptance check
-(`phases/B2-planes-and-triangles.md`). B3 remains planned.
+B2 implemented at `3c7692e` (base `8595aac`); plan files not advanced. B3 remains planned.
 
 ## Learned rules
