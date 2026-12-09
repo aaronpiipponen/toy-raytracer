@@ -9,8 +9,7 @@
 > experiment.
 >
 > **How to use this plan:** expand exactly one phase into an implementation-grade phase from
-> current code before coding. Discuss and edit phase boundaries here first. The user-test phase is
-> never detailed.
+> current code before coding. Discuss and edit phase boundaries here first. The cleanup rows are never detailed.
 
 ## Phase status
 
@@ -19,8 +18,8 @@
 | C1 | PNG writer and command line | active | standard | - | `phases/C1-png-writer-and-command-line.md` | the program writes a real PNG at the chosen size, path and format from the command line | fast gate green, the written PNG opens, PPM still writes |
 | C2 | (merged into C1) | not applicable | - | - | - | - | - |
 | C3 | Progress line | planned | minimal | C1 | - | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
-| Z1 | Closing survey and user acceptance | planned | minimal | C1 + C3 | - | the closing survey note is written and the user accepts the result | the user accepts |
-| UT | User test | ready | - | - | - | the user ran /user-test and its approved CLI problems have one remediation phase | the user approves the merged report and its remediation is done |
+| SV | Closing survey | ready | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
+| REL | Release | ready | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
 
 C2 was folded into C1 so that PPM never becomes unreachable code and the format choice exists in
 the same change that makes `render.png` the default.
@@ -187,49 +186,9 @@ one line instead of printing a new one per row.
 **Exit:** a render shows its row share on standard error while it runs.
 **Move-on gate:** fast gate green, progress observed, image unchanged, work committed.
 
-### Z1 - Closing survey and user acceptance
+## Cleanup
 
-**Status:** planned.
-**Depends on:** C1 + C3.
-**Scope:** the binding closing survey of everything this plan added or changed, then the user's
-acceptance of the result.
-**Expected gate level:** minimal.
-
-**Starting state / reason:**
-- The plan's last phase is a read-only survey of the whole plan's work, not a fix round.
-
-**Likely areas to touch:**
-- `AGENT-INSTRUCTIONS/PLANS/plan-c/benchmarks/` - the dated survey note.
-- Nothing else; findings are reported, not fixed.
-
-**TODOs:**
-1. One read-only `ops-scout` per area the plan added or changed, in parallel: the PNG writer, the
-   command line and settings, the render loop and the progress line, and the docs this plan touched.
-2. One independent read-only `ops-scout` cross-checking every finding, claim by claim, with evidence.
-3. The orchestrator writes the dated note in `benchmarks/` from those returns.
-4. Render the scene, compare it with requirements 11 to 13, and put the result to the user.
-
-**Must not:**
-- Fix anything inside this phase; findings go to the user.
-- Skip the cross-check, merge areas into one scout, or write the note from memory.
-- Change product code, docs or the plan's phase rows beyond flipping its own row.
-
-**Verification shape:**
-- The note exists with every finding backed by file:line evidence.
-- The acceptance render is produced through the real command line.
-
-**Exit:** the dated survey note is written and the user has accepted the result.
-**Move-on gate:** the user accepts the survey and the result; the plan is then ready for the
-release, which closes it.
-
-### UT - User test
-
-A couple of CLI checks of the program on this branch, run after the closing survey. The user runs
-`/user-test`, and the suite is written just before the run. The seed's
-`AGENT-INSTRUCTIONS/LOCAL/user-test.json` holds the exact `~/.cargo/bin/cargo` commands and no
-locks. The phase has no
-phase document, advancer or implementer. The report's approved non-interactive problems get one
-remediation phase. No shadow session starts.
+The plan ends with the cleanup stage: `SV` surveys the PNG writer, the command line and settings, the render loop and progress line, and the docs this plan changed; `REL` releases and archives the plan. The survey compares the result with requirements 11 to 13 and includes the rendered image. These rows are never detailed; the `cleanup` skill holds the instructions.
 
 ## Carry-overs
 
