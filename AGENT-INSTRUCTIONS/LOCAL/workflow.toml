@@ -40,7 +40,8 @@ allow = ["cat *", "ls *", "head *", "tail *", "wc *", "grep *", "sed -n *", "git
 [shell.docs]
 allow = ["cat *", "ls *", "head *", "tail *", "wc *", "grep *", "sed -n *", "git status *",
          "git log *", "git show *", "git diff *", "git grep *",
-         "AGENT-INSTRUCTIONS/TOOLS/render-svg *", "xmllint --noout *"]
+         "AGENT-INSTRUCTIONS/TOOLS/render-svg *", "xmllint --noout *",
+         "AGENT-INSTRUCTIONS/TOOLS/humanized *"]
 
 [shell.humanize]
 allow = ["cat *", "ls *", "head *", "tail *", "wc *", "grep *", "sed -n *", "git status *",
