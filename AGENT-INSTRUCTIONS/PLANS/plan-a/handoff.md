@@ -2,16 +2,14 @@
 
 ## Next action
 
-Wait for the A2 advancer. Implementation work is then complete: load the `cleanup` skill and run the
-closing survey (`SV`), which is the only remaining plan stage before the user-owned release.
+Four area scouts are surveying; when they return, run the one cross-check scout over all findings,
+then write the dated closing-survey note and report to the user for acceptance.
 
 ## Current state
 
-Autonomous mode is on; the session is linked to the coordinator. A1 and A3 are done at `96c6b55`;
-A2 is implemented and tested at `8e80e69` (receipt: 3 added/0 deleted, all gates green, glass sphere
-confirmed in the rendered image) and a fresh advancer is reviewing and advancing it. The face-side
-settlement is in `PLANS/shared/plan-a-plan-b.md` (D2). `docs-pass.md` holds one item for the
-release.
+Autonomous mode is on; the session is linked to the coordinator. Implementation is complete: A1, A2
+and A3 are done at `8e80e69` and compressed. The closing survey `SV` is running (four parallel
+read-only area scouts). `docs-pass.md` holds one item for the release.
 
 ## Learned rules
 
