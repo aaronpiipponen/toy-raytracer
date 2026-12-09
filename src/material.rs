@@ -55,8 +55,56 @@ impl Material for Metal {
     }
 }
 
+/// A glass material that refracts by its refractive index.
+pub struct Dielectric {
+    pub refractive_index: f64,
+}
+
+impl Dielectric {
+    /// Create a glass material with the given refractive index, above 1.
+    pub fn new(refractive_index: f64) -> Self {
+        Dielectric { refractive_index }
+    }
+}
+
+impl Material for Dielectric {
+    fn scatter(&self, ray_in: &Ray, hit: &HitRecord, rng: &mut Rng) -> Option<(Colour, Ray)> {
+        let entering = ray_in.direction.dot(hit.normal) < 0.0;
+        let normal = if entering { hit.normal } else { -hit.normal };
+        let eta_ratio = if entering {
+            1.0 / self.refractive_index
+        } else {
+            self.refractive_index
+        };
+        let unit_direction = ray_in.direction.unit();
+        let cos_theta = (-unit_direction).dot(normal).min(1.0);
+        let sin_theta = (1.0 - cos_theta * cos_theta).sqrt();
+        let cannot_refract = eta_ratio * sin_theta > 1.0;
+        let reflectance = schlick(cos_theta, eta_ratio);
+        let direction = if cannot_refract || reflectance > rng.next_f64() {
+            reflect(unit_direction, normal)
+        } else {
+            refract(unit_direction, normal, eta_ratio)
+        };
+        Some((Colour::new(1.0, 1.0, 1.0), Ray::new(hit.point, direction)))
+    }
+}
+
 fn reflect(v: Vec3, n: Vec3) -> Vec3 {
     v - n * (2.0 * v.dot(n))
+}
+
+fn refract(uv: Vec3, n: Vec3, eta_ratio: f64) -> Vec3 {
+    let cos_theta = (-uv).dot(n).min(1.0);
+    let r_out_perp = (uv + n * cos_theta) * eta_ratio;
+    let r_out_parallel = n * -(1.0 - r_out_perp.dot(r_out_perp)).abs().sqrt();
+    r_out_perp + r_out_parallel
+}
+
+fn schlick(cosine: f64, eta_ratio: f64) -> f64 {
+    let r0 = (1.0 - eta_ratio) / (1.0 + eta_ratio);
+    let r0 = r0 * r0;
+    r0 + (1.0 - r0) * (1.0 - cosine).powi(5)
 }
 
 fn random_unit_vector(rng: &mut Rng) -> Vec3 {
@@ -118,6 +166,64 @@ mod tests {
         assert!((scattered.direction.x - 0.0).abs() < 1e-9);
         assert!((scattered.direction.y - 0.0).abs() < 1e-9);
         assert!((scattered.direction.z - 1.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn glass_refracts_an_entering_ray_toward_the_normal() {
+        let material = Dielectric::new(1.5);
+        let hit = HitRecord {
+            t: 0.0,
+            point: Vec3::new(0.0, 0.0, -1.0),
+            normal: Vec3::new(0.0, 0.0, 1.0),
+            material: Rc::new(Dielectric::new(1.5)),
+        };
+        let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.5, 0.0, -1.0));
+        let mut rng = Rng::new(7);
+        let (attenuation, scattered) = material
+            .scatter(&ray_in, &hit, &mut rng)
+            .expect("glass scatters");
+        assert_eq!(attenuation, Vec3::new(1.0, 1.0, 1.0));
+        assert!((scattered.direction.x - 0.2981423969999719).abs() < 1e-9);
+        assert!((scattered.direction.y - 0.0).abs() < 1e-9);
+        assert!((scattered.direction.z + 0.9545214042184236).abs() < 1e-9);
+    }
+
+    #[test]
+    fn glass_reflects_a_leaving_ray_past_the_critical_angle() {
+        let material = Dielectric::new(1.5);
+        let hit = HitRecord {
+            t: 0.0,
+            point: Vec3::new(0.0, 0.0, -1.0),
+            normal: Vec3::new(0.0, 0.0, 1.0),
+            material: Rc::new(Dielectric::new(1.5)),
+        };
+        let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 0.0, 1.0));
+        let mut rng = Rng::new(7);
+        let (attenuation, scattered) = material
+            .scatter(&ray_in, &hit, &mut rng)
+            .expect("glass scatters");
+        assert_eq!(attenuation, Vec3::new(1.0, 1.0, 1.0));
+        assert!((scattered.direction.x - 0.7071067811865475).abs() < 1e-9);
+        assert!((scattered.direction.y - 0.0).abs() < 1e-9);
+        assert!((scattered.direction.z + 0.7071067811865475).abs() < 1e-9);
+    }
+
+    #[test]
+    fn glass_reflects_a_grazing_entering_ray_by_schlick() {
+        let material = Dielectric::new(1.5);
+        let hit = HitRecord {
+            t: 0.0,
+            point: Vec3::new(0.0, 0.0, -1.0),
+            normal: Vec3::new(0.0, 0.0, 1.0),
+            material: Rc::new(Dielectric::new(1.5)),
+        };
+        let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(1.0, 0.0, -0.001));
+        let mut rng = Rng::new(7);
+        let (attenuation, scattered) = material
+            .scatter(&ray_in, &hit, &mut rng)
+            .expect("glass scatters");
+        assert_eq!(attenuation, Vec3::new(1.0, 1.0, 1.0));
+        assert!(scattered.direction.z > 0.0);
     }
 
     #[test]
