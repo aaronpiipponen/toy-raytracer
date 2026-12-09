@@ -35,3 +35,13 @@ Each is a small, easily undoable, behavior-neutral choice inside the approved pl
 - **Reason:** the observable is objectively checkable and the image must be unchanged.
 - **Undo:** replace the acceptance section with a user-executed check if wanted.
 
+## D5 - Closing survey: accept all findings and remediate one comment (2026-12-09)
+
+- **Decision:** write the survey note with every finding classified, reworded the pre-existing
+  `src/main.rs:9` plan-referencing comment (commit `040ddbf`) as the only remediation, and added no
+  code for the latent `-0.0` slab edge or the untested `HittableList` skip path.
+- **Reason:** all findings are pre-existing, out of scope, or unreachable and harmless for the fixed
+  camera; REPO-RULES §0/§3a reject speculative edge handling and extra tests beyond the phase cap.
+  The comment fix is a one-line documentation change under the no-plan-reference rule.
+- **Undo:** revert `040ddbf`; re-detail a remediation phase if the user wants the slab edge handled.
+
