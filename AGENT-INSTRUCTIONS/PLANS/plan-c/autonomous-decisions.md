@@ -12,3 +12,12 @@ Orchestrator-only record. Children never read or edit this file.
   an unknown extension keeps one format choice instead of guessing.
 - **Undo:** state the precedence in `docs/requirements.md` item 12 and re-detail C1; the change is one
   branch in the option resolver.
+
+## 2026-12-09 - C3 gate level raised to standard
+
+- **Decision:** C3 (progress line) is verified at gate level `standard`, not the scoped `minimal`.
+- **Reason:** the phase changes the render loop's signature and adds runtime output on standard
+  error, so the fast gate plus the rendered-image check and a byte comparison are proportional; it
+  still adds no test function and no durable record.
+- **Undo:** lower the row to `minimal` and drop the byte comparison from the acceptance steps if the
+  extra checks ever prove unnecessary; no code change depends on the level.
