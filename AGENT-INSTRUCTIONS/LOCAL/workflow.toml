@@ -40,7 +40,8 @@ allow = ["cat *", "ls *", "head *", "tail *", "wc *", "grep *", "sed -n *", "git
 [shell.docs]
 allow = ["cat *", "ls *", "head *", "tail *", "wc *", "grep *", "sed -n *", "git status *",
          "git log *", "git show *", "git diff *", "git grep *",
-         "AGENT-INSTRUCTIONS/TOOLS/render-svg *", "xmllint --noout *"]
+         "AGENT-INSTRUCTIONS/TOOLS/render-svg *", "xmllint --noout *",
+         "AGENT-INSTRUCTIONS/TOOLS/humanized *"]
 
 [shell.humanize]
 allow = ["cat *", "ls *", "head *", "tail *", "wc *", "grep *", "sed -n *", "git status *",
@@ -52,7 +53,9 @@ allow = ["cat *", "ls *", "head *", "tail *", "grep *", "sed -n *", "git status 
          "git show *", "git diff *", "git grep *", "cargo fmt *", "~/.cargo/bin/cargo fmt *"]
 
 [shell.reports]
-allow = ["cat *", "ls *", "grep *", "git status *", "git diff *"]
+allow = ["cat *", "ls *", "grep *", "git status *", "git diff *",
+         "python toy/chart.py *", "python .github/scripts/check-links.py*",
+         "AGENT-INSTRUCTIONS/TOOLS/humanized *"]
 
 # Read-only inspection of the project repository from the workspace root, where the coordinator
 # and its conflict investigator run.
