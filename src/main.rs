@@ -1,11 +1,16 @@
 //! Render a fixed scene and write it to standard output as a PPM image.
 
+mod aabb;
 mod camera;
 mod hittable;
 mod material;
+#[allow(dead_code)]
+mod plane;
 mod ray;
+// Seeded randomness for scattering and sampling.
 mod rng;
 mod sphere;
+mod triangle;
 mod vec3;
 
 use std::io::{self, Write};
@@ -17,6 +22,7 @@ use material::{Dielectric, Lambertian, Metal};
 use ray::Ray;
 use rng::Rng;
 use sphere::Sphere;
+use triangle::Triangle;
 use vec3::{Colour, Vec3};
 
 const WIDTH: usize = 200;
@@ -71,6 +77,12 @@ fn scene() -> HittableList {
         Vec3::new(-0.85, -0.25, -1.3),
         0.25,
         Rc::new(Dielectric::new(1.5)),
+    )));
+    world.add(Box::new(Triangle::new(
+        Vec3::new(1.0, 0.0, -2.0),
+        Vec3::new(2.0, 0.0, -2.0),
+        Vec3::new(1.5, 0.8, -2.0),
+        Rc::new(Lambertian::new(Colour::new(0.2, 0.6, 0.4))),
     )));
     world
 }

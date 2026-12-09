@@ -19,7 +19,6 @@ impl Vec3 {
     }
 
     /// The cross product: a vector perpendicular to both inputs.
-    #[allow(dead_code)]
     pub fn cross(self, other: Vec3) -> Vec3 {
         Vec3::new(
             self.y * other.z - self.z * other.y,
