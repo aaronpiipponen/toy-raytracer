@@ -43,7 +43,7 @@
    - `let outward_normal = edge1.cross(edge2).unit();`
    - `Some(HitRecord::new(ray, t, ray.at(t), outward_normal, u, v))`.
 5. `src/vec3.rs` - delete the `// For the triangle normals the geometry plan adds.` comment and the `#[allow(dead_code)]` attribute above `pub fn cross`; keep the function body unchanged.
-6. `src/main.rs` - add `mod plane;` (with `#[allow(dead_code)]`, because the fixed scene never places a plane; its tests are its only caller) and `mod triangle;` in the existing alphabetical module list, and import `triangle::Triangle`. In `scene()` add one triangle after the spheres:
+6. `src/main.rs` - add `// The fixed scene places no plane; the shape's tests cover it.` above `#[allow(dead_code)] mod plane;`, add `mod triangle;` in the existing alphabetical module list, and import `triangle::Triangle`. Reword the `rng` module comment from `// Seeded randomness for the scattering and sampling the plans add.` to `// Seeded randomness for scattering and sampling.` so no code comment names a plan. In `scene()` add one triangle after the spheres:
    `world.add(Box::new(Triangle::new(Vec3::new(-1.2, 1.2, -2.0), Vec3::new(1.2, 1.2, -2.0), Vec3::new(0.0, 2.0, -2.0))));`
    Its outward normal is `(0, 0, 1)`, it faces the camera, and it renders in the upper centre above the sphere.
 7. Tests - the three functions listed under **Tests**.
@@ -64,7 +64,7 @@
 - `src/plane.rs` - created: the `Plane` shape, its `hit` and texture axes.
 - `src/triangle.rs` - created: the `Triangle` shape and its Möller-Trumbore `hit`.
 - `src/vec3.rs` - changed: `cross` loses its dead-code allowance and plan-naming comment.
-- `src/main.rs` - changed: declares the new modules, adds a triangle to `scene()`, adds one render test.
+- `src/main.rs` - changed: declares and imports the new modules, rewords the `rng` module comment, adds a triangle to `scene()`, adds one render test.
 - Adds: nothing
 <!-- touched-files:end -->
 
@@ -74,7 +74,7 @@
 - Do not change `HitRecord`, `Sphere`'s hit or texture coordinates, `HittableList`, `ray_colour`, `Camera`, `render`'s loop, the output or `src/rng.rs`.
 - Do not add bounding boxes, box tests, materials/scattering, command-line parsing, PNG output, or a plane in the scene; those are later phases.
 - Do not introduce any randomness (domain invariant 2) or change render dimensions.
-- Do not leave a plan reference, history or phase id in a code comment; `src/vec3.rs` is the one stale comment this phase removes.
+- Do not leave a plan reference, history or phase id in a code comment; `src/vec3.rs` and the `rng` comment in `src/main.rs` are the stale comments this phase removes.
 - Do not delete or weaken an existing test; do not add more than the three tests below.
 
 **Tests:**
