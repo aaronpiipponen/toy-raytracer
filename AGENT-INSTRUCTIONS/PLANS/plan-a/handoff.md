@@ -2,16 +2,16 @@
 
 ## Next action
 
-Wait for the A3 detail advancer, run its acceptance check, then start the A3 implementer. A2 stays
-`planned` until the coordinator settles the shared `HitRecord` face-side shape with plan-b; handle
-the pair channel when it opens.
+Wait for the A3 implementer (head after A1's `06ac2a9`), then spawn a fresh advancer with
+`REVIEW AND ADVANCE`. A2 stays `planned` until the coordinator settles the shared `HitRecord`
+face-side shape with plan-b; handle the pair channel when it opens.
 
 ## Current state
 
-Autonomous mode is on; the session is linked to the coordinator. A1 is done and compressed at head
-`06ac2a9`. A2 is blocked on the coordinator settlement (plan-b B1 landed its face-side shape at
-`8595aac`; no `PLANS/shared/` design yet). A3 is being detailed now (autonomous decision D1).
-`docs-pass.md` holds one item for the release.
+Autonomous mode is on; the session is linked to the coordinator. A1 is done and compressed at
+`06ac2a9`. A2 is blocked on the coordinator settlement. A3 (`phases/A3-samples-per-pixel.md`)
+passed the orchestrator acceptance check and its implementer is running. `docs-pass.md` holds one
+item for the release.
 
 ## Learned rules
 
