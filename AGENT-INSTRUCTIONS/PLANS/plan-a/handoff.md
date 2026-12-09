@@ -2,15 +2,15 @@
 
 ## Next action
 
-Wait for the A1 phase-implementer's return, then spawn a fresh advancer with
-`REVIEW AND ADVANCE: Review and advance phase A1 of plan-a. ...`.
+Wait for the A1 advancer's return, then run the acceptance check on the next phase it details
+(A2) before its implementer. A2's face-side shape must be settled through the coordinator first.
 
 ## Current state
 
-Autonomous mode is on; the session is linked to the coordinator. A1 passed the orchestrator
-acceptance check (phase document matches the tree at `e180476`) and its implementer is running.
-Nothing is implemented yet. `docs-pass.md` holds one item for the release. A2's shared face-side
-shape with the geometry plan must be settled through the coordinator before A2 is detailed.
+Autonomous mode is on; the session is linked to the coordinator. A1 is implemented and tested at
+head `06ac2a9` (receipt: 3 added/1 deleted test functions, all gates green, rendered image OK with
+expected 1-spp speckles). A fresh advancer is reviewing and advancing A1. `docs-pass.md` holds one
+item for the release.
 
 ## Learned rules
 
