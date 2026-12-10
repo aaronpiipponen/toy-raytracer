@@ -45,7 +45,7 @@ implementer; never detail it. When cleanup reaches it, start one `user-story-wri
 `subagent` tool to write the suite under `AGENT-INSTRUCTIONS/PLANS/<plan>/user-stories/`. The
 `subagent` call returns when the child starts; wait for its completion message before you tell me the
 suite is ready. The writer works from `full-plan.md` and the plan's scope, and the `user-stories`
-skill holds the suite rules. When `AGENT-INSTRUCTIONS/LOCAL/user-test.json` holds a `base_url`, the orchestrator starts the instance that file names for that address under the lock that file names for the serve command, and verifies that the address answers. The file holds the command, the lock, and the address. The orchestrator holds the server process and the lock until the merged report exists. After the report arrives, the orchestrator stops the server process and releases the lock. Then tell me the suite is ready and that `/user-test` is mine to run;
+skill holds the suite rules. Then tell me the suite is ready and that `/user-test` is mine to run;
 wait. I run `/user-test` in this chat; the command runs the testers detached and leaves the merged
 report at `AGENT-INSTRUCTIONS/PLANS/<plan>/user-stories/report.md`. It tells you nothing. I read that
 report, approve or drop each problem and confirm its kind, and hand the approved list to you. Add a
