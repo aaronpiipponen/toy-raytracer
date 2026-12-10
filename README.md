@@ -42,19 +42,19 @@ Each run is recorded as a set of branches:
 
 | Run | Code | The run's README |
 |---|---|---|
-| baseline | [baseline/main](https://github.com/aaronpiipponen/toy-raytracer/tree/baseline/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/baseline/main/README.md) |
-| run001 | [run001/main](https://github.com/aaronpiipponen/toy-raytracer/tree/run001/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run001/main/README.md) |
-| run002 | [run002/main](https://github.com/aaronpiipponen/toy-raytracer/tree/run002/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run002/main/README.md) |
-| run003 | [run003/main](https://github.com/aaronpiipponen/toy-raytracer/tree/run003/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run003/main/README.md) |
-| run004 | [run004/main](https://github.com/aaronpiipponen/toy-raytracer/tree/run004/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run004/main/README.md) |
-| run005 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/run005/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/run005/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run005/parallel/main/README.md) |
-| run006 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/run006/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/run006/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run006/parallel/main/README.md) |
-| run007 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/run007/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/run007/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run007/parallel/main/README.md) |
-| run008 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/run008/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/run008/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run008/parallel/main/README.md) |
-| run009 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/run009/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/run009/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/run009/parallel/main/README.md) |
+| rt-baseline-deepseek-v4.1-flash-001 | [rt-baseline-deepseek-v4.1-flash-001/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-deepseek-v4.1-flash-001/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-deepseek-v4.1-flash-001/main/README.md) |
+| rt-deepseek-v4.1-flash-001 | [rt-deepseek-v4.1-flash-001/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-001/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-001/main/README.md) |
+| rt-deepseek-v4.1-flash-002 | [rt-deepseek-v4.1-flash-002/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-002/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-002/main/README.md) |
+| rt-deepseek-v4.1-flash-003 | [rt-deepseek-v4.1-flash-003/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-003/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-003/main/README.md) |
+| rt-deepseek-v4.1-flash-004 | [rt-deepseek-v4.1-flash-004/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-004/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-004/main/README.md) |
+| rt-deepseek-v4.1-flash-005 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-005/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-005/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-005/parallel/main/README.md) |
+| rt-deepseek-v4.1-flash-006 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-006/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-006/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-006/parallel/main/README.md) |
+| rt-deepseek-v4.1-flash-007 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-007/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-007/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-007/parallel/main/README.md) |
+| rt-deepseek-v4.1-flash-008 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-008/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-008/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-008/parallel/main/README.md) |
+| rt-deepseek-v4.1-flash-009 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-009/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-009/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-009/parallel/main/README.md) |
 
 `main` holds the latest run's code, this README and `README-RUN.md`. The baseline is recorded as
-`baseline/main`, listed first in the runs table, and never becomes `main`.
+`rt-baseline-<model>-001/main`, listed first in the runs table, and never becomes `main`.
 
 - **baseline** is one plain session with no workflow plugin that works through the whole job from
   `toy/baseline/plans.md`.
@@ -84,15 +84,15 @@ started on `max` and was switched to `low`.
 ### Branches
 
 ```text
-main              the latest run's code, this README and README-RUN.md
-baseline/main     the baseline
-run001/*          the first run, branch by branch
-run002/*          the second run, branch by branch
-run003/*          the third run, branch by branch
-run004/*          the fourth run, branch by branch
-run<n>/serial/*   a pair's serial half, branch by branch (run005 and run006)
-run<n>/parallel/* a pair's parallel half, branch by branch (run005 and run006)
-seed/*            the starting state every run begins from
+main                         the latest run's code, this README and README-RUN.md
+rt-baseline-<model>-001/main  the baseline
+rt-<model>-001/*             the first run, branch by branch
+rt-<model>-002/*             the second run, branch by branch
+rt-<model>-003/*             the third run, branch by branch
+rt-<model>-004/*             the fourth run, branch by branch
+rt-<model>-<n>/serial/*      a pair's serial half, branch by branch (run005 and run006)
+rt-<model>-<n>/parallel/*    a pair's parallel half, branch by branch (run005 and run006)
+seed/*                       the starting state every run begins from
 ```
 
 Each half of a pair holds its `main`, `plan-a`, `plan-b`, `plan-c` and `workflow` branches. The
@@ -122,7 +122,7 @@ detailed and audited.
    own plan.
 5. The run command starts a hotfix release in each half's `main`, which writes the program's
    documentation and its README with a logo, and ends with the line `HOTFIX COMPLETE`.
-6. The run's branches are recorded as `run<n>/serial/*` and `run<n>/parallel/*`, and `main` is
+6. The run's branches are recorded as `rt-<model>-<n>/serial/*` and `rt-<model>-<n>/parallel/*`, and `main` is
    rebuilt from the parallel half with this README, and the program README renamed to
    `README-RUN.md`. A stalled pair leaves `main` as it was.
 
