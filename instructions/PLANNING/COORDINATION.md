@@ -1,6 +1,6 @@
 # COORDINATION.md - Coordinator holds, the pair channel and shared resources
 
-Read this file when `/coordinator-link` links a plan orchestrator's session; `PLAN-ORCHESTRATOR.md` keeps the trigger and the rule that the session never links itself.
+The `coordination` skill delivers this file when `/coordinator-link` links a plan orchestrator's session; `PLAN-ORCHESTRATOR.md` keeps the trigger and the rule that the session never links itself.
 
 A coordinator hold refuses a `phase_subagent` start with a `COORDINATOR HOLD` error naming another
 plan's phase. When a `HOLD ARMED` message has told you a phase is held, still make its
@@ -40,6 +40,10 @@ link yourself. Once linked:
   only in those replies, so when I answer a pending question, tell it with `channel_notify`. Start
   nothing until `RESOLVED` arrives. Then run your acceptance check on the resolution phase file the
   `RESOLVED` message names and continue your loop with it.
+- *Resolution phases finish on their own branch.* A resolution phase must be completable on its
+  plan’s branch before REL. Work that can only run at the release merge (it needs another plan’s
+  landed code) is not a step of a resolution phase: the shared design assigns it to the release
+  merge-resolution pass, and the resolution phase finishes without it.
 - After a resolution, the held phase is `planned` again; detail it fresh before its implementer.
 - *Shared resources.* Before using a resource the workspace names in `LOCAL/workspace.json`, or the
   coordinator's machine-wide config names, take it with `lock_take` and a reason, and tell children
