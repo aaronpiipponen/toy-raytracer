@@ -15,6 +15,13 @@ These bind product code. Experiments follow only the binding list in `REPO-RULES
 2. Rendering is reproducible: all randomness comes from `src/rng.rs`, seeded with a fixed value, so
    the same options give the same bytes.
 3. Single-threaded rendering; no `unsafe`.
+4. **Never defer a phase.** Every plan and phase in this project's plans is already scoped to be
+   completable on its own branch, in the order the plan's status table lists them. Run them in
+   that order: never skip, defer, reorder, or leave `planned` a phase while waiting for another
+   plan's work to land, a merge, or a release. The only phases that may run outside their table
+   position are resolution phases (`<id>r`) created by a coordinator pair settlement. If a phase
+   seems to need another plan's landed code, that need was settled when the phase was scoped:
+   complete it on this branch from the shared design, or stop and report — never defer it.
 
 If a task seems to require violating an invariant, stop and ask.
 
