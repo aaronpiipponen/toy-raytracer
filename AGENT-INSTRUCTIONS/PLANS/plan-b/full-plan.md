@@ -3,6 +3,7 @@
 > **Status:** scoped forward plan on branch `plan-b`.
 > **Scope:** what a hit records and which shapes exist: the front-face flag, texture coordinates,
 > planes, triangles and bounding boxes (`docs/requirements.md` items 7 to 10).
+> Every phase runs requirement 14's `cargo build`, `cargo test`, `cargo clippy -- -D warnings` and `cargo fmt --check` as its fast gate; the closing survey records the final passing run.
 > **Out of scope:** materials and scattering (the materials plan); the PNG writer, the command line
 > and progress output (the output plan).
 > **Target:** a correct, small hobby raytracer.

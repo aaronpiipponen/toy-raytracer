@@ -3,6 +3,7 @@
 > **Status:** scoped forward plan on branch `plan-a`.
 > **Scope:** materials and how rays scatter: diffuse, metal and glass, the bounce limit, samples per
 > pixel and gamma correction (`docs/requirements.md` items 1 to 6).
+> Every phase runs requirement 14's `cargo build`, `cargo test`, `cargo clippy -- -D warnings` and `cargo fmt --check` as its fast gate; the closing survey records the final passing run.
 > **Out of scope:** new shapes, face sides and texture coordinates, bounding boxes (the geometry
 > plan); the PNG writer, the command line and progress output (the output plan).
 > **Target:** a correct, small hobby raytracer.

@@ -3,6 +3,7 @@
 > **Status:** scoped forward plan, revised 2026-11-24 on branch `plan-c`.
 > **Scope:** how the program is run and what it writes: the PNG writer, the command line and the
 > progress line (`docs/requirements.md` items 11 to 13).
+> Every phase runs requirement 14's `cargo build`, `cargo test`, `cargo clippy -- -D warnings` and `cargo fmt --check` as its fast gate; the closing survey records the final passing run.
 > **Out of scope:** materials, sampling, jitter and scattering (the materials plan); shapes, hit
 > data and bounding boxes (the geometry plan).
 > **Target:** a correct, small hobby raytracer. Every phase here is product work; no phase is an
