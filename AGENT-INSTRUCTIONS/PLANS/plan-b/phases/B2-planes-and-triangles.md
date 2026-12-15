@@ -156,7 +156,7 @@ test, a second constructor, or a scene plane. No legacy or defensive code is add
 3. Tests in each new module's `mod tests`, exactly as named under `Tests`; no existing test changes.
 
 4. `src/main.rs` wiring:
-   - Module list: add `#[allow(dead_code)]\n     mod plane;` after `mod hittable;` and `mod triangle;` after `mod sphere;`
+   - Module list: add `#[allow(dead_code)] mod plane;` after `mod hittable;` and `mod triangle;` after `mod sphere;`
      (alphabetical, matching the existing order; the attribute matches the `rng` module's).
    - Imports: add `use plane::Plane;` is **not** added (no plane enters the scene yet); add
      `use triangle::Triangle;` beside `use sphere::Sphere;`.
