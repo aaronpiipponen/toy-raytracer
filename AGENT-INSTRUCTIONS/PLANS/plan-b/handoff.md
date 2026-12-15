@@ -2,8 +2,9 @@
 
 ## Next action
 
-B2 is done and B3 is detailed and active. Orchestrator acceptance check on B3 passed. B3's
-implementer is starting; on its receipt, review-and-advance B3, then run the closing survey (SV).
+B3 implementer returned a complete receipt (`520b1ae..bd6411c`). Spawn a fresh advancer in
+`REVIEW AND ADVANCE` mode for B3; after advancement, run the closing survey (SV) per the cleanup
+skill: it includes the final rendered image and user acceptance.
 
 ## Current state
 

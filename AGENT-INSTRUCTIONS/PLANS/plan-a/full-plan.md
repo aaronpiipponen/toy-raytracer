@@ -17,7 +17,7 @@
 |---|---|---|---|---|---|---|---|
 | A1 | Diffuse and metal materials | done | standard | - | phases/done/A1-diffuse-and-metal-materials.md | every object has a material and rays bounce by it | gates green, rendered image shows matte and metal spheres |
 | A2r | Align the hit record with the shared shape | done | standard | A1 | `phases/done/A2r-align-the-hit-record-with-the-shared-shape.md` | the record matches the shared shape and every build goes through the one constructor | gates green, rendered image unchanged in kind |
-| A2 | Glass | active | standard | A2r | `phases/A2-glass.md` | a glass sphere refracts | gates green, rendered image shows a glass sphere |
+| A2 | Glass | done | standard | A2r | `phases/done/A2-glass.md` | a glass sphere refracts | gates green, rendered image shows a glass sphere |
 | A3 | Samples per pixel | planned | standard | A1 | - | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
 | SV | Closing survey | planned | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
 | REL | Release | ready | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
