@@ -2,14 +2,14 @@
 
 ## Next action
 
-A2r implementer started via `phase_subagent A2r`; wait for its receipt, then spawn a fresh
-phase-advancer in REVIEW AND ADVANCE mode.
+Spawn a fresh phase-advancer in REVIEW AND ADVANCE mode for A2r with the receipt below, then
+acceptance-check and detail the next phase (A2 glass, fresh detailing after A2r).
 
 ## Current state
 
-Pair plan-a-A2+plan-b-B2 resolved: shared design in `PLANS/shared/plan-a-A2+plan-b-B2.md`
-(B1 contract plus material parameter on plan-a). A1 done at 674e544. A2r active and detailed
-(`phases/A2r-align-the-hit-record-with-the-shared-shape.md`); A2 planned again, to be detailed
-fresh after A2r. `docs-pass.md` holds one item for the release.
+A2r implemented at 7c92a7a65f612937040add683dfb7e1db59b8c4b (base 674e544...): shared
+HitRecord shape with front_face/u/v and sole constructor; material scatter unchanged; fast
+gate and rendered-image gate passed; test budget 1 added / 0 deleted. A3 is under a
+coordinator hold (pair plan-a-A3+plan-c, plan-c leads). `docs-pass.md` holds one item.
 
 ## Learned rules
