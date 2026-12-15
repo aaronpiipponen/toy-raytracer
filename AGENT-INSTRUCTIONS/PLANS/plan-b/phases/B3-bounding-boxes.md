@@ -4,7 +4,7 @@
 **Depends on:** B2 (done, `phases/done/B2-planes-and-triangles.md`): `Plane` and `Triangle` implement `Hittable` through `HitRecord::new`, and `scene()` holds two spheres and one triangle.
 **Scope:** one new module, `src/aabb.rs`, a `bounding_box` method on the `Hittable` trait with one implementation per shape and for `HittableList`, and a box test in `HittableList::hit` before each object's own test. No BVH, no scene change, no material, camera or output change.
 **Gate level:** standard - a bounded addition behind the existing trait. The render must stay byte-identical, which the acceptance `cmp` proves directly.
-**Simplicity statement:** boxes are computed on demand in `bounding_box` and are not stored on any shape. A triangle reports the exact componentwise min and max of its vertices, with no padding for its flat axis. A plane reports no box and is always tested by its own `hit`. An empty `HittableList` and a list holding a plane report no box. No BVH, no tree rebuild, no box cache and no epsilon beyond the slab comparison below.
+**Simplicity statement:** boxes are computed on demand in `bounding_box` and are not stored on any shape. A triangle reports the exact componentwise min and max of its vertices, with no padding for its flat axis. The slab test therefore rejects only when the surviving interval is empty (`t_max < t_min`), so a flat box whose interval collapses to one `t` still passes to the object's own `hit`, which decides. A plane reports no box and is always tested by its own `hit`. An empty `HittableList` and a list holding a plane report no box. No BVH, no tree rebuild, no box cache and no epsilon beyond the slab comparison below.
 
 **Current state (verified):**
 - `src/hittable.rs:42-45` - `pub trait Hittable { fn hit(&self, ray: &Ray, t_min: f64, t_max: f64) -> Option<HitRecord>; }`. This phase adds the second method below.
@@ -79,7 +79,7 @@
                }
                t_min = t_min.max(t0);
                t_max = t_max.min(t1);
-               if t_max <= t_min {
+               if t_max < t_min {
                    return false;
                }
            }
@@ -125,7 +125,7 @@
    }
    ```
 
-   An object with no box therefore makes the whole list unbounded, and an empty list reports `None`.
+   An object with no box therefore makes the whole list unbounded, and an empty list reports `None`. `HittableList::bounding_box` and `Aabb::surrounding` exist because requirement 10 states that every object reports a box and the list is itself a `Hittable` used through the trait in `ray_colour`. Their reader is any trait-object caller asking for the scene list's box. No other code calls them in this phase.
 
 3. `src/sphere.rs` - add the import `use crate::aabb::Aabb;` and this method in `impl Hittable for Sphere`:
 
@@ -166,7 +166,7 @@
 
 6. `src/main.rs` - add `mod aabb;` as the first module declaration, before `mod camera;`, keeping the alphabetical list. No other change there. `scene()`, `ray_colour` and `render` are untouched.
 
-7. Tests, exactly the three named under Tests. Nothing else changes.
+7. Tests, exactly the three named under Tests. Add `#[cfg(test)] mod tests` at the end of `src/aabb.rs` (with `use super::*;`, `use crate::hittable::Hittable;`, `use crate::plane::Plane;`, `use crate::sphere::Sphere;` and `use crate::triangle::Triangle;` inside it, since `bounding_box` is a trait method) and at the end of `src/hittable.rs` (with `use super::*;`, `use crate::plane::Plane;` and `use crate::sphere::Sphere;` inside it). Nothing else changes.
 
 8. `AGENT-INSTRUCTIONS/LOCAL/project.md` - add `aabb.rs` (axis-aligned bounding boxes) to the `src/` repository-map list, after `hittable.rs`. No `docs/` page changes. `docs/requirements.md` item 10 already states this behaviour, and `README.md` names no modules.
 
@@ -200,7 +200,7 @@
 
 **Tests:**
 - New (3 functions):
-  - `src/aabb.rs` `a_ray_through_the_box_hits_and_a_ray_beside_it_misses`: box `Aabb::new(Vec3::new(-0.5, -0.5, -2.5), Vec3::new(0.5, 0.5, -1.5))`; ray `Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0))` asserts `hit(&ray, 0.001, f64::INFINITY)` is true, and ray `Ray::new(Vec3::new(1.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0))` asserts false.
+  - `src/aabb.rs` `a_ray_through_the_box_hits_and_a_ray_beside_it_misses`: box `Aabb::new(Vec3::new(-0.5, -0.5, -2.5), Vec3::new(0.5, 0.5, -1.5))`; ray `Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0))` asserts `hit(&ray, 0.001, f64::INFINITY)` is true, and ray `Ray::new(Vec3::new(1.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0))` asserts false. The same test also asserts the flat box `Aabb::new(Vec3::new(0.0, 0.0, -2.0), Vec3::new(1.0, 1.0, -2.0))` returns true for the first ray moved to origin `(0.25, 0.25, 0.0)`, which proves a zero-thickness axis passes to the object's own test instead of rejecting the triangle.
   - `src/aabb.rs` `each_shape_reports_its_bounding_box_and_the_plane_reports_none`: `Sphere::new(Vec3::new(1.0, 2.0, -2.0), 0.5).bounding_box()` equals `Some(Aabb::new(Vec3::new(0.5, 1.5, -2.5), Vec3::new(1.5, 2.5, -1.5)))`; `Triangle::new(Vec3::new(0.0, 0.0, -2.0), Vec3::new(1.0, 0.0, -2.0), Vec3::new(0.0, 1.0, -2.0)).bounding_box()` equals `Some(Aabb::new(Vec3::new(0.0, 0.0, -2.0), Vec3::new(1.0, 1.0, -2.0)))`; `Plane::new(Vec3::new(0.0, 0.0, -3.0), Vec3::new(0.0, 0.0, 1.0)).bounding_box()` is `None`. This test imports `Plane`, `Sphere` and `Triangle` from their modules.
   - `src/hittable.rs` `the_list_skips_a_box_the_ray_misses_and_always_tests_the_plane`: a `HittableList` holding `Sphere::new(Vec3::new(0.0, 0.0, -2.0), 0.5)` and `Plane::new(Vec3::new(0.0, 0.0, -3.0), Vec3::new(0.0, 0.0, 1.0))`. Ray `Ray::new(Vec3::new(1.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0))` hits the plane, assert `t` is about `3.0` within `1e-9` and `front_face` is true. Ray `Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0))` hits the sphere, assert `t` is about `1.5` within `1e-9`. This test imports `Plane` and `Sphere` from their modules.
 - Changed: none. Deleted: none.
