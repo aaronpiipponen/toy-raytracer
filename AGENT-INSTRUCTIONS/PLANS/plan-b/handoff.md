@@ -2,12 +2,12 @@
 
 ## Next action
 
-B3 implementer is running via `phase_subagent`; on its receipt, spawn fresh `phase-advancer` REVIEW AND ADVANCE.
+Spawn fresh `phase-advancer` REVIEW AND ADVANCE for B3 with receipt below; afterwards start cleanup survey (SV).
 
 ## Current state
 
-B1, B2 done and compressed. B3 detailed/audited (delta re-audit PASS); orchestrator acceptance check
-passed 2026-12-16: matches full-plan/requirement 10, 3 tests at cap, boxes on demand not stored, no BVH.
-No autonomous decisions recorded.
+B1, B2 done. B3 implemented at `e2a5a41fbdb38fda83b003d57570cbd59c043ca7` (base `a8cc4c6...`): 13 tests
+passed, build/clippy/fmt/diff-check ok, before/after PPM cmp byte-identical, reviewer pass 1 no real
+finding, test budget 3/0. User-specific test not required.
 
 ## Learned rules
