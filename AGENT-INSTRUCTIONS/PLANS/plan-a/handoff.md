@@ -2,14 +2,13 @@
 
 ## Next action
 
-A3 implementer started via `phase_subagent A3`; wait for its receipt, then spawn a fresh
-phase-advancer in REVIEW AND ADVANCE mode. After A3, only the closing survey (SV) remains in
-this plan's loop.
+Spawn a fresh phase-advancer in REVIEW AND ADVANCE mode for A3 with the receipt below. After
+A3 advances, load the `cleanup` skill and run the closing survey (SV); no UT row in this plan.
 
 ## Current state
 
-A3r done at f85d9a1. A3 active/detailed as verify-only closure
-(`phases/A3-samples-per-pixel.md`): confirm render shape against A3r contract, zero new tests,
-no code edit expected. `docs-pass.md` holds one item for the release.
+A3 implemented (verify-only, no file change) at f85d9a1d0f213afecc28af7bd7e375cf3645144a:
+render shape confirmed against A3r contract; fast gate and rendered-image gate passed; test
+budget 0/0. Awaiting advancer review/advance. `docs-pass.md` holds one item for the release.
 
 ## Learned rules
