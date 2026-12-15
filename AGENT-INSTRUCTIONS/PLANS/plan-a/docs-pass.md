@@ -11,3 +11,9 @@
   the file is shared by every worktree, and the sentence is true in a worktree whose binary has no
   command line yet. Delete it at the plan-a release merge, when the merged tree carries the
   command line.
+- `AGENT-INSTRUCTIONS/LOCAL/project.md:5` (repository map): the `material.rs` entry becomes
+  true only after the plan-a merge, so confirm the line once at the plan-a release when all
+  modules exist. Owner: plan-a release. Handed over from plan-b at its archive: `plane.rs`,
+  `triangle.rs` and `aabb.rs` entries were added at the plan-b release, and the `material.rs`
+  entry remains to confirm here because this file is shared by every worktree and plan-a edits
+  it at its release merge.
