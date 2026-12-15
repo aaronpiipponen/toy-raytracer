@@ -2,8 +2,8 @@
 
 ## Next action
 
-B2r is done and B2 is re-detailed fresh and active. Orchestrator acceptance check on refreshed B2
-passed. B2's implementer is starting; on its receipt, review-and-advance B2, then detail B3.
+B2 implementer returned a complete receipt (`c817efe..520b1ae`). Spawn a fresh advancer in
+`REVIEW AND ADVANCE` mode for B2; it should advance B2 and detail B3, then acceptance-check B3.
 
 ## Current state
 
