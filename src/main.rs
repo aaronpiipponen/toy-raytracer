@@ -133,7 +133,7 @@ mod tests {
 
     #[test]
     fn the_top_row_is_sky() {
-        let pixels = render(WIDTH, HEIGHT, 16);
+        let pixels = render(8, 4, 16);
         assert!(pixels[0].z > pixels[0].x, "the sky is bluer than it is red");
     }
 
