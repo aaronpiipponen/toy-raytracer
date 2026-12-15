@@ -2,14 +2,14 @@
 
 ## Next action
 
-Run the orchestrator acceptance check on `phases/C1-png-writer-and-command-line.md`, then start
-C1's implementer with `phase_subagent`.
+C1 implementer is running. On its receipt (finished review loop: fresh reviewer, fixes, fresh
+passes clean), spawn a fresh advancer in `REVIEW AND ADVANCE` mode with its commit range and
+receipt. Then detail C3.
 
 ## Current state
 
-The plan is scoped, and the initial active phase C1 is detailed and audited in
-`phases/C1-png-writer-and-command-line.md`. C1 carries the PNG writer and the command line
-together, so C2 is `not applicable`. No code is implemented yet. `docs-pass.md` holds one item for
-the release, and `autonomous-decisions.md` records one decision C1's detail relies on.
+Acceptance check on C1 passed (2026-12-16): matches requirements 11-12, no dependency, explicit
+`--format` wins per `autonomous-decisions.md`, 3-test budget, no jitter/scattering pulled forward.
+C1 implementer started via `phase_subagent`. `docs-pass.md` holds one item for the release.
 
 ## Learned rules
