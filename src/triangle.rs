@@ -1,7 +1,10 @@
 //! Triangles.
 
+use std::rc::Rc;
+
 use crate::aabb::Aabb;
 use crate::hittable::{HitRecord, Hittable};
+use crate::material::Material;
 use crate::ray::Ray;
 use crate::vec3::Vec3;
 
@@ -9,11 +12,17 @@ pub struct Triangle {
     pub v0: Vec3,
     pub v1: Vec3,
     pub v2: Vec3,
+    pub material: Rc<dyn Material>,
 }
 
 impl Triangle {
-    pub fn new(v0: Vec3, v1: Vec3, v2: Vec3) -> Self {
-        Triangle { v0, v1, v2 }
+    pub fn new(v0: Vec3, v1: Vec3, v2: Vec3, material: Rc<dyn Material>) -> Self {
+        Triangle {
+            v0,
+            v1,
+            v2,
+            material,
+        }
     }
 }
 
@@ -50,6 +59,7 @@ impl Hittable for Triangle {
             outward_normal,
             bary_u,
             bary_v,
+            Rc::clone(&self.material),
         ))
     }
 
@@ -71,6 +81,8 @@ impl Hittable for Triangle {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::material::Lambertian;
+    use crate::vec3::Colour;
 
     #[test]
     fn a_ray_through_the_triangle_records_its_barycentric_texture_coordinates() {
@@ -78,6 +90,7 @@ mod tests {
             Vec3::new(0.0, 0.0, -2.0),
             Vec3::new(1.0, 0.0, -2.0),
             Vec3::new(0.0, 1.0, -2.0),
+            Rc::new(Lambertian::new(Colour::new(0.8, 0.8, 0.8))),
         );
         let ray = Ray::new(Vec3::new(0.25, 0.25, 0.0), Vec3::new(0.0, 0.0, -1.0));
         let hit = triangle
@@ -96,6 +109,7 @@ mod tests {
             Vec3::new(0.0, 0.0, -2.0),
             Vec3::new(1.0, 0.0, -2.0),
             Vec3::new(0.0, 1.0, -2.0),
+            Rc::new(Lambertian::new(Colour::new(0.8, 0.8, 0.8))),
         );
         let ray = Ray::new(Vec3::new(0.75, 0.75, 0.0), Vec3::new(0.0, 0.0, -1.0));
         assert!(triangle.hit(&ray, 0.001, f64::INFINITY).is_none());

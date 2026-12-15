@@ -66,10 +66,14 @@ impl Aabb {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::rc::Rc;
+
     use crate::hittable::Hittable;
+    use crate::material::Lambertian;
     use crate::plane::Plane;
     use crate::sphere::Sphere;
     use crate::triangle::Triangle;
+    use crate::vec3::Colour;
 
     #[test]
     fn a_ray_through_the_box_hits_and_a_ray_beside_it_misses() {
@@ -85,7 +89,12 @@ mod tests {
 
     #[test]
     fn each_shape_reports_its_bounding_box_and_the_plane_reports_none() {
-        let sphere_box = Sphere::new(Vec3::new(1.0, 2.0, -2.0), 0.5).bounding_box();
+        let sphere_box = Sphere::new(
+            Vec3::new(1.0, 2.0, -2.0),
+            0.5,
+            Rc::new(Lambertian::new(Colour::new(0.8, 0.8, 0.8))),
+        )
+        .bounding_box();
         assert_eq!(
             sphere_box,
             Some(Aabb::new(
@@ -97,6 +106,7 @@ mod tests {
             Vec3::new(0.0, 0.0, -2.0),
             Vec3::new(1.0, 0.0, -2.0),
             Vec3::new(0.0, 1.0, -2.0),
+            Rc::new(Lambertian::new(Colour::new(0.8, 0.8, 0.8))),
         )
         .bounding_box();
         assert_eq!(
@@ -106,8 +116,12 @@ mod tests {
                 Vec3::new(1.0, 1.0, -2.0)
             ))
         );
-        let plane_box =
-            Plane::new(Vec3::new(0.0, 0.0, -3.0), Vec3::new(0.0, 0.0, 1.0)).bounding_box();
+        let plane_box = Plane::new(
+            Vec3::new(0.0, 0.0, -3.0),
+            Vec3::new(0.0, 0.0, 1.0),
+            Rc::new(Lambertian::new(Colour::new(0.8, 0.8, 0.8))),
+        )
+        .bounding_box();
         assert_eq!(plane_box, None);
     }
 }
