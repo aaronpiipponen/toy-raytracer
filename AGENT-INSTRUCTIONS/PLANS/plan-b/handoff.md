@@ -2,7 +2,7 @@
 
 ## Next action
 
-B1 implementer is running. When it returns a complete receipt, spawn a fresh phase-advancer in
+B1 implementer returned a complete receipt (`e180476..c817efe`); spawn a fresh phase-advancer in
 `REVIEW AND ADVANCE` mode for B1, then acceptance-check B2 before its implementer.
 
 ## Current state
