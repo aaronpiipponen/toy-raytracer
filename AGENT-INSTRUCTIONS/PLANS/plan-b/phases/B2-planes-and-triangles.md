@@ -1,10 +1,13 @@
 ## Phase B2 - Planes and triangles
 
 **Status:** active.
-**Depends on:** B1 (done; `phases/done/B1-face-side-and-texture-coordinates.md` freezes `HitRecord::new` as the one constructor).
+**Depends on:** B1 (done; `phases/done/B1-face-side-and-texture-coordinates.md` freezes `HitRecord::new` as the one constructor)
+and B2r (done; `phases/done/B2r-confirm-the-hit-record-shape.md` confirms this branch matches the shared design
+`AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-B2.md` minus the material parameter).
 **Scope:** `src/plane.rs` holds an infinite plane and `src/triangle.rs` holds a triangle, each implementing
-`Hittable` through `HitRecord::new`; `src/main.rs` registers both modules and adds one triangle to the scene.
-No bounding box, material, output or command-line change.
+`Hittable` through the six-argument `HitRecord::new`; `src/main.rs` registers both modules and adds one triangle to the scene.
+No bounding box, material, output or command-line change. The constructor material parameter arrives only at the
+release merge (shared design merge rule), so neither shape takes, stores or passes a material in this phase.
 **Gate level:** standard - two bounded shapes behind the existing `Hittable` trait, with the rendered
 image as the visible proof; no data, credential or cross-package seam is touched.
 **Simplicity statement:** the phase handles only a plane with a given point and normal and a
@@ -32,8 +35,16 @@ test, a second constructor, or a scene plane. No legacy or defensive code is add
   `the_top_row_is_sky`; the added triangle reaches neither the centre pixel nor the top row, so both pass unchanged.
 - `docs/requirements.md` items 8 and 9 - planes by hit position, triangles by barycentric coordinates,
   and a scene that can hold both; both statements become true in this phase.
+- B2r (done) - a search for `HitRecord` under `src/` returns only `src/hittable.rs` and `src/sphere.rs`;
+  the only struct literal sits inside `HitRecord::new` (`src/hittable.rs:31-38`). No material field or parameter
+  exists on this branch, and none is added here.
 
 **Read first (do not invent):**
+- `AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-B2.md` - the target shape and merge rule; the material
+  parameter is release-merge work, and each later shape computes an outward normal plus (u, v) at the hit point,
+  then calls the constructor.
+- `phases/done/B1-face-side-and-texture-coordinates.md` and `phases/done/B2r-confirm-the-hit-record-shape.md` -
+  the frozen record, its one constructor, and the B1 carry-overs into this phase.
 - `src/sphere.rs` - whole file; the shape pattern, module header and test style to copy.
 - `src/hittable.rs` - `HitRecord::new` signature and the `Hittable` trait; both new shapes end by calling it.
 - `src/vec3.rs`, `src/ray.rs` - `dot`, `cross`, `unit`, `rem_euclid` is `f64` method, `Ray::at`; check exact names.
@@ -196,6 +207,8 @@ test, a second constructor, or a scene plane. No legacy or defensive code is add
 **Rules / MUST NOT:**
 - Do not add any dependency to `Cargo.toml` and do not use `unsafe` (domain invariants 1 and 3).
 - Do not build a `HitRecord` by struct literal; both shapes call `HitRecord::new` (B1 frozen contract).
+- Do not add a `material` field or parameter to `HitRecord`, `Plane` or `Triangle` on this branch. The shared
+  design assigns the material parameter to the release merge.
 - Do not add a `bounding_box` method, an `Aabb` type or any box test; that is B3.
 - Do not put a plane in the scene, and do not change the two spheres, the camera, `ray_colour` or the output.
 - Do not add epsilon comparisons, clamped barycentric coordinates, or a degenerate-input branch.

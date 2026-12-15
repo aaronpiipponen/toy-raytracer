@@ -2,9 +2,9 @@
 
 ## Next action
 
-Settlement closed (`channel_close` done; plan-a has A2r). B2r is active and detailed; acceptance
-checks on B2r and A2r passed. Start B2r's implementer, then review-and-advance it, then detail B2
-fresh before its implementer.
+B2r implementer returned a clean no-change receipt at `c817efe`. Spawn a fresh advancer in
+`REVIEW AND ADVANCE` mode for B2r; it should advance B2r and detail B2 fresh, then acceptance-check
+B2 before its implementer.
 
 ## Current state
 
