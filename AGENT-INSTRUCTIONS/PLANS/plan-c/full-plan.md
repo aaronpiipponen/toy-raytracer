@@ -19,7 +19,7 @@
 | C1 | PNG writer and command line | done | standard | - | `phases/done/C1-png-writer-and-command-line.md` | the program writes a real PNG at the chosen size, path and format from the command line | fast gate green, the written PNG opens, PPM still writes |
 | C2 | (merged into C1) | not applicable | - | - | - | - | - |
 | C3 | Progress line | done | minimal | C1 | `phases/done/C3-progress-line.md` | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
-| C3r | Record the shared render design | active | minimal | C1, C3 | `phases/C3r-record-the-shared-render-design.md` | the branch stands recorded as carrying plan-c's side of the shared design, with no code change | fast gate green on the recorded revision |
+| C3r | Record the shared render design | done | minimal | C1, C3 | `phases/done/C3r-record-the-shared-render-design.md` | the branch stands recorded as carrying plan-c's side of the shared design, with no code change | fast gate green on the recorded revision |
 | SV | Closing survey | done | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
 | REL | Release | ready | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
 

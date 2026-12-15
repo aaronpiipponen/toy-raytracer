@@ -2,14 +2,13 @@
 
 ## Next action
 
-C3r implementer is running. On its receipt, spawn a fresh advancer in `REVIEW AND ADVANCE` mode
-for C3r. Then plan-c is ready for the release milestone (separate session; never run it here).
+Spawn a fresh advancer in `REVIEW AND ADVANCE` mode for C3r (zero-diff receipt at `c36343e`).
+Then plan-c is ready for the release milestone (separate session; never run it here).
 
 ## Current state
 
-SV done (accepted as-is). Coordinator pair plan-a-A3+plan-c-coding-done settled and channel
-closed: shared design at `PLANS/shared/plan-a-A3+plan-c-coding-done.md`, plan-a got its A3r
-resolution phase. Plan-c's C3r (record the shared render design, minimal, no code change) is
-active and acceptance-checked; its implementer started via `phase_subagent`.
+SV done. Pair plan-a-A3+plan-c-coding-done settled and channel closed (shared design +
+A3r on plan-a). C3r implemented as a zero-diff recording pass: branch reading found no mismatch
+on any plan-c-owned design item; fast gate green at `c36343e`; review clean; test budget 0/0.
 
 ## Learned rules
