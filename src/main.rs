@@ -4,6 +4,7 @@ mod camera;
 mod hittable;
 mod material;
 mod plane;
+mod png;
 mod ray;
 mod rng;
 mod sphere;
@@ -11,6 +12,7 @@ mod triangle;
 mod vec3;
 
 use std::io::{self, Write};
+use std::path::PathBuf;
 use std::rc::Rc;
 
 use camera::Camera;
@@ -23,10 +25,97 @@ use sphere::Sphere;
 use triangle::Triangle;
 use vec3::{Colour, Vec3};
 
-const WIDTH: usize = 200;
-const HEIGHT: usize = 100;
-const SAMPLES: usize = 16;
 const SEED: u64 = 42;
+const USAGE: &str =
+    "usage: toy-raytracer [--width N] [--height N] [--samples N] [--output PATH] [--format png|ppm]";
+
+/// The output image format.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Format {
+    Png,
+    Ppm,
+}
+
+/// The resolved command-line settings.
+struct Settings {
+    width: usize,
+    height: usize,
+    samples: usize,
+    output: PathBuf,
+    format: Format,
+}
+
+fn parse_settings(args: &[String]) -> Result<Settings, String> {
+    let mut width = 400usize;
+    let mut height = 200usize;
+    let mut samples = 16usize;
+    let mut output = PathBuf::from("render.png");
+    let mut format: Option<Format> = None;
+    let mut index = 0;
+    while index < args.len() {
+        let option = args[index].as_str();
+        if !matches!(
+            option,
+            "--width" | "--height" | "--samples" | "--output" | "--format"
+        ) {
+            return Err(format!("unknown option {option}\n{USAGE}"));
+        }
+        let Some(value) = args.get(index + 1) else {
+            return Err(format!("missing value for {option}\n{USAGE}"));
+        };
+        match option {
+            "--width" => width = parse_positive(value, "--width")?,
+            "--height" => height = parse_positive(value, "--height")?,
+            "--samples" => samples = parse_positive(value, "--samples")?,
+            "--output" => output = PathBuf::from(value),
+            "--format" => {
+                format = Some(match value.as_str() {
+                    "png" => Format::Png,
+                    "ppm" => Format::Ppm,
+                    _ => return Err(format!("unknown format {value}\n{USAGE}")),
+                });
+            }
+            _ => unreachable!(),
+        }
+        index += 2;
+    }
+    if width < 2 || height < 2 {
+        return Err(format!("width and height must be at least 2\n{USAGE}"));
+    }
+    if samples < 1 {
+        return Err(format!("samples must be at least 1\n{USAGE}"));
+    }
+    let resolved_format = match format {
+        Some(format) => format,
+        None => match output
+            .extension()
+            .and_then(|extension| extension.to_str())
+            .map(str::to_ascii_lowercase)
+            .as_deref()
+        {
+            Some("png") => Format::Png,
+            Some("ppm") => Format::Ppm,
+            _ => {
+                return Err(format!(
+                    "output extension must be .png or .ppm, or pass --format\n{USAGE}"
+                ));
+            }
+        },
+    };
+    Ok(Settings {
+        width,
+        height,
+        samples,
+        output,
+        format: resolved_format,
+    })
+}
+
+fn parse_positive(value: &str, option: &str) -> Result<usize, String> {
+    value
+        .parse::<usize>()
+        .map_err(|_| format!("bad value {value} for {option}\n{USAGE}"))
+}
 
 /// The sky gradient seen along a ray that misses every object.
 fn background(ray: &Ray) -> Colour {
@@ -104,11 +193,15 @@ fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
             }
             pixels.push(colour / samples as f64);
         }
+        let percent = (height - row) * 100 / height;
+        let _ = write!(io::stderr(), "\rRendering: {percent}%");
+        let _ = io::stderr().flush();
     }
+    let _ = writeln!(io::stderr());
     pixels
 }
 
-fn to_byte(channel: f64) -> u8 {
+pub(crate) fn to_byte(channel: f64) -> u8 {
     let corrected = channel.clamp(0.0, 1.0).sqrt();
     (255.999 * corrected) as u8
 }
@@ -132,9 +225,31 @@ fn write_ppm(
     Ok(())
 }
 
-fn main() -> io::Result<()> {
-    let pixels = render(WIDTH, HEIGHT, SAMPLES);
-    write_ppm(&mut io::stdout().lock(), WIDTH, HEIGHT, &pixels)
+fn main() {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    let settings = match parse_settings(&args) {
+        Ok(settings) => settings,
+        Err(message) => {
+            eprintln!("error: {message}");
+            std::process::exit(2);
+        }
+    };
+    let pixels = render(settings.width, settings.height, settings.samples);
+    let mut out = match std::fs::File::create(&settings.output) {
+        Ok(file) => file,
+        Err(error) => {
+            eprintln!("error: cannot write {}: {error}", settings.output.display());
+            std::process::exit(1);
+        }
+    };
+    let result = match settings.format {
+        Format::Png => png::write_png(&mut out, settings.width, settings.height, &pixels),
+        Format::Ppm => write_ppm(&mut out, settings.width, settings.height, &pixels),
+    };
+    if let Err(error) = result {
+        eprintln!("error: cannot write {}: {error}", settings.output.display());
+        std::process::exit(1);
+    }
 }
 
 #[cfg(test)]
@@ -150,5 +265,34 @@ mod tests {
     #[test]
     fn rendering_the_same_options_gives_the_same_colours() {
         assert_eq!(render(10, 5, 2), render(10, 5, 2));
+    }
+
+    #[test]
+    fn the_default_settings_match_the_documented_defaults() {
+        let settings = parse_settings(&[]).expect("the defaults parse");
+        assert_eq!(settings.width, 400);
+        assert_eq!(settings.height, 200);
+        assert_eq!(settings.samples, 16);
+        assert_eq!(settings.output, PathBuf::from("render.png"));
+        assert_eq!(settings.format, Format::Png);
+    }
+
+    #[test]
+    fn an_explicit_format_wins_over_the_output_extension() {
+        let args: Vec<String> = ["--output", "image.ppm", "--format", "png"]
+            .iter()
+            .map(|s| s.to_string())
+            .collect();
+        let settings = parse_settings(&args).expect("the settings parse");
+        assert_eq!(settings.format, Format::Png);
+    }
+
+    #[test]
+    fn a_repeated_option_keeps_its_last_value() {
+        let args: Vec<String> = ["--width", "10", "--width", "20"]
+            .iter()
+            .map(|s| s.to_string())
+            .collect();
+        assert_eq!(parse_settings(&args).expect("parses").width, 20);
     }
 }
