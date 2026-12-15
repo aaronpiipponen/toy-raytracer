@@ -2,9 +2,9 @@
 
 ## Next action
 
-B1 is done; B2 is active and detailed. Orchestrator acceptance check on B2 passed. Make the B2
-implementer call; a coordinator hold (pair plan-a-A2+plan-b-B2, plan-b leading) may refuse it, in
-which case follow the hold and settle via the channel when it opens.
+Settlement agreed with plan-a and written to `PLANS/shared/plan-a-A2+plan-b-B2.md`. A fresh
+advancer is writing both resolution phases (B2r and A2r). Acceptance-check both files, then
+`channel_close`, then continue the loop with B2r.
 
 ## Current state
 
