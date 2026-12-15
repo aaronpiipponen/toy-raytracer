@@ -9,7 +9,7 @@
 **Current state (verified):**
 - `src/main.rs` on branch `plan-a` - `fn render(width: usize, height: usize) -> Vec<Colour>` seeds `let mut rng = Rng::new(SEED)` with `SEED = 7` before the row loop and pushes one `ray_colour(&camera.ray(u, v), &world, &mut rng)` per pixel, where `u = column as f64 / (width - 1) as f64` and `v = row as f64 / (height - 1) as f64`.
 - `src/main.rs` on branch `plan-a` - `fn ray_colour(ray: &Ray, world: &dyn Hittable, rng: &mut Rng) -> Colour` follows scattered rays to `MAX_BOUNCES = 50` and consumes `rng` through `hit.material.scatter`.
-- `src/main.rs` on branch `plan-a` - `fn to_byte(channel: f64) -> u8` already applies grammar by computing `(255.999 * channel.clamp(0.0, 1.0).sqrt()) as u8`. Keep that formula byte for byte.
+- `src/main.rs` on branch `plan-a` - `fn to_byte(channel: f64) -> u8` already applies gamma 2 by computing `(255.999 * channel.clamp(0.0, 1.0).sqrt()) as u8`. Keep that formula byte for byte.
 - `src/main.rs` on branch `plan-a` - the only `render` callers are `main` (`let pixels = render(WIDTH, HEIGHT)`, with `WIDTH = 200` and `HEIGHT = 100`) and the test `the_top_row_is_sky` (`render(WIDTH, HEIGHT)`).
 - `src/rng.rs` - `Rng::new(seed: u64)`, `next_u64(&mut self) -> u64`, and `next_f64(&mut self) -> f64` returning a float in 0..1.
 - `src/camera.rs` - `Camera::ray(&self, u: f64, v: f64) -> Ray`, with `u` and `v` in 0..=1 from the lower left in the documented domain and linear extrapolation outside that range.
