@@ -2,13 +2,15 @@
 
 ## Next action
 
-A2 implementer started via `phase_subagent A2`; wait for its receipt, then spawn a fresh
-phase-advancer in REVIEW AND ADVANCE mode.
+Spawn a fresh phase-advancer in REVIEW AND ADVANCE mode for A2 with the receipt below. A3 is
+held (pair plan-a-A3+plan-c, plan-c leads): after A2 advances, detail A3 only as far as the
+loop requires, then make the A3 `phase_subagent` call and obey the hold.
 
 ## Current state
 
-A1 and A2r done (674e544, 7c92a7a). A2 active/detailed (`phases/A2-glass.md`): Dielectric with
-Snell/TIR/Schlick via front_face and ray-facing normal, one glass sphere in scene. A3 remains
-planned under coordinator hold (pair plan-a-A3+plan-c, plan-c leads). `docs-pass.md` holds one item.
+A2 implemented at 451df577eba48c45ddc4b0318f923d074298e77f (base 7c92a7a...): Dielectric
+(Snell/TIR/Schlick, white attenuation), glass sphere in scene; fast gate and rendered-image
+gate passed; test budget 3 added / 0 deleted. Awaiting advancer review/advance.
+`docs-pass.md` holds one item for the release.
 
 ## Learned rules

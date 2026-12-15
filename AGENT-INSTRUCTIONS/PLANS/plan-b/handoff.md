@@ -2,8 +2,8 @@
 
 ## Next action
 
-B2 implementer returned a complete receipt (`c817efe..520b1ae`). Spawn a fresh advancer in
-`REVIEW AND ADVANCE` mode for B2; it should advance B2 and detail B3, then acceptance-check B3.
+B2 is done and B3 is detailed and active. Orchestrator acceptance check on B3 passed. B3's
+implementer is starting; on its receipt, review-and-advance B3, then run the closing survey (SV).
 
 ## Current state
 
