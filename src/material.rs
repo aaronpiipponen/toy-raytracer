@@ -82,12 +82,15 @@ mod tests {
     fn a_diffuse_material_keeps_its_albedo_and_scatters_away_from_the_surface() {
         let albedo = Colour::new(0.7, 0.3, 0.3);
         let material = Lambertian::new(albedo);
-        let hit = HitRecord {
-            t: 1.0,
-            point: Vec3::new(0.0, 0.0, -1.0),
-            normal: Vec3::new(0.0, 0.0, 1.0),
-            material: Rc::new(Lambertian::new(albedo)),
-        };
+        let hit = HitRecord::new(
+            &Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0)),
+            1.0,
+            Vec3::new(0.0, 0.0, -1.0),
+            Vec3::new(0.0, 0.0, 1.0),
+            0.0,
+            0.0,
+            Rc::new(Lambertian::new(albedo)),
+        );
         let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
         let mut rng = Rng::new(7);
         for _ in 0..3 {
@@ -104,12 +107,15 @@ mod tests {
     fn a_metal_with_no_fuzz_reflects_about_the_normal() {
         let albedo = Colour::new(0.8, 0.8, 0.8);
         let material = Metal::new(albedo, 0.0);
-        let hit = HitRecord {
-            t: 1.0,
-            point: Vec3::new(0.0, 0.0, -1.0),
-            normal: Vec3::new(0.0, 0.0, 1.0),
-            material: Rc::new(Metal::new(albedo, 0.0)),
-        };
+        let hit = HitRecord::new(
+            &Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0)),
+            1.0,
+            Vec3::new(0.0, 0.0, -1.0),
+            Vec3::new(0.0, 0.0, 1.0),
+            0.0,
+            0.0,
+            Rc::new(Metal::new(albedo, 0.0)),
+        );
         let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
         let mut rng = Rng::new(7);
         let (attenuation, scattered) = material
@@ -126,12 +132,15 @@ mod tests {
     fn a_metal_reflection_into_the_surface_is_absorbed() {
         let albedo = Colour::new(0.8, 0.8, 0.8);
         let material = Metal::new(albedo, 0.0);
-        let hit = HitRecord {
-            t: 1.0,
-            point: Vec3::new(0.0, 0.0, -1.0),
-            normal: Vec3::new(0.0, 0.0, -1.0),
-            material: Rc::new(Metal::new(albedo, 0.0)),
-        };
+        let hit = HitRecord::new(
+            &Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, 1.0)),
+            1.0,
+            Vec3::new(0.0, 0.0, -1.0),
+            Vec3::new(0.0, 0.0, -1.0),
+            0.0,
+            0.0,
+            Rc::new(Metal::new(albedo, 0.0)),
+        );
         let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
         let mut rng = Rng::new(7);
         assert!(material.scatter(&ray_in, &hit, &mut rng).is_none());
