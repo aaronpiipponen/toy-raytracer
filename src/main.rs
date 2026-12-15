@@ -74,17 +74,26 @@ fn scene() -> HittableList {
     world
 }
 
-/// Every pixel's colour, row by row from the top.
-fn render(width: usize, height: usize) -> Vec<Colour> {
+/// Every pixel's colour, row by row from the top. Each pixel averages `samples` rays jittered
+/// inside the pixel, sharing the one seeded generator.
+fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
     let world = scene();
     let camera = Camera::new(width as f64 / height as f64);
     let mut rng = Rng::new(SEED);
     let mut pixels = Vec::with_capacity(width * height);
     for row in (0..height).rev() {
         for column in 0..width {
-            let u = column as f64 / (width - 1) as f64;
-            let v = row as f64 / (height - 1) as f64;
-            pixels.push(ray_colour(&camera.ray(u, v), &world, &mut rng));
+            let mut colour = Colour::new(0.0, 0.0, 0.0);
+            for _ in 0..samples {
+                let ju = rng.next_f64() - 0.5;
+                let jv = rng.next_f64() - 0.5;
+                let ray = camera.ray(
+                    column as f64 / (width - 1) as f64 + ju / (width - 1) as f64,
+                    row as f64 / (height - 1) as f64 + jv / (height - 1) as f64,
+                );
+                colour = colour + ray_colour(&ray, &world, &mut rng);
+            }
+            pixels.push(colour / samples as f64);
         }
     }
     pixels
@@ -114,7 +123,7 @@ fn write_ppm(
 }
 
 fn main() -> io::Result<()> {
-    let pixels = render(WIDTH, HEIGHT);
+    let pixels = render(WIDTH, HEIGHT, 16);
     write_ppm(&mut io::stdout().lock(), WIDTH, HEIGHT, &pixels)
 }
 
@@ -124,7 +133,19 @@ mod tests {
 
     #[test]
     fn the_top_row_is_sky() {
-        let pixels = render(WIDTH, HEIGHT);
+        let pixels = render(WIDTH, HEIGHT, 16);
         assert!(pixels[0].z > pixels[0].x, "the sky is bluer than it is red");
+    }
+
+    #[test]
+    fn render_is_reproducible_for_the_same_options() {
+        assert_eq!(render(8, 4, 4), render(8, 4, 4));
+    }
+
+    #[test]
+    fn render_averages_the_requested_number_of_samples() {
+        let single = render(8, 4, 1);
+        let averaged = render(8, 4, 16);
+        assert!(single.iter().zip(&averaged).any(|(a, b)| a != b));
     }
 }
