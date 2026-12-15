@@ -3,6 +3,7 @@
 use std::f64::consts::PI;
 use std::rc::Rc;
 
+use crate::aabb::Aabb;
 use crate::hittable::{HitRecord, Hittable};
 use crate::material::Material;
 use crate::ray::Ray;
@@ -58,6 +59,11 @@ impl Hittable for Sphere {
             Rc::clone(&self.material),
         ))
     }
+
+    fn bounding_box(&self) -> Option<Aabb> {
+        let offset = Vec3::new(self.radius, self.radius, self.radius);
+        Some(Aabb::new(self.center - offset, self.center + offset))
+    }
 }
 
 #[cfg(test)]
@@ -67,13 +73,17 @@ mod tests {
 
     use super::*;
 
-    #[test]
-    fn a_ray_through_the_center_hits_the_near_surface() {
-        let sphere = Sphere::new(
+    fn sphere() -> Sphere {
+        Sphere::new(
             Vec3::new(0.0, 0.0, -2.0),
             0.5,
             Rc::new(Lambertian::new(Colour::new(0.8, 0.8, 0.8))),
-        );
+        )
+    }
+
+    #[test]
+    fn a_ray_through_the_center_hits_the_near_surface() {
+        let sphere = sphere();
         let ray = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
         let hit = sphere
             .hit(&ray, 0.001, f64::INFINITY)
@@ -88,11 +98,7 @@ mod tests {
 
     #[test]
     fn a_ray_from_inside_the_sphere_hits_the_back_face() {
-        let sphere = Sphere::new(
-            Vec3::new(0.0, 0.0, -2.0),
-            0.5,
-            Rc::new(Lambertian::new(Colour::new(0.8, 0.8, 0.8))),
-        );
+        let sphere = sphere();
         let ray = Ray::new(Vec3::new(0.0, 0.0, -2.0), Vec3::new(0.0, 0.0, 1.0));
         let hit = sphere
             .hit(&ray, 0.001, f64::INFINITY)
@@ -105,12 +111,20 @@ mod tests {
     }
 
     #[test]
-    fn a_ray_beside_the_sphere_misses() {
-        let sphere = Sphere::new(
-            Vec3::new(0.0, 0.0, -2.0),
-            0.5,
-            Rc::new(Lambertian::new(Colour::new(0.8, 0.8, 0.8))),
+    fn the_sphere_bounding_box_spans_the_center_plus_and_minus_the_radius() {
+        let sphere = sphere();
+        assert_eq!(
+            sphere.bounding_box(),
+            Some(Aabb::new(
+                Vec3::new(-0.5, -0.5, -2.5),
+                Vec3::new(0.5, 0.5, -1.5)
+            ))
         );
+    }
+
+    #[test]
+    fn a_ray_beside_the_sphere_misses() {
+        let sphere = sphere();
         let ray = Ray::new(Vec3::new(1.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
         assert!(sphere.hit(&ray, 0.001, f64::INFINITY).is_none());
     }
