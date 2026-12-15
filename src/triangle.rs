@@ -1,5 +1,6 @@
 //! Triangles.
 
+use crate::aabb::Aabb;
 use crate::hittable::{HitRecord, Hittable};
 use crate::ray::Ray;
 use crate::vec3::Vec3;
@@ -50,6 +51,20 @@ impl Hittable for Triangle {
             bary_u,
             bary_v,
         ))
+    }
+
+    fn bounding_box(&self) -> Option<Aabb> {
+        let min = Vec3::new(
+            self.v0.x.min(self.v1.x).min(self.v2.x),
+            self.v0.y.min(self.v1.y).min(self.v2.y),
+            self.v0.z.min(self.v1.z).min(self.v2.z),
+        );
+        let max = Vec3::new(
+            self.v0.x.max(self.v1.x).max(self.v2.x),
+            self.v0.y.max(self.v1.y).max(self.v2.y),
+            self.v0.z.max(self.v1.z).max(self.v2.z),
+        );
+        Some(Aabb::new(min, max))
     }
 }
 
