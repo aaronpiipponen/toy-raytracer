@@ -2,14 +2,15 @@
 
 ## Next action
 
-A1 implementer has been started; wait for its verification receipt, then spawn a fresh
-phase-advancer in REVIEW AND ADVANCE mode with that receipt.
+Spawn a fresh phase-advancer in REVIEW AND ADVANCE mode for A1 with the implementer receipt
+below. Then, per its result, detail the next active phase (A2 is held for pair
+plan-a-A2+plan-b-B2; plan-b leads — make the A2 implementer call when reached and obey the hold).
 
 ## Current state
 
-Acceptance check on `phases/A1-diffuse-and-metal-materials.md` passed: it matches
-requirements 1-3 and 6 and the gamma clause of 5, stays inside scope (no glass, sampling,
-face-side, CLI or PNG), respects the 3-test cap and adds no receipt/hash machinery or
-dependency. No code is implemented yet. `docs-pass.md` holds one item for the release.
+A1 implemented at 674e544325f37614421e8ea5e701538541396730 (base e180476...): Material trait,
+Lambertian/Metal, HitRecord material, 50-bounce loop, gamma 2, seeded Rng; fast gate and
+rendered-image gate passed; test budget 3 added / 1 deleted. Awaiting advancer review/advance.
+`docs-pass.md` holds one item for the release.
 
 ## Learned rules

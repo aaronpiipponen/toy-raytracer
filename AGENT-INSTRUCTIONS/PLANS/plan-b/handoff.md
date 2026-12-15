@@ -2,8 +2,9 @@
 
 ## Next action
 
-B1 implementer returned a complete receipt (`e180476..c817efe`); spawn a fresh phase-advancer in
-`REVIEW AND ADVANCE` mode for B1, then acceptance-check B2 before its implementer.
+B1 is done; B2 is active and detailed. Orchestrator acceptance check on B2 passed. Make the B2
+implementer call; a coordinator hold (pair plan-a-A2+plan-b-B2, plan-b leading) may refuse it, in
+which case follow the hold and settle via the channel when it opens.
 
 ## Current state
 
