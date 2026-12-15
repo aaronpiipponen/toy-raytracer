@@ -20,8 +20,8 @@
 | A2 | Glass | done | standard | A2r | `phases/done/A2-glass.md` | a glass sphere refracts | gates green, rendered image shows a glass sphere |
 | A3r | Align render with the shared design | done | full | A1, A2 | `phases/done/A3r-align-render-with-the-shared-design.md` | `render(width, height, samples)` averages jittered samples from one seeded generator in the pinned draw order, gamma stays in `to_byte` | gates green, rendered image shows smooth edges |
 | A3 | Samples per pixel | done | standard | A1, A3r | `phases/done/A3-samples-per-pixel.md` | each pixel averages jittered samples | gates green, edges are smooth in the rendered image |
-| SV | Closing survey | active | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
-| REL | Release | ready | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
+| SV | Closing survey | done | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
+| REL | Release | done | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
 
 ## How to implement this plan
 
