@@ -1,5 +1,6 @@
 //! Triangles.
 
+use crate::aabb::Aabb;
 use crate::hittable::{HitRecord, Hittable};
 use crate::ray::Ray;
 use crate::vec3::Vec3;
@@ -43,6 +44,21 @@ impl Hittable for Triangle {
         let outward_normal = edge1.cross(edge2).unit();
         Some(HitRecord::new(ray, t, ray.at(t), outward_normal, u, v))
     }
+
+    fn bounding_box(&self) -> Option<Aabb> {
+        Some(Aabb::new(
+            Vec3::new(
+                self.v0.x.min(self.v1.x).min(self.v2.x),
+                self.v0.y.min(self.v1.y).min(self.v2.y),
+                self.v0.z.min(self.v1.z).min(self.v2.z),
+            ),
+            Vec3::new(
+                self.v0.x.max(self.v1.x).max(self.v2.x),
+                self.v0.y.max(self.v1.y).max(self.v2.y),
+                self.v0.z.max(self.v1.z).max(self.v2.z),
+            ),
+        ))
+    }
 }
 
 #[cfg(test)]
@@ -67,5 +83,21 @@ mod tests {
         assert_eq!(hit.normal, Vec3::new(0.0, 0.0, 1.0));
         let outside = Ray::new(Vec3::new(1.5, 1.5, 0.0), Vec3::new(0.0, 0.0, -1.0));
         assert!(triangle.hit(&outside, 0.001, f64::INFINITY).is_none());
+    }
+
+    #[test]
+    fn the_triangle_bounding_box_spans_its_vertices_componentwise() {
+        let triangle = Triangle::new(
+            Vec3::new(0.0, 0.0, -2.0),
+            Vec3::new(2.0, 0.0, -2.0),
+            Vec3::new(0.0, 2.0, -2.0),
+        );
+        assert_eq!(
+            triangle.bounding_box(),
+            Some(Aabb::new(
+                Vec3::new(0.0, 0.0, -2.0),
+                Vec3::new(2.0, 2.0, -2.0)
+            ))
+        );
     }
 }
