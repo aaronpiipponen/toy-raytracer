@@ -28,6 +28,10 @@ impl Vec3 {
         )
     }
 
+    pub fn length_squared(self) -> f64 {
+        self.dot(self)
+    }
+
     pub fn length(self) -> f64 {
         self.dot(self).sqrt()
     }
