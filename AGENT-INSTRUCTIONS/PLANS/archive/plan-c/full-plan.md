@@ -21,7 +21,7 @@
 | C3 | Progress line | done | minimal | C1 | `phases/done/C3-progress-line.md` | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
 | C3r | Record the shared render design | done | minimal | C1, C3 | `phases/done/C3r-record-the-shared-render-design.md` | the branch stands recorded as carrying plan-c's side of the shared design, with no code change | fast gate green on the recorded revision |
 | SV | Closing survey | done | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
-| REL | Release | ready | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
+| REL | Release | done | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
 
 C2 was folded into C1 so that PPM never becomes unreachable code and the format choice exists in
 the same change that makes `render.png` the default.

@@ -2,14 +2,14 @@
 
 ## Next action
 
-A3r implementer started via `phase_subagent A3r`; wait for its receipt, then spawn a fresh
-phase-advancer in REVIEW AND ADVANCE mode.
+Spawn a fresh phase-advancer in REVIEW AND ADVANCE mode for A3r with the receipt below, then
+acceptance-check and detail A3 fresh (it returns to planned after A3r).
 
 ## Current state
 
-Pair plan-a-A3+plan-c-coding-done resolved (shared design in
-`PLANS/shared/plan-a-A3+plan-c-coding-done.md`). A1/A2r/A2 done (latest 451df57). A3r active
-and detailed (`phases/A3r-align-render-with-the-shared-design.md`); A3 returns to planned after
-A3r and is re-detailed fresh. `docs-pass.md` holds one item for the release.
+A3r implemented at f85d9a1d0f213afecc28af7bd7e375cf3645144a (base 451df57...):
+`render(width, height, samples)` with jittered averaged samples, pinned draw order, gamma
+unchanged; fast gate and rendered-image gate passed; test budget 2 added / 0 deleted.
+Awaiting advancer review/advance. `docs-pass.md` holds one item for the release.
 
 ## Learned rules
