@@ -2,13 +2,12 @@
 
 ## Next action
 
-Spawn fresh `phase-advancer` REVIEW AND ADVANCE for B1 with receipt below.
+B2 implementer is running via `phase_subagent`; on its receipt, spawn fresh `phase-advancer` REVIEW AND ADVANCE.
 
 ## Current state
 
-B1 implemented at `6d583678a45a2636ec461df3037d4bbfb2bef5f9` (base `e180476...`): cargo test 7 passed,
-build/clippy/fmt/diff-check ok, PPM byte-identical, reviewer pass 1 no real finding, test budget 2/0.
-Outside-scope notes for advancer: pre-existing plan-referencing comments in `src/main.rs:6` and
-`src/vec3.rs:21`. User-specific test not required.
+B1 done and compressed. B2 detailed/audited; orchestrator acceptance check passed 2026-12-16: matches
+full-plan/requirements 8-9, 3 new tests at cap, derived plane axes, two B1 comment carry-overs in touched
+files only. No autonomous decisions recorded yet.
 
 ## Learned rules

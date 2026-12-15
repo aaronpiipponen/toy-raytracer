@@ -4,7 +4,7 @@
 **Depends on:** B1 (done, `phases/done/B1-face-side-and-texture-coordinates.md`): `HitRecord::new` is the only constructor and sets the face side and the ray-facing normal.
 **Scope:** two new shape modules, `src/plane.rs` and `src/triangle.rs`, each implementing `Hittable` through `HitRecord::new`; the fixed scene in `src/main.rs` gains one triangle; two carry-over comment fixes from B1. No material, bounds, output, command-line or camera change.
 **Gate level:** standard - two bounded new shapes behind the existing trait, plus one scene addition whose rendered image must change in exactly the triangle's pixels; no data, credential or cross-package seam is touched.
-**Simplicity statement:** the phase handles only a plane with a non-zero normal and a non-degenerate triangle. A ray parallel to a plane or to a triangle's plane, and a hit outside the triangle, return `None`. No epsilon beyond the named `1e-12` determinant test, no back-face culling, no second constructor, no stored axes on the plane, and no bounding volume. The plane is not added to the scene, so `#[allow(dead_code)]` marks it until its test and later scene work use it.
+**Simplicity statement:** the phase handles only a plane with a non-zero normal and a non-degenerate triangle. A ray parallel to a plane or to a triangle's plane, and a hit outside the triangle, return `None`. No epsilon beyond the named `1e-12` determinant test, no back-face culling, no second constructor, no stored axes on the plane, and no bounding volume. The plane is not added to the scene, so its module declaration carries `#[allow(dead_code)]`, mirroring `rng`, until later scene work uses it.
 
 **Current state (verified):**
 - `src/hittable.rs:42-45` - `pub trait Hittable { fn hit(&self, ray: &Ray, t_min: f64, t_max: f64) -> Option<HitRecord>; }` (unchanged by this phase).
@@ -35,7 +35,6 @@
    use crate::ray::Ray;
    use crate::vec3::Vec3;
 
-   #[allow(dead_code)]
    pub struct Plane {
        pub point: Vec3,
        pub normal: Vec3,
@@ -74,7 +73,7 @@
    }
    ```
 
-   The stored normal need not be unit length; `hit` works with `self.normal.unit()`. The two in-plane axes are derived in `hit` from that unit normal and the named helper rule, and are not stored. `#[allow(dead_code)]` on the struct covers the non-test build, since the scene does not hold a plane in this phase; the test build uses it. No other allowance.
+   The stored normal need not be unit length; `hit` works with `self.normal.unit()`. The two in-plane axes are derived in `hit` from that unit normal and the named helper rule, and are not stored. The scene does not hold a plane in this phase, so step 3 puts `#[allow(dead_code)]` on the `mod plane;` declaration, exactly as `src/main.rs:7` does for `mod rng;`; that module-level allowance covers the struct and `Plane::new` in the non-test build. No other allowance.
 
 2. Create `src/triangle.rs` (Möller-Trumbore, double-sided):
 
@@ -130,7 +129,7 @@
 
    Negative `det` is a hit from the back face, not a miss: there is no culling, and `HitRecord::new` records the back face and turns the normal against the ray. The stored texture coordinates are `(bary_u, bary_v)`, the barycentric coordinates of the hit point with weights on `v1` and `v2`.
 
-3. `src/main.rs` - declare the modules in the existing alphabetical list: add `mod plane;` after `mod hittable;` and `mod triangle;` after `mod sphere;`. Add `use triangle::Triangle;` beside the other `use` lines. In `scene()`, after the two spheres, add exactly:
+3. `src/main.rs` - declare the modules in the existing alphabetical list: add `#[allow(dead_code)]` on its own line followed by `mod plane;` after `mod hittable;` (the allowance mirrors `mod rng;` at `src/main.rs:7-8` and covers `Plane::new` in the non-test build), and add `mod triangle;` after `mod sphere;`. Add `use triangle::Triangle;` beside the other `use` lines. In `scene()`, after the two spheres, add exactly:
 
    ```rust
    world.add(Box::new(Triangle::new(
@@ -146,7 +145,7 @@
 
 5. Tests in the new modules' `mod tests`, exactly the three named under Tests. Nothing else changes in `src/sphere.rs`, `src/hittable.rs` or `src/camera.rs`.
 
-6. `AGENT-INSTRUCTIONS/LOCAL/project.md` - add `plane.rs` (infinite planes) and `triangle.rs` (triangles) to the `src/` repository-map list, beside `sphere.rs`. No `docs/` page changes: `docs/requirements.md` items 8 and 9 already state this behaviour, and `README.md` names no modules.
+6. `AGENT-INSTRUCTIONS/LOCAL/project.md` - add `plane.rs` (infinite planes) and `triangle.rs` (triangles) to the `src/` repository-map list, beside `sphere.rs`, and delete the `material.rs` entry from that same list (no such file exists in `src/`; verified by listing the directory). No `docs/` page changes: `docs/requirements.md` items 8 and 9 already state this behaviour, and `README.md` names no modules.
 
 **Callers / wiring to update:**
 - `src/main.rs` `scene()` - gains the triangle above; `ray_colour` and `render` need no edit.
