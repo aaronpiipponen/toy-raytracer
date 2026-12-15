@@ -58,10 +58,12 @@ fn scene() -> HittableList {
 }
 
 /// Every pixel's colour, row by row from the top, as the average of `samples` rays per pixel.
+/// Each finished row is reported on standard error as `<done> / <height> rows`.
 fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
     let world = scene();
     let camera = Camera::new(width as f64 / height as f64);
     let mut pixels = Vec::with_capacity(width * height);
+    let mut rows_done = 0usize;
     for row in (0..height).rev() {
         for column in 0..width {
             let u = column as f64 / (width - 1) as f64;
@@ -73,7 +75,13 @@ fn render(width: usize, height: usize, samples: usize) -> Vec<Colour> {
             }
             pixels.push(colour / samples as f64);
         }
+        rows_done += 1;
+        eprint!("\r{rows_done} / {height} rows");
+        io::stderr()
+            .flush()
+            .expect("writing progress to standard error");
     }
+    eprintln!();
     pixels
 }
 
