@@ -2,9 +2,9 @@
 
 ## Next action
 
-Settlement agreed with plan-a and written to `PLANS/shared/plan-a-A2+plan-b-B2.md`. A fresh
-advancer is writing both resolution phases (B2r and A2r). Acceptance-check both files, then
-`channel_close`, then continue the loop with B2r.
+Settlement closed (`channel_close` done; plan-a has A2r). B2r is active and detailed; acceptance
+checks on B2r and A2r passed. Start B2r's implementer, then review-and-advance it, then detail B2
+fresh before its implementer.
 
 ## Current state
 
