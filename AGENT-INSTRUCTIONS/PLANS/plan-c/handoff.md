@@ -2,15 +2,14 @@
 
 ## Next action
 
-Survey note written and presented for acceptance. On acceptance: mark SV done (no remediation
-phase proposed), then report ready for release and stop — the release is a separate session.
-A coordinator hold (pair plan-a-A3+plan-c-coding-done) is armed; plan-c leads that settlement
-when the channel opens, before any status change takes effect.
+C3r implementer is running. On its receipt, spawn a fresh advancer in `REVIEW AND ADVANCE` mode
+for C3r. Then plan-c is ready for the release milestone (separate session; never run it here).
 
 ## Current state
 
-C1 and C3 done and compressed. Closing survey complete at `findings/closing-survey-2026-12-16.md`:
-no in-scope defect needs remediation; final gate run recorded at HEAD `c36343e` (fast gate green,
-80x40 PNG opens, PPM writes, .jpg rejected exit 2). Minor items deferred to release. No UT row.
+SV done (accepted as-is). Coordinator pair plan-a-A3+plan-c-coding-done settled and channel
+closed: shared design at `PLANS/shared/plan-a-A3+plan-c-coding-done.md`, plan-a got its A3r
+resolution phase. Plan-c's C3r (record the shared render design, minimal, no code change) is
+active and acceptance-checked; its implementer started via `phase_subagent`.
 
 ## Learned rules

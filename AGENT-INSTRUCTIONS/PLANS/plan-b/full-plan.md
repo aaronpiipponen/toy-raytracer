@@ -19,7 +19,7 @@
 | B2r | Confirm the hit record shape | done | minimal | B1 | `phases/done/B2r-confirm-the-hit-record-shape.md` | the branch record matches the shared shape without the material parameter | gates green |
 | B2 | Planes and triangles | done | standard | B2r | `phases/done/B2-planes-and-triangles.md` | the scene can hold planes and triangles | gates green, rendered image shows a triangle |
 | B3 | Bounding boxes | done | standard | B2 | `phases/done/B3-bounding-boxes.md` | the scene list skips objects whose box the ray misses | gates green, same image as before |
-| SV | Closing survey | active | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
+| SV | Closing survey | done | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
 | REL | Release | ready | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
 
 ## How to implement this plan

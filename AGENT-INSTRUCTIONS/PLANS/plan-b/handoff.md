@@ -4,9 +4,10 @@
 
 All implementation phases are done (B1, B2r, B2, B3) and the closing survey is written at
 `findings/closing-survey-2026-12-16.md` (no remediation needed; final gates green at `bd6411c`).
-SV is awaiting user acceptance of the survey results. After acceptance: mark SV done, then stop —
-the release is a separate session the driver starts. `docs-pass.md` carries the repository-map
-fix for the release.
+The user accepted the survey results on 2026-12-16 and SV is marked done; no remediation phase
+was needed. The plan's implementation and cleanup work is complete. Stop here: the release (REL)
+is a separate session the driver starts, never this one. `docs-pass.md` carries the
+repository-map fix for the release.
 
 ## Current state
 
