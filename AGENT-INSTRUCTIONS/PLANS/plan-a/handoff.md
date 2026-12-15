@@ -2,15 +2,14 @@
 
 ## Next action
 
-Spawn a fresh `phase-advancer` with `REVIEW AND ADVANCE` for A1 with the receipt below.
+A2 passed the orchestrator acceptance check; start its implementer with `phase_subagent` for A2.
 
 ## Current state
 
-A1 is implemented on branch `plan-a` at `a107e6bd5b4b8a028cf63e0e5e45afeaca241068`
-(base `e180476c23edf84bdd26d612cc5ab3ca32eeaf1b`). Receipt: `cargo test material` 3 passed,
-`cargo test` 7 passed, build/clippy/fmt/diff-check clean, two release renders byte-identical and
-PNG viewed (matte and metal spheres); test budget 3 added / 1 deleted; reviewer pass 1 found no
-real finding. One deviation: `Material` not imported in `main.rs` (unused-import warning).
-`docs-pass.md` holds one item for the release. Autonomous mode is on (driver brief).
+A1 is done (compressed to `phases/done/A1-diffuse-and-metal-materials.md`, commit `a107e6b`).
+A2 glass is active and detailed at `phases/A2-glass.md`; acceptance check passed (requirement 4,
+scope, test budget, simplicity). Autonomous decision recorded in `autonomous-decisions.md`: A2
+proceeds against today's outward normal without a coordinator settlement (serial run).
+`docs-pass.md` holds one item for the release.
 
 ## Learned rules

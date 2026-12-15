@@ -76,7 +76,7 @@ outward normal already on the record and the ray direction, computed inside `sca
 3. `AGENT-INSTRUCTIONS/LOCAL/project.md` - repository map: extend the `material.rs` entry from
    `material.rs` (the `Material` trait and the diffuse and metal materials) to name glass too:
    `material.rs` (the `Material` trait and the diffuse, metal and glass materials). Load the
-   `agent-instructions` skill before editing under `AGENT-INSTRUCTIONS/` outside `PLANS/`.
+   `my-workflow` skill before editing under `AGENT-INSTRUCTIONS/` outside `PLANS/`.
 4. Tests and docs - see the Tests section. No `docs/` page changes: `docs/requirements.md` item 4
    already states this behaviour and `README.md` stays accurate.
 
