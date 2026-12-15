@@ -2,15 +2,14 @@
 
 ## Next action
 
-Spawn a fresh `phase-advancer` with `REVIEW AND ADVANCE` for C1 using the implementer's receipt
-below. Then acceptance-check C3 before detailing it.
+Spawn fresh `phase-advancer` `REVIEW AND ADVANCE` for C3 with its receipt below, then SV.
 
 ## Current state
 
-C1 implemented and committed at `899b592d68fc80c3dd0fc2bf7c692be14883a507` on `plan-c`
-(base `e180476c23edf84bdd26d612cc5ab3ca32eeaf1b`). Receipt: 3 new CLI tests, full test suite,
-build, clippy, fmt, diff-check, rendered-image and acceptance gates all pass; one reviewer pass,
-no real findings. Three pre-existing outside-scope comment findings in `main.rs`/`vec3.rs`/
-`hittable.rs` were left unfixed for the advancer to route. C2 is `not applicable`.
+C1 done (compressed to `phases/done/C1-png-writer-and-command-line.md`, commit `899b592`).
+C3 detailed, auditor PASS, orchestrator acceptance check passed 2026-12-16: matches
+requirement 13, byte-identical image proof, 0 new tests justified, no new option. Three
+pre-existing future-plan comments in `main.rs`/`vec3.rs`/`hittable.rs` left for the
+materials/geometry plans that own those files. C2 `not applicable`; no UT row.
 
 ## Learned rules
