@@ -3,9 +3,11 @@
 mod camera;
 mod hittable;
 mod material;
+mod plane;
 mod ray;
 mod rng;
 mod sphere;
+mod triangle;
 mod vec3;
 
 use std::io::{self, Write};
@@ -14,9 +16,11 @@ use std::rc::Rc;
 use camera::Camera;
 use hittable::{Hittable, HittableList};
 use material::{Dielectric, Lambertian, Metal};
+use plane::Plane;
 use ray::Ray;
 use rng::Rng;
 use sphere::Sphere;
+use triangle::Triangle;
 use vec3::{Colour, Vec3};
 
 const WIDTH: usize = 200;
@@ -38,6 +42,7 @@ fn ray_colour(ray: &Ray, world: &dyn Hittable, rng: &mut Rng) -> Colour {
         let Some(hit) = world.hit(&current, 0.001, f64::INFINITY) else {
             return throughput * background(&current);
         };
+        debug_assert!((0.0..=1.0).contains(&hit.u) && (0.0..=1.0).contains(&hit.v));
         let Some((attenuation, scattered)) = hit.material.scatter(&current, &hit, rng) else {
             return Vec3::new(0.0, 0.0, 0.0);
         };
@@ -68,6 +73,17 @@ fn scene() -> HittableList {
         Vec3::new(-1.0, -0.25, -1.0),
         0.25,
         Rc::new(Dielectric::new(1.5)),
+    )));
+    world.add(Box::new(Triangle::new(
+        Vec3::new(-2.2, 0.6, -2.0),
+        Vec3::new(-1.5, 0.6, -2.0),
+        Vec3::new(-1.85, 1.3, -2.0),
+        Rc::new(Lambertian::new(Colour::new(0.2, 0.6, 0.7))),
+    )));
+    world.add(Box::new(Plane::new(
+        Vec3::new(0.0, -0.5, -1.0),
+        Vec3::new(0.0, 1.0, 0.0),
+        Rc::new(Lambertian::new(Colour::new(0.8, 0.8, 0.8))),
     )));
     world
 }

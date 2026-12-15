@@ -72,8 +72,7 @@ impl Dielectric {
 impl Material for Dielectric {
     fn scatter(&self, ray_in: &Ray, hit: &HitRecord, rng: &mut Rng) -> Option<(Colour, Ray)> {
         let attenuation = Vec3::new(1.0, 1.0, 1.0);
-        let front_face = ray_in.direction.dot(hit.normal) < 0.0;
-        let refraction_ratio = if front_face {
+        let refraction_ratio = if hit.front_face {
             1.0 / self.refractive_index
         } else {
             self.refractive_index
@@ -134,6 +133,9 @@ mod tests {
             t: 1.0,
             point: Vec3::new(0.0, 0.0, 0.0),
             normal: Vec3::new(0.0, 1.0, 0.0),
+            front_face: true,
+            u: 0.0,
+            v: 0.0,
             material,
         }
     }
