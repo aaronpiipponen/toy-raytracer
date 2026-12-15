@@ -2,14 +2,14 @@
 
 ## Next action
 
-Spawn a fresh `phase-advancer` with `REVIEW AND ADVANCE` for A3 with the receipt below.
+Run the closing survey (SV, now active): one read-only `ops-scout` per area in parallel, then one
+cross-check scout, then write the dated survey note for user acceptance. No UT row in this plan.
 
 ## Current state
 
-A1 and A2 are done. A3 is implemented on branch `plan-a` at
-`da01a47ed5dadfafce2bba5af8e9f74831a5b5a1` (base `88f82a1a6846bbd8ee6eff2efd7c16263dc934a6`).
-Receipt: `cargo test` 12 passed, build/clippy/fmt/diff-check clean, two release renders
-byte-identical and PNG viewed; test budget 2 added / 0 deleted (1 adapted); reviewer pass 1 found
-no real finding. `docs-pass.md` holds one item for the release.
+A1, A2 and A3 are done (A3 commit `da01a47ed5dadfafce2bba5af8e9f74831a5b5a1`; A3 compressed to
+`phases/done/A3-samples-per-pixel.md`). Cleanup has started: SV is active in `full-plan.md`.
+`docs-pass.md` holds one item for the release. Autonomous mode is on (driver brief); release is a
+separate session and never run by the orchestrator.
 
 ## Learned rules
