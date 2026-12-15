@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="toy-raytracer logo">
+  <title>toy-raytracer</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fc7ee"/>
+      <stop offset="1" stop-color="#eaf4fc"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="0.35" cy="0.3" r="0.9">
+      <stop offset="0" stop-color="#d98a70"/>
+      <stop offset="1" stop-color="#9c4a34"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="24" fill="url(#sky)"/>
+  <polygon points="36,84 84,84 60,36" fill="#2f9db3"/>
+  <circle cx="168" cy="96" r="44" fill="url(#ball)"/>
+  <circle cx="76" cy="180" r="26" fill="#f4f8fb" stroke="#8fb4d8" stroke-width="3"/>
+  <circle cx="196" cy="182" r="24" fill="#d9dee4" stroke="#9aa6b2" stroke-width="3"/>
+  <path d="M8 196 L248 196 L248 224 Q176 210 128 220 Q64 232 8 218 Z" fill="#b9c9d8"/>
+  <g stroke="#33506e" stroke-width="3" opacity="0.75">
+    <line x1="18" y1="40" x2="112" y2="118"/>
+    <line x1="18" y1="40" x2="152" y2="92"/>
+  </g>
+  <circle cx="18" cy="40" r="6" fill="#33506e"/>
+</svg>

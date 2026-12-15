@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 320" role="img" aria-label="Render pipeline diagram">
+  <title>Render pipeline</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#33506e"/>
+    </marker>
+    <style>
+      .box { fill: #eef4fa; stroke: #33506e; stroke-width: 2; }
+      .box2 { fill: #fdf3e7; stroke: #33506e; stroke-width: 2; }
+      .text { font-family: sans-serif; font-size: 16px; fill: #1d2c3d; text-anchor: middle; }
+      .small { font-family: sans-serif; font-size: 12px; fill: #40566d; text-anchor: middle; }
+      .edge { stroke: #33506e; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect class="box" x="20" y="70" width="150" height="70" rx="10"/>
+  <text class="text" x="95" y="100">Settings</text>
+  <text class="small" x="95" y="122">width, height, samples</text>
+
+  <rect class="box" x="200" y="70" width="160" height="70" rx="10"/>
+  <text class="text" x="280" y="100">Camera rays</text>
+  <text class="small" x="280" y="122">jittered per pixel</text>
+
+  <rect class="box" x="390" y="70" width="170" height="70" rx="10"/>
+  <text class="text" x="475" y="100">Scene test</text>
+  <text class="small" x="475" y="122">Aabb, then object</text>
+
+  <rect class="box2" x="590" y="70" width="180" height="70" rx="10"/>
+  <text class="text" x="680" y="100">Material scatter</text>
+  <text class="small" x="680" y="122">up to 50 bounces</text>
+
+  <rect class="box" x="800" y="70" width="180" height="70" rx="10"/>
+  <text class="text" x="890" y="100">Average + gamma</text>
+  <text class="small" x="890" y="122">samples, then to_byte</text>
+
+  <rect class="box" x="1010" y="70" width="150" height="70" rx="10"/>
+  <text class="text" x="1085" y="100">PNG or PPM</text>
+  <text class="small" x="1085" y="122">written to file</text>
+
+  <path class="edge" d="M170 105 L195 105"/>
+  <path class="edge" d="M360 105 L385 105"/>
+  <path class="edge" d="M560 105 L585 105"/>
+  <path class="edge" d="M770 105 L795 105"/>
+  <path class="edge" d="M980 105 L1005 105"/>
+
+  <rect class="box2" x="590" y="210" width="180" height="60" rx="10"/>
+  <text class="text" x="680" y="238">Sky gradient</text>
+  <text class="small" x="680" y="258">returned on a miss</text>
+  <path class="edge" d="M520 140 L520 240 L585 240"/>
+
+  <rect class="box" x="200" y="210" width="160" height="60" rx="10"/>
+  <text class="text" x="280" y="238">Seeded Rng</text>
+  <text class="small" x="280" y="258">seed 42, reproducible</text>
+  <path class="edge" d="M280 210 L280 145"/>
+
+  <text class="small" x="680" y="295">a scattered ray repeats the scene test, up to 50 bounces</text>
+</svg>
