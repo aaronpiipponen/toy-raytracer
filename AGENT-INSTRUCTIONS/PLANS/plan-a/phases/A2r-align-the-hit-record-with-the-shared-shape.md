@@ -29,8 +29,8 @@ material reading `hit.front_face` or `hit.u` arrives with A2, not here.
   scattered direction points into the surface. Both keep working through a ray-facing normal.
 - `src/main.rs:34` - the render loop dispatches through `hit.material.scatter(&ray, &hit, rng)`.
   No edit there.
-- `src/hittable.rs:39` - `HittableList::hit` copies the nearest record (`nearest = Some(hit)`).
-  It needs `Clone` once the record holds an `Rc`, and no edit beyond the derive.
+- `src/hittable.rs:39` - `HittableList::hit` moves the nearest record (`nearest = Some(hit)`) and
+  needs no edit. The `Clone` derive in step 1 comes from the shared design.
 
 **Read first (do not invent):**
 - `AGENT-INSTRUCTIONS/PLANS/shared/plan-a-A2+plan-b-B2.md` - the target record, the constructor
@@ -138,8 +138,8 @@ material reading `hit.front_face` or `hit.u` arrives with A2, not here.
 - `src/sphere.rs:45-50` `Sphere::hit` - the only production literal; step 2 replaces it.
 - `src/material.rs:85,107,129` - the three test literals; step 3 replaces them.
 - `src/main.rs:34` - dispatch through `hit.material` is unchanged.
-- `src/hittable.rs:39` - `HittableList::hit` keeps copying records; the `Clone` derive in step 1 is
-  the only edit it needs.
+- `src/hittable.rs:39` - `HittableList::hit` keeps moving records; no edit there. The `Clone` derive
+  in step 1 comes from the shared design.
 - No other file names `HitRecord` fields. A search for `HitRecord {` after the change must return
   only the literal inside `HitRecord::new`.
 

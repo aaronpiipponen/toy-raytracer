@@ -2,13 +2,14 @@
 
 ## Next action
 
-C3 implementer is running. On its receipt (finished review loop clean), spawn a fresh advancer in
-`REVIEW AND ADVANCE` mode. Then the closing survey (SV) starts.
+Spawn a fresh advancer in `REVIEW AND ADVANCE` mode for C3 with revision
+`2dbe619772dbfffa1a30f5ac72715eb2706c1a68..c36343eb04826ab091e87cc9ff79d3e69f28c171` and its
+receipt. Then run the closing survey (SV).
 
 ## Current state
 
-C1 is done and compressed. C3 (progress line) detailed at `phases/C3-progress-line.md`; acceptance
-check passed (requirement 13 only, 0 new tests, image bytes unchanged). C3 implementer started via
-`phase_subagent`. `docs-pass.md` holds one item for the release.
+C3 implemented as `c36343e` (progress line on stderr, terminated line, image bytes identical).
+Receipt: fast gate and rendered-image gate pass, review clean, test budget 0/0. `docs-pass.md`
+holds one item for the release.
 
 ## Learned rules
