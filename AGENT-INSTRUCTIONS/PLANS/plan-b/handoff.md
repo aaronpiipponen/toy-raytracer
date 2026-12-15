@@ -2,9 +2,8 @@
 
 ## Next action
 
-B2r implementer returned a clean no-change receipt at `c817efe`. Spawn a fresh advancer in
-`REVIEW AND ADVANCE` mode for B2r; it should advance B2r and detail B2 fresh, then acceptance-check
-B2 before its implementer.
+B2r is done and B2 is re-detailed fresh and active. Orchestrator acceptance check on refreshed B2
+passed. B2's implementer is starting; on its receipt, review-and-advance B2, then detail B3.
 
 ## Current state
 
