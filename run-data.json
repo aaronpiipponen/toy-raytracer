@@ -1,0 +1,28 @@
+{
+ "started": 1797376326282,
+ "ended": 1797376888393,
+ "toy": "raytracer",
+ "condition": "baseline",
+ "model": "meta/muse-ember-1.1#low",
+ "completion": {
+  "status": "complete"
+ },
+ "sessions": [
+  {
+   "id": "ses_d8405c5c6ffeozf2u67so4N3RP",
+   "parent": null,
+   "role": null,
+   "title": "Baseline",
+   "created": 1797376326282,
+   "ended": 1797376888393,
+   "tokens": {
+    "uncached_read": 76776,
+    "cached_read": 2919168,
+    "uncached_write": 42439,
+    "cached_write": 0
+   },
+   "cost": 0.026066
+  }
+ ],
+ "events": []
+}
