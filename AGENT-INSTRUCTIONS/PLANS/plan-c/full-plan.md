@@ -16,9 +16,9 @@
 
 | Phase | Title | Status | Gate level | Depends on | Phase file | Exit state | Move-on gate |
 |---|---|---|---|---|---|---|---|
-| C1 | PNG writer and command line | active | standard | - | `phases/C1-png-writer-and-command-line.md` | the program writes a real PNG at the chosen size, path and format from the command line | fast gate green, the written PNG opens, PPM still writes |
+| C1 | PNG writer and command line | done | standard | - | `phases/done/C1-png-writer-and-command-line.md` | the program writes a real PNG at the chosen size, path and format from the command line | fast gate green, the written PNG opens, PPM still writes |
 | C2 | (merged into C1) | not applicable | - | - | - | - | - |
-| C3 | Progress line | planned | minimal | C1 | - | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
+| C3 | Progress line | active | minimal | C1 | `phases/C3-progress-line.md` | rendering shows the share of rows done on standard error | fast gate green, progress observed, image unchanged |
 | SV | Closing survey | planned | - | - | - | the survey note is accepted, or its remediation is done | the user accepts the survey results and its remediation is done |
 | REL | Release | ready | - | - | - | the release is complete and the plan is archived | the user runs `/release` and it completes |
 
@@ -91,7 +91,7 @@ What later phases inherit:
 
 ### C1 - PNG writer and command line
 
-**Status:** active.
+**Status:** done.
 **Depends on:** none (the first phase).
 **Scope:** the program stops writing PPM to standard output and instead resolves a small set of
 command-line options and writes the image to a file as PNG or PPM. This is the phase that makes the
@@ -154,7 +154,7 @@ work committed.
 
 ### C3 - Progress line
 
-**Status:** planned.
+**Status:** active.
 **Depends on:** C1 (it consumes the render loop and the resolved settings C1 leaves).
 **Scope:** while rendering, the program reports the share of rows done on standard error, updating
 one line instead of printing a new one per row.

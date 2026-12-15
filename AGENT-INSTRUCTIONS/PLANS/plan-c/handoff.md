@@ -2,14 +2,15 @@
 
 ## Next action
 
-Run the orchestrator acceptance check on `phases/C1-png-writer-and-command-line.md`, then start
-C1's implementer with `phase_subagent`.
+Spawn a fresh `phase-advancer` with `REVIEW AND ADVANCE` for C1 using the implementer's receipt
+below. Then acceptance-check C3 before detailing it.
 
 ## Current state
 
-The plan is scoped, and the initial active phase C1 is detailed and audited in
-`phases/C1-png-writer-and-command-line.md`. C1 carries the PNG writer and the command line
-together, so C2 is `not applicable`. No code is implemented yet. `docs-pass.md` holds one item for
-the release, and `autonomous-decisions.md` records one decision C1's detail relies on.
+C1 implemented and committed at `899b592d68fc80c3dd0fc2bf7c692be14883a507` on `plan-c`
+(base `e180476c23edf84bdd26d612cc5ab3ca32eeaf1b`). Receipt: 3 new CLI tests, full test suite,
+build, clippy, fmt, diff-check, rendered-image and acceptance gates all pass; one reviewer pass,
+no real findings. Three pre-existing outside-scope comment findings in `main.rs`/`vec3.rs`/
+`hittable.rs` were left unfixed for the advancer to route. C2 is `not applicable`.
 
 ## Learned rules
