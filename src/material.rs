@@ -66,9 +66,8 @@ impl Dielectric {
 impl Material for Dielectric {
     fn scatter(&self, ray_in: &Ray, hit: &HitRecord, rng: &mut Rng) -> Option<(Colour, Ray)> {
         let unit_direction = ray_in.direction.unit();
-        let front_face = unit_direction.dot(hit.normal) < 0.0;
-        let normal = if front_face { hit.normal } else { -hit.normal };
-        let ratio = if front_face {
+        let normal = hit.normal;
+        let ratio = if hit.front_face {
             1.0 / self.refraction_index
         } else {
             self.refraction_index
@@ -129,6 +128,9 @@ mod tests {
             t: 1.0,
             point: Vec3::new(0.0, 0.0, -1.0),
             normal: Vec3::new(0.0, 0.0, 1.0),
+            front_face: true,
+            u: 0.0,
+            v: 0.0,
             material: Rc::new(Lambertian::new(albedo)),
         };
         let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
@@ -151,6 +153,9 @@ mod tests {
             t: 1.0,
             point: Vec3::new(0.0, 0.0, -1.0),
             normal: Vec3::new(0.0, 0.0, 1.0),
+            front_face: true,
+            u: 0.0,
+            v: 0.0,
             material: Rc::new(Metal::new(albedo, 0.0)),
         };
         let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
@@ -174,6 +179,9 @@ mod tests {
             t: 1.0,
             point: Vec3::new(0.0, 0.0, -1.0),
             normal: Vec3::new(0.0, 0.0, -1.0),
+            front_face: false,
+            u: 0.0,
+            v: 0.0,
             material: Rc::new(Metal::new(albedo, 0.0)),
         };
         let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
@@ -188,6 +196,9 @@ mod tests {
             t: 1.0,
             point: Vec3::new(0.0, 0.0, -1.0),
             normal: Vec3::new(0.0, 0.0, 1.0),
+            front_face: true,
+            u: 0.0,
+            v: 0.0,
             material: Rc::new(Dielectric::new(1.5)),
         };
         let ray_in = Ray::new(
@@ -212,7 +223,10 @@ mod tests {
         let hit = HitRecord {
             t: 1.0,
             point: Vec3::new(0.0, 0.0, -1.0),
-            normal: Vec3::new(0.0, 0.0, 1.0),
+            normal: Vec3::new(0.0, 0.0, -1.0),
+            front_face: false,
+            u: 0.0,
+            v: 0.0,
             material: Rc::new(Dielectric::new(1.5)),
         };
         let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.8, 0.0, 0.6));
@@ -235,6 +249,9 @@ mod tests {
             t: 1.0,
             point: Vec3::new(0.0, 0.0, -1.0),
             normal: Vec3::new(0.0, 0.0, 1.0),
+            front_face: true,
+            u: 0.0,
+            v: 0.0,
             material: Rc::new(Dielectric::new(1.5)),
         };
         let ray_in = Ray::new(Vec3::new(0.0, 0.0, 0.0), Vec3::new(0.0, 0.0, -1.0));
