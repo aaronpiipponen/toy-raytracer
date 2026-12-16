@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 688" role="img" aria-labelledby="t d" font-family="system-ui, sans-serif">
+  <title id="t">Render pipeline</title>
+  <desc id="d">A camera ray passes through the scene list test and the hit record to material scatter, then to a scattered ray or the sky color, attenuation, sample averaging with gamma correction, PNG or PPM bytes, and the output file.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a3a4b8"/>
+    </marker>
+  </defs>
+  <rect width="960" height="688" rx="12" fill="#232434"/>
+  <rect x="336" y="40" width="288" height="40" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="480" y="66" text-anchor="middle" font-size="16" fill="#ececf2">Camera ray</text>
+  <line x1="480" y1="80" x2="480" y2="112" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="336" y="112" width="288" height="40" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="480" y="138" text-anchor="middle" font-size="16" fill="#ececf2">Hittable list test</text>
+  <line x1="480" y1="152" x2="480" y2="184" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="336" y="184" width="288" height="40" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="480" y="210" text-anchor="middle" font-size="16" fill="#ececf2">Hit record</text>
+  <line x1="480" y1="224" x2="480" y2="256" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="336" y="256" width="288" height="40" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="480" y="282" text-anchor="middle" font-size="16" fill="#ececf2">Material scatter</text>
+  <line x1="480" y1="296" x2="480" y2="328" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="336" y="328" width="288" height="40" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="480" y="354" text-anchor="middle" font-size="16" fill="#ececf2">Scattered ray or sky color</text>
+  <line x1="480" y1="368" x2="480" y2="400" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="336" y="400" width="288" height="40" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="480" y="426" text-anchor="middle" font-size="16" fill="#ececf2">Attenuated color</text>
+  <line x1="480" y1="440" x2="480" y2="472" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="336" y="472" width="288" height="40" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="480" y="498" text-anchor="middle" font-size="16" fill="#ececf2">Sample average and gamma</text>
+  <line x1="480" y1="512" x2="480" y2="544" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="336" y="544" width="288" height="40" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="480" y="570" text-anchor="middle" font-size="16" fill="#ececf2">PNG or PPM bytes</text>
+  <line x1="480" y1="584" x2="480" y2="616" stroke="#a3a4b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="336" y="616" width="288" height="40" rx="8" fill="#2e3045" stroke="#4a4c6b" stroke-width="1.5"/>
+  <text x="480" y="642" text-anchor="middle" font-size="16" fill="#ececf2">Output file</text>
+</svg>

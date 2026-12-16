@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 160" role="img" aria-labelledby="t">
+  <title id="t">toy-raytracer</title>
+  <defs>
+    <radialGradient id="ball" cx="35%" cy="32%" r="80%">
+      <stop offset="0%" stop-color="#ff8a7a"/>
+      <stop offset="55%" stop-color="#d93a2b"/>
+      <stop offset="100%" stop-color="#8f1d18"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#a98ae0"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="636" height="156" rx="18" fill="#232434" stroke="#4a4c6b" stroke-width="2"/>
+  <circle cx="108" cy="80" r="42" fill="url(#ball)"/>
+  <ellipse cx="92" cy="62" rx="14" ry="9" fill="#ffffff" opacity="0.45" transform="rotate(-25 92 62)"/>
+  <circle cx="24" cy="44" r="7" fill="#ececf2"/>
+  <line x1="30" y1="47" x2="84" y2="72" stroke="url(#beam)" stroke-width="6" stroke-linecap="round"/>
+  <line x1="128" y1="60" x2="172" y2="32" stroke="#a98ae0" stroke-width="5" stroke-linecap="round"/>
+  <line x1="138" y1="94" x2="178" y2="110" stroke="#7fc4ff" stroke-width="5" stroke-linecap="round"/>
+  <text x="196" y="94" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="40" font-weight="600" fill="#ececf2">toy-raytracer</text>
+</svg>
