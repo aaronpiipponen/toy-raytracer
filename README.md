@@ -42,103 +42,44 @@ Each run is recorded as a set of branches:
 
 | Run | Code | The run's README |
 |---|---|---|
-| rt-baseline-deepseek-v4.1-flash-001 | [rt-baseline-deepseek-v4.1-flash-001/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-deepseek-v4.1-flash-001/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-deepseek-v4.1-flash-001/main/README.md) |
-| rt-baseline-muse-ember-1.1-001 | [rt-baseline-muse-ember-1.1-001/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-001/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-001/main/README.md) |
-| rt-baseline-muse-ember-1.1-002 | [rt-baseline-muse-ember-1.1-002/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-002/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-002/main/README.md) |
-| rt-baseline-muse-ember-1.1-003 | [rt-baseline-muse-ember-1.1-003/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-003/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-003/main/README.md) |
-| rt-baseline-muse-ember-1.1-004 | [rt-baseline-muse-ember-1.1-004/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-004/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-004/main/README.md) |
-| rt-baseline-muse-ember-1.1-005 | [rt-baseline-muse-ember-1.1-005/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-005/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-005/main/README.md) |
-| rt-baseline-muse-ember-1.1-006 | [rt-baseline-muse-ember-1.1-006/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-006/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-006/main/README.md) |
-| rt-baseline-muse-ember-1.1-007 | [rt-baseline-muse-ember-1.1-007/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-007/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-007/main/README.md) |
-| rt-baseline-muse-ember-1.1-008 | [rt-baseline-muse-ember-1.1-008/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-008/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-008/main/README.md) |
-| rt-baseline-muse-ember-1.1-009 | [rt-baseline-muse-ember-1.1-009/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-009/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-009/main/README.md) |
-| rt-baseline-muse-ember-1.1-010 | [rt-baseline-muse-ember-1.1-010/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-010/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-010/main/README.md) |
-| rt-baseline-muse-ember-1.1-011 | [rt-baseline-muse-ember-1.1-011/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-011/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-011/main/README.md) |
-| rt-baseline-muse-ember-1.1-012 | [rt-baseline-muse-ember-1.1-012/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-012/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-012/main/README.md) |
-| rt-baseline-muse-ember-1.1-013 | [rt-baseline-muse-ember-1.1-013/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-013/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-013/main/README.md) |
-| rt-baseline-muse-ember-1.1-014 | [rt-baseline-muse-ember-1.1-014/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-014/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-014/main/README.md) |
-| rt-baseline-muse-ember-1.1-015 | [rt-baseline-muse-ember-1.1-015/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-015/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-015/main/README.md) |
-| rt-baseline-muse-ember-1.1-016 | [rt-baseline-muse-ember-1.1-016/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-016/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-016/main/README.md) |
-| rt-baseline-muse-ember-1.1-017 | [rt-baseline-muse-ember-1.1-017/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-017/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-017/main/README.md) |
-| rt-baseline-muse-ember-1.1-018 | [rt-baseline-muse-ember-1.1-018/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-baseline-muse-ember-1.1-018/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-baseline-muse-ember-1.1-018/main/README.md) |
-| rt-deepseek-v4.1-flash-001 | [rt-deepseek-v4.1-flash-001/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-001/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-001/main/README.md) |
-| rt-deepseek-v4.1-flash-002 | [rt-deepseek-v4.1-flash-002/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-002/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-002/main/README.md) |
-| rt-deepseek-v4.1-flash-003 | [rt-deepseek-v4.1-flash-003/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-003/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-003/main/README.md) |
-| rt-deepseek-v4.1-flash-004 | [rt-deepseek-v4.1-flash-004/main](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-004/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-004/main/README.md) |
+| rt-deepseek-v4.1-flash-001 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-001/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-001/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-001/parallel/main/README.md) |
+| rt-deepseek-v4.1-flash-002 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-002/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-002/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-002/parallel/main/README.md) |
+| rt-deepseek-v4.1-flash-003 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-003/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-003/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-003/parallel/main/README.md) |
+| rt-deepseek-v4.1-flash-004 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-004/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-004/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-004/parallel/main/README.md) |
 | rt-deepseek-v4.1-flash-005 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-005/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-005/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-005/parallel/main/README.md) |
 | rt-deepseek-v4.1-flash-006 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-006/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-006/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-006/parallel/main/README.md) |
 | rt-deepseek-v4.1-flash-007 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-007/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-007/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-007/parallel/main/README.md) |
 | rt-deepseek-v4.1-flash-008 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-008/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-008/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-008/parallel/main/README.md) |
 | rt-deepseek-v4.1-flash-009 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-009/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-deepseek-v4.1-flash-009/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-deepseek-v4.1-flash-009/parallel/main/README.md) |
 | rt-muse-ember-1.1-001 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-001/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-001/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-001/parallel/main/README.md) |
-| rt-muse-ember-1.1-002 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-002/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-002/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-002/parallel/main/README.md) |
-| rt-muse-ember-1.1-003 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-003/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-003/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-003/parallel/main/README.md) |
-| rt-muse-ember-1.1-004 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-004/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-004/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-004/parallel/main/README.md) |
-| rt-muse-ember-1.1-005 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-005/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-005/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-005/parallel/main/README.md) |
-| rt-muse-ember-1.1-006 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-006/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-006/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-006/parallel/main/README.md) |
-| rt-muse-ember-1.1-007 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-007/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-007/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-007/parallel/main/README.md) |
-| rt-muse-ember-1.1-008 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-008/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-008/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-008/parallel/main/README.md) |
-| rt-muse-ember-1.1-009 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-009/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-009/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-009/parallel/main/README.md) |
-| rt-muse-ember-1.1-010 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-010/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-010/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-010/parallel/main/README.md) |
-| rt-muse-ember-1.1-011 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-011/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-011/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-011/parallel/main/README.md) |
-| rt-muse-ember-1.1-012 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-012/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-012/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-012/parallel/main/README.md) |
-| rt-muse-ember-1.1-013 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-013/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-013/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-013/parallel/main/README.md) |
-| rt-muse-ember-1.1-014 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-014/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-014/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-014/parallel/main/README.md) |
-| rt-muse-ember-1.1-015 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-015/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-015/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-015/parallel/main/README.md) |
-| rt-muse-ember-1.1-016 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-016/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-016/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-016/parallel/main/README.md) |
-| rt-muse-ember-1.1-017 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-017/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-017/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-017/parallel/main/README.md) |
-| rt-muse-ember-1.1-018 | [serial](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-018/serial/main) and [parallel](https://github.com/aaronpiipponen/toy-raytracer/tree/rt-muse-ember-1.1-018/parallel/main) | [README](https://github.com/aaronpiipponen/toy-raytracer/blob/rt-muse-ember-1.1-018/parallel/main/README.md) |
 
-`main` holds the latest run's code, this README and `README-RUN.md`. Each baseline is recorded under
-its own number as `rt-baseline-<model>-<n>/main`, listed first in the runs table, and never becomes `main`.
+`main` holds the latest run's code, this README and `README-RUN.md`. A standalone baseline is
+recorded as `rt-baseline-<model>-<n>/main`, listed first in the runs table when present. A pair's
+baseline branch is `rt-<model>-<n>/baseline/main`.
 
-- **baseline** is one plain session with no workflow plugin that works through the whole job from
-  `toy/baseline/plans.md`.
-- **run001** tested the connections with two plain chat sessions instead of real orchestrators:
-  linking them to the coordinator, holding both at an overlap and settling it in a channel between
-  them.
-- **run002** ran three real plan orchestrators and the coordinator. One pair of plans was held and
-  settled on one shared design, and three releases merged into `main`.
-- **run003** was the full test: three plan orchestrators, three releases and a hotfix release that
-  wrote the program's documentation and README. The orchestrators ran in autonomous mode, which
-  means they decided inside their plan's scope without waiting for a person, and a driving agent
-  answered their questions. The coordinator settled three held pairs, and a lock on a shared
-  resource was tested by hand.
-- **run004** repeated the full test with `toy/drive.py` starting the sessions, so a person only
-  answered their questions. It found four defects in the workflow, which the report on the runs in
-  [my-workflow](https://github.com/aaronpiipponen/my-workflow) describes. It ended with three
-  releases merged and a documentation hotfix.
-- **run005** was the first pair: a serial and a parallel half started together, with only the run
-  command answering the sessions. It stalled after 19 minutes, when a held plan used up its replies
-  while it waited for its partner, so no release ran.
-- **run006** was the second pair and completed both halves with the same seed. Each half merged
-  three releases and a documentation hotfix, and the parallel half finished 43 minutes sooner.
-
-The work in every run used DeepSeek V4.1 Flash on its `low` variant. The coordinator of run004
-started on `max` and was switched to `low`.
+A baseline is one plain session with no workflow plugin that works through the whole job from
+`toy/baseline/plans.md`. A pair is a serial and a parallel half started together from the same
+seed: the serial half runs the plans one at a time and the parallel half runs them together under
+the coordinator.
 
 ### Branches
 
 ```text
-main                         the latest run's code, this README and README-RUN.md
-rt-baseline-<model>-<n>/main  a baseline run
-rt-<model>-001/*             the first run, branch by branch
-rt-<model>-002/*             the second run, branch by branch
-rt-<model>-003/*             the third run, branch by branch
-rt-<model>-004/*             the fourth run, branch by branch
-rt-<model>-<n>/serial/*      a pair's serial half, branch by branch (run005 and run006)
-rt-<model>-<n>/parallel/*    a pair's parallel half, branch by branch (run005 and run006)
-seed/*                       the starting state every run begins from
+main                          the latest run's code, this README and README-RUN.md
+rt-baseline-<model>-<n>/main  a standalone baseline run
+rt-<model>-<n>/baseline/main  a baseline run under its run number
+rt-<model>-<n>/serial/*       a pair's serial half, branch by branch
+rt-<model>-<n>/parallel/*     a pair's parallel half, branch by branch
+seed/*                        the starting state every run begins from
 ```
 
 Each half of a pair holds its `main`, `plan-a`, `plan-b`, `plan-c` and `workflow` branches. The
 `workflow` branch is that half's workspace root: the three plans, their scoping, the coordinator's
 state and the shared designs. The transcripts of the top-level sessions, the coordinator's included,
-are on `main` with the project, and each plan worktree's transcripts are on that plan's branch. The
-first four runs hold their branches directly under the run number. The baseline holds `main` with
-its project and transcripts. The `seed/*` branches hold the same branches for the start: the project
-before any plan ran, and the workspace with the three plans scoped and each plan's first phase
-detailed and audited.
+are on `main` with the project, and each plan worktree's transcripts are on that plan's branch. A
+baseline holds `main` with its project and transcripts and never becomes `main`. The `seed/*`
+branches hold the same branches for the start: the project before any plan ran, and the workspace
+with the three plans scoped and each plan's first phase detailed and audited.
 
 ### How a run works
 
